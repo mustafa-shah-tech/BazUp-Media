@@ -149,12 +149,6 @@
 
       if (!valid) return;
 
-      // Disable submit button while sending
-      const btn = form.querySelector('[type="submit"]');
-      const original = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-
       /* ── Build WhatsApp message from form fields ── */
       var name      = (form.querySelector('[name="name"]')      || form.querySelector('#contact-name'))      ? (form.querySelector('[name="name"]')      || form.querySelector('#contact-name')).value.trim()      : '';
       var business  = (form.querySelector('[name="business"]')  || form.querySelector('#contact-business'))  ? (form.querySelector('[name="business"]')  || form.querySelector('#contact-business')).value.trim()  : '';
@@ -176,19 +170,15 @@
 
       var waUrl = 'https://wa.me/923270880908?text=' + encodeURIComponent(text);
 
-      btn.disabled = false;
-      btn.textContent = original;
       form.reset();
 
-      /* Show success message */
-      var success = document.getElementById('form-success');
-      if (success) {
-        success.classList.add('show');
-        setTimeout(function () { success.classList.remove('show'); }, 5000);
-      }
+      /* Prepare a handoff, not a delivery confirmation. */
+      var status = document.getElementById('form-status');
+      var link = document.getElementById('form-whatsapp-link');
+      if (link) link.href = waUrl;
+      if (status) status.classList.add('show');
 
-      /* Open WhatsApp */
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
 
