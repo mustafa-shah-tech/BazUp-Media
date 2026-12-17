@@ -8,48 +8,60 @@ const cards=[...html.matchAll(/<article class="tier-card[^"]*"[^>]*>([\s\S]*?)<\
 const table=html.match(/<table class="plan-comparison-table"[\s\S]*?<\/table>/)[0];
 const rows=[...table.matchAll(/<tr role="row"><th role="rowheader" scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)].map(([,label,cells])=>[label,[...cells.matchAll(/<td role="cell"[^>]*>([^<]+)<\/td>/g)].map(m=>m[1])]);
 const expected=[
-  ['Platforms managed',['2','3','4']],
-  ['Posts / month',['14','20','28']],
-  ['Reels / month',['4','6','10']],
-  ['Content &amp; hashtags',['Captions + hashtag research','Captions + hashtag strategy','Full content suite + hashtag strategy']],
-  ['Comment &amp; inbox handling',['4 days/week','5 days/week','5 days/week, priority response']],
-  ['Story management',['Not listed','Included','Included']],
-  ['Monthly reporting',['Performance check-in','KPI report','KPI report']],
-  ['Monthly strategy call',['Not listed','Not listed','Included']]
+  ['Monthly price (PKR)',['9,000','18,000','30,000']],
+  ['Reels / month',['8','12','20']],
+  ['Shoots / month',['2','4','9']],
+  ['Long videos (up to 5 min each)',['Not included','2','4']],
+  ['Image posts / month',['3','4','8']],
+  ['Captions and posting',['Included','Included','Included']],
+  ['Community management',['Included','Included','Included']],
+  ['Content calendar',['Not included','Included','Included']],
+  ['Monthly report',['Not included','Included','Detailed']],
+  ['Ads management',['Not included','Not included','Included']]
 ];
-test('comparison matches all existing package commitments and unknown features',()=>{
+const names=['Starter','Growth','Premium'];
+test('cards and comparison match every approved rate-card deliverable and public monthly price',()=>{
   assert.deepEqual(rows,expected);
   assert.equal(cards.length,3);
   for(const [index,card] of cards.entries()){
-    const name=['Starter','Standard','Premium'][index];
+    const name=names[index];
+    const [price,reels,shoots,longs,images,captions,community,calendar,report,ads]=expected.map(row=>row[1][index]);
     const features=[...card.matchAll(/<li class="tier-feature" role="listitem">([^<]+)<\/li>/g)].map(m=>m[1]);
-    const [platforms,posts,reels,content,inbox,stories,report,call]=expected.map(row=>row[1][index]);
-    const expectedFeatures=[platforms+' platforms managed',posts+' posts + '+reels+' reels/month',content,
-      'Comment &amp; inbox handling ('+inbox+')',
-      ...(stories==='Included'?['Story management']:[]),
-      ...(call==='Included'?['Monthly strategy call']:[]),
-      'Monthly '+report.toLowerCase().replace('kpi','KPI')];
-    assert.deepEqual([...features].sort(),expectedFeatures.sort(),name);
-    assert.match(card,new RegExp('Request '+name+' Quote'));
-    assert.match(card,/Contact us for pricing/);
+    const expectedFeatures=[reels+' reels per month',shoots+' shoots per month',
+      ...(longs!=='Not included'?[longs+' long videos (up to 5 min each)']:[]),
+      images+' image posts per month',
+      ...(captions==='Included'?['Captions and posting']:[]),
+      ...(community==='Included'?['Community management']:[]),
+      ...(calendar==='Included'?['Content calendar']:[]),
+      ...(report==='Included'?['Monthly report']:report==='Detailed'?['Detailed monthly report']:[]),
+      ...(ads==='Included'?['Ads management']:[])];
+    assert.deepEqual(features,expectedFeatures,name);
+    assert.match(card,new RegExp('<h3 class="tier-name">'+name+'</h3>'));
+    assert.ok(card.includes('<p class="tier-price">PKR '+price+' <span>/ month</span></p>'));
+    assert.match(card,new RegExp('Enquire about '+name));
   }
 });
-test('comparison uses semantic row and column headers, an accessible anchor and a clear qualification',()=>{
+test('comparison remains semantic and public rates clarify advertising spend and scope',()=>{
   assert.match(table,/role="table" aria-labelledby="comparison-heading" aria-describedby="comparison-note"/);
   assert.equal((table.match(/scope="col"/g)||[]).length,4);
-  assert.equal((table.match(/scope="row"/g)||[]).length,8);
-  assert.equal((table.match(/role="cell"/g)||[]).length,24);
+  assert.equal((table.match(/scope="row"/g)||[]).length,10);
+  assert.equal((table.match(/role="cell"/g)||[]).length,30);
   assert.match(html,/href="#plan-comparison">Compare monthly plans/);
   assert.match(html,/id="plan-comparison" aria-labelledby="comparison-heading"/);
-  assert.match(html,/“Not listed” means the feature is not specified/);
-  assert.match(html,/Prices are provided privately/);
-  assert.match(html,/Paid campaign management and advertising spend are not specified/);
-  assert.doesNotMatch(html,/(?:PKR|USD|Rs\.)\s*\d|\$\s*\d/);
+  assert.match(html,/“Not included” means the deliverable is not part/);
+  assert.match(html,/Ads management is included in Premium only/);
+  assert.match(html,/Advertising spend is separate from the package fee/);
+  assert.match(html,/Confirm platforms, shoot scheduling, approvals/);
+  assert.doesNotMatch(html,/Standard|Contact us for pricing|Prices are provided privately|Request a private quote/);
+  assert.match(read('contact.html'),/Monthly package prices are published/);
 });
-test('existing plan links preserve the exact destination and quote-request text',()=>{
-  for(const plan of ['Starter','Standard','Premium']){
+test('plan inquiry links preserve the WhatsApp destination and specify approved plan and price',()=>{
+  for(const [i,plan] of names.entries()){
     const anchor=html.match(new RegExp('<a href="([^"]+)"[^>]*id="'+plan.toLowerCase()+'-plan-btn"'));
     assert.ok(anchor);
-    assert.equal(anchor[1],"https://wa.me/923270880908?text=Hi%20BazUp%20Media!%20I%27m%20interested%20in%20the%20"+plan+"%20plan.");
+    const url=new URL(anchor[1]);
+    assert.equal(url.origin,'https://wa.me');
+    assert.equal(url.pathname,'/923270880908');
+    assert.equal(url.searchParams.get('text'),"Hi BazUp Media! I'm interested in the "+plan+" plan (PKR "+expected[0][1][i]+"/month).");
   }
 });
