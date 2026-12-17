@@ -1869,3 +1869,94 @@ details[open] .faq-icon {
   .inner-page .tier-card:hover, .inner-page .service-chip:hover, .inner-page .showcase-card:hover,
   .wa-float:hover { transform: none; }
 }
+
+/* Interactive service cards: native disclosure, no scripting required. */
+.service-details {
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  border-top: 1px solid #ded8c8;
+  color: #0a1628;
+}
+.home-service-card .service-details { margin-bottom: 18px; }
+.service-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 2px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: #5e4d00;
+}
+.service-details summary::-webkit-details-marker { display: none; }
+.service-details summary:focus-visible {
+  outline: 3px solid #827000;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.service-toggle-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  color: #5e4d00;
+  background: #f5edcc;
+  border-radius: 50%;
+  transition: background-color .2s ease, color .2s ease;
+}
+.service-toggle-icon::before, .service-toggle-icon::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.service-toggle-icon::after { transform: rotate(90deg); transition: transform .2s ease; }
+.service-details[open] .service-toggle-icon { background: #0a1628; color: #fffdf9; }
+.service-details[open] .service-toggle-icon::after { transform: rotate(0); }
+.service-details ul {
+  display: grid;
+  gap: 8px;
+  padding: 4px 0 14px;
+  margin: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+.service-details li {
+  position: relative;
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+.service-details li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: .65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9a7b19;
+}
+.home-page .home-service-card:focus-within,
+.services-page main .service-chip:focus-within,
+.services-page main .service-chip:target {
+  border-color: #ad8c24;
+  box-shadow: 0 0 0 2px #ad8c2433;
+}
+.services-page main .service-chip { scroll-margin-top: 100px; }
+.services-page main .service-chip p { margin-bottom: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .service-details summary:hover .service-toggle-icon {
+    background: #0a1628;
+    color: #fffdf9;
+  }
+}
