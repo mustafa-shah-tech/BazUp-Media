@@ -304,7 +304,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 | Task | Scope | Status |
 |---|---|---|
 | C01 | Corporate identity, mission, vision and values | Implemented — verified via pull request checks |
-| C02 | Approved founder profile and About page | Pending |
+| C02 | Approved founder profile and About page | Implemented — verified via pull request checks |
 | C03 | Public monthly PKR pricing and package deliverables | Pending |
 | C04 | Updated digital growth services | Pending |
 | C05 | Educational media and entrepreneurship roadmap | Pending |
@@ -313,4 +313,4 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 
 The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
 
-The owner has approved public pricing and publication of the supplied founder biography. Implement these in C03 and C02 respectively, not in C01. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.
+The owner has approved public pricing for C03. C02 publishes the approved founder biography on the About page: Muhammad Mudassir Shah, BS Economics student at the University of Malakand, selected for Malakand Entrepreneurship Club leadership (2026–27), based in Batkhela, Malakand. The editorial profile is text-only because no portrait was approved. The three working-role cards remain responsibilities, not named employees; no headcount or client claims are made. The company is described as early-stage. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.

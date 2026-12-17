@@ -15,7 +15,7 @@ test('About page communicates a mission, values and collaboration without fabric
   assert.match(main,/rather than inflated follower counts or promises of guaranteed results/);
   assert.match(main,/What you can expect/);
   assert.equal((main.match(/<h1\b/g)||[]).length,1);
-  for (const id of ['about-page-heading','philosophy-heading','roles-heading','collaboration-heading']) {
+  for (const id of ['about-page-heading','philosophy-heading','founder-heading','roles-heading','collaboration-heading']) {
     assert.ok(main.includes('aria-labelledby="'+id+'"'));
     assert.equal((main.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
   }
@@ -27,7 +27,8 @@ test('role cards describe responsibilities rather than fabricated personnel',()=
   assert.match(roles,/Strategy &amp; account management/);
   assert.match(roles,/Content &amp; creative/);
   assert.match(roles,/Campaigns &amp; performance/);
-  assert.doesNotMatch(main,/<img\b|Founder|CEO|years of experience|members of our team/i);
+  assert.doesNotMatch(roles,/<img\b|Founder|CEO|years of experience|members of our team/i);
+  assert.doesNotMatch(main,/<img\b|CEO|years of experience|members of our team/i);
   assert.doesNotMatch(html,/"@type"\s*:\s*"Person"/);
 });
 
@@ -45,4 +46,15 @@ test('all links to related services and contact have valid local destinations',(
 test('future team publication requires approval and genuine credentials',()=>{
   const docs=read('README.md');
   for (const text of ['not named staff profiles','permission to publish','private verification evidence','do not use generated or stock portraits']) assert.ok(docs.includes(text),text);
+});
+
+test('approved founder profile is accurate, text-only and separate from working roles',()=>{
+  const founder=main.match(/<section class="section about-founder"[\s\S]*?<\/section>/)[0];
+  assert.equal((main.match(/id="founder-heading"/g)||[]).length,1);
+  for(const fact of ['Muhammad Mudassir Shah','BS Economics student at the University of Malakand','selected for Malakand Entrepreneurship Club leadership (2026–27)','Batkhela, Malakand, Khyber Pakhtunkhwa, Pakistan','early stage of market validation']){
+    assert.ok(founder.includes(fact),fact);
+  }
+  assert.doesNotMatch(founder,/<img\b|<svg\b|<iframe\b|CEO|graduated|co-founder|awards|paying clients|followers|years of experience/i);
+  assert.ok(main.indexOf(founder)<main.indexOf(roles));
+  assert.doesNotMatch(roles,/Muhammad Mudassir Shah/);
 });

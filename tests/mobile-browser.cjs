@@ -132,6 +132,14 @@ const sizes = [
     for (const width of [320,390,1280]) {
       await page.setViewportSize({width,height:800});
       await page.goto(base+'/about.html');
+      const founder=page.locator('.about-founder');
+      assert.ok(await founder.getByRole('heading',{name:'Muhammad Mudassir Shah',exact:true}).isVisible());
+      assert.match(await founder.innerText(),/BS Economics student at the University of Malakand/);
+      assert.match(await founder.innerText(),/Malakand Entrepreneurship Club leadership/);
+      assert.equal(await founder.locator('img,svg,iframe').count(),0);
+      const founderBoxes=await founder.locator('.founder-identity,.founder-bio').evaluateAll(els=>els.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,right:e.getBoundingClientRect().right,bottom:e.getBoundingClientRect().bottom})));
+      if(width<=740) assert.ok(founderBoxes[1].y>=founderBoxes[0].bottom);
+      else assert.ok(founderBoxes[1].x>=founderBoxes[0].right);
       const roleSection=page.locator('.about-roles');
       assert.equal(await roleSection.locator('.about-role-card').count(),3);
       assert.equal(await page.getByRole('heading',{name:'What you can expect'}).count(),1);
@@ -157,6 +165,7 @@ const sizes = [
     try {
       await noAboutScript.goto(base+'/about.html');
       assert.equal(await noAboutScript.locator('.about-role-card:visible').count(),3);
+      assert.ok(await noAboutScript.getByRole('heading',{name:'Muhammad Mudassir Shah',exact:true}).isVisible());
       assert.ok(await noAboutScript.getByRole('link',{name:'Explore account management'}).isVisible());
       assert.ok(await noAboutScript.getByRole('link',{name:'Book a Free Consultation',exact:true}).last().isVisible());
     } finally { await noAboutScript.close(); }
