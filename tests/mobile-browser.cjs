@@ -195,7 +195,7 @@ const sizes = [
       const prices=await page.locator('.tier-price').allInnerTexts();
       assert.deepEqual(prices.map(v=>v.replace(/\s+/g,' ').trim()),['PKR 9,000 / month','PKR 18,000 / month','PKR 30,000 / month']);
       for(const plan of ['Starter','Growth','Premium']){
-        const url=new URL(await page.getByRole('link',{name:'Enquire about '+plan}).getAttribute('href'));
+        const url=new URL(await page.getByRole('link',{name:'Enquire about '+plan,exact:true}).getAttribute('href'));
         assert.equal(url.pathname,'/923270880908');
         assert.match(url.searchParams.get('text'),new RegExp(plan+' plan'));
       }
