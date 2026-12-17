@@ -8,7 +8,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 
 ## Live Preview
 
-🌐 **[www.bazupmedia.online](https://www.bazupmedia.online)**
+**[www.bazupmedia.online](https://www.bazupmedia.online)**
 
 ---
 
@@ -83,6 +83,12 @@ The original full logo remains at `assets/favicon.png`. The website uses an opti
 - `assets/apple-touch-icon.png` — 180 × 180 px home-screen icon.
 
 Keep the eagle artwork unchanged; the navy/ivory/gold palette remains the visual identity. Dark gold (#6f5900) is used for the wordmark accent on light surfaces, with the original bright gold (#d4b100) on navy. The wordmark is real text and the adjacent emblem is decorative to avoid duplicate screen-reader announcements.
+
+---
+
+## Icon system
+
+Service illustrations, action arrows and FAQ indicators use lightweight inline SVGs with a consistent 24px coordinate grid, 2px rounded strokes and currentColor. Decorative icons are hidden from assistive technology and keyboard focus; labels remain ordinary text. Existing social-platform brand marks are retained. WhatsApp inquiry messages use clear plain-text field labels instead of emojis. No external icon libraries or fonts are needed.
 
 ---
 
