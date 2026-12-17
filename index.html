@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
 
@@ -106,31 +107,27 @@
 </div>
 
 <!-- ░░ HERO ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
-<main>
-<section class="hero page-top" aria-labelledby="hero-heading">
-  <div class="container hero-inner">
-    <!-- Left: copy -->
-    <div class="hero-content">
-      <div class="hero-badge">Organic Growth &amp; Paid Ads</div>
-
-      <h1 class="hero-title" id="hero-heading">
-        Grow Your Business<br>
-        with <span class="accent">Real</span> Social Media<br>
-        Growth. Organic &amp; Paid.
-      </h1>
-
-      <p class="hero-sub">
-        We grow businesses through hands-on social media management. Organic content strategies and targeted paid ads that bring real followers, real engagement, and real sales.
-      </p>
-
-      <div class="hero-actions">
-        <a href="contact.html" class="btn btn-primary btn-lg" id="hero-get-started-btn">Get Started Free</a>
-        <a href="https://wa.me/923270880908" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" id="hero-whatsapp-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Book Free Consultation
-        </a>
+<main id="main-content" class="home-page">
+  <section class="home-hero" aria-labelledby="hero-heading">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <p class="home-kicker">Social media management &amp; paid advertising</p>
+        <h1 id="hero-heading">Turn attention into <em>business growth.</em></h1>
+        <p class="home-lead">Build a presence people remember. We create content, manage your social platforms and run targeted ad campaigns around your business goals.</p>
+        <div class="home-actions">
+          <a href="contact.html" class="home-button home-button-primary" id="hero-get-started-btn">Book a free consultation <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/923270880908" target="_blank" rel="noopener noreferrer" class="home-button home-button-secondary" id="hero-whatsapp-btn">Chat on WhatsApp</a>
+        </div>
+        <p class="home-hero-note">Flexible monthly plans. No long-term contracts.</p>
       </div>
-
+      <figure class="home-hero-visual">
+        <div class="home-image-frame">
+          <img src="assets/home-campaign.webp" alt="Illustrative creative studio workspace with a laptop, smartphone and social campaign designs" width="1200" height="1200" fetchpriority="high" />
+        </div>
+        <figcaption>Illustrative campaign concept</figcaption>
+      </figure>
+    </div>
+    <div class="container home-platform-bar">
       <div class="hero-platforms">
         <p class="hero-platforms-label">Platforms we manage</p>
         <div class="hero-platforms-icons">
@@ -156,117 +153,95 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="hero-trust">
-        <div class="hero-trust-dots">
-          <span></span><span></span><span></span>
+  <section class="home-section home-services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-kicker">What we do</p>
+          <h2 id="services-heading">A smarter way to show up online.</h2>
         </div>
-        Trusted by businesses worldwide to deliver real, lasting growth
+        <p>From organic content to paid campaigns, we bring the pieces of social media together so your brand can grow with a clear strategy.</p>
       </div>
+      <div class="home-service-grid">
+        <article class="home-service-card">
+          <div class="home-service-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Content &amp; organic growth</h3>
+          <p>Thoughtful posts, reels, captions and consistent publishing designed around your audience.</p>
+          <a href="services.html">Explore content services <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="home-service-card">
+          <div class="home-service-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+          <h3>Paid ad campaigns</h3>
+          <p>Targeted advertising and campaign creative aligned with your goals, audience and budget.</p>
+          <a href="services.html">Explore paid advertising <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="home-service-card">
+          <div class="home-service-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Social account management</h3>
+          <p>Day-to-day platform management, community engagement and performance reporting.</p>
+          <a href="services.html">Explore management <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div class="home-section-action"><a class="home-button home-button-secondary" href="services.html">Compare our monthly plans <span aria-hidden="true">↗</span></a></div>
     </div>
+  </section>
 
-
-  </div>
-</section>
-
-<!-- ░░ VALUE PROPS ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
-<section class="section" aria-labelledby="values-heading">
-  <div class="container">
-    <div class="text-center">
-      <span class="tag">Why BazUp Media</span>
-      <h2 class="section-heading" id="values-heading">Growth You Can Actually Trust</h2>
-      <p class="section-sub centered">Everything we do is built on honesty, transparency, and results that matter to your business.</p>
-    </div>
-
-    <div class="values-grid">
-      <div class="value-card fade-in" data-delay="0">
-        <div class="value-icon">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  <section class="home-section home-process" aria-labelledby="hiw-heading">
+    <div class="container">
+      <div class="home-section-heading home-process-heading">
+        <div>
+          <p class="home-kicker">How we work</p>
+          <h2 id="hiw-heading">A clear process, from day one.</h2>
         </div>
-        <h3>Real Followers, Real Engagement</h3>
-        <p>Every follower we gain for you is a real person genuinely interested in your business. No bots, no purchased accounts.</p>
+        <p>Work directly with our team. We focus on genuine audiences, thoughtful content and a strategy tailored to your business.</p>
       </div>
+      <ol class="home-process-grid">
+        <li><span class="home-step" aria-hidden="true">01</span><h3>Understand your business</h3><p>We discuss your brand, competitors, audience and growth goals during a free consultation.</p></li>
+        <li><span class="home-step" aria-hidden="true">02</span><h3>Create and manage</h3><p>We plan, create and publish content, and manage campaigns on the platforms you choose.</p></li>
+        <li><span class="home-step" aria-hidden="true">03</span><h3>Review and improve</h3><p>We report on performance and refine the strategy based on what your audience responds to.</p></li>
+      </ol>
+      <a href="contact.html" class="home-button home-button-primary" id="hiw-cta-btn">Start with a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
-      <div class="value-card fade-in" data-delay="80">
-        <div class="value-icon">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-        </div>
-        <h3>Organic &amp; Paid. Your Choice.</h3>
-        <p>We offer both. Pure organic growth through content and strategy, or paid ad campaigns that amplify your reach. You choose what fits your budget and goals.</p>
+  <section class="home-section home-work" aria-labelledby="work-heading">
+    <div class="container home-work-grid">
+      <div>
+        <p class="home-kicker">Our capabilities</p>
+        <h2 id="work-heading">Creative work with a purpose.</h2>
+        <p class="home-lead">Explore what we can create for your business, from branded posts and short videos to campaign management and growth reports.</p>
+        <a href="portfolio.html" class="home-button home-button-secondary">Explore our work <span aria-hidden="true">↗</span></a>
       </div>
-
-      <div class="value-card fade-in" data-delay="160">
-        <div class="value-icon">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <h3>Built for Your Business</h3>
-        <p>We specialise in helping businesses of all sizes punch above their weight on social media. The same tools big brands use, tailored for you.</p>
-      </div>
-
-      <div class="value-card fade-in" data-delay="240">
-        <div class="value-icon">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </div>
-        <h3>Personal, Hands-On Management</h3>
-        <p>You work directly with our team. No account managers or ticket systems. We learn your brand deeply and manage it like it's our own.</p>
+      <div class="home-work-list">
+        <div><strong>Branded content</strong><span>Posts, stories and visual direction</span></div>
+        <div><strong>Short-form video</strong><span>Reels and platform-ready edits</span></div>
+        <div><strong>Campaign reporting</strong><span>Reach, engagement and performance</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ░░ HOW IT WORKS ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
-<section class="section hiw-section" aria-labelledby="hiw-heading">
-  <div class="container text-center">
-    <span class="tag">Simple Process</span>
-    <h2 class="section-heading" id="hiw-heading">How It Works</h2>
-    <p class="section-sub centered">Three straightforward steps from first conversation to real growth results.</p>
-
-    <div class="hiw-grid" role="list">
-      <div class="hiw-step fade-in-up" data-delay="0" role="listitem">
-        <div class="hiw-num">1</div>
-        <h3>We Learn Your Business</h3>
-        <p>We start with a free consultation to understand your brand, target audience, competitors, and growth goals. Every action we take is purpose-built for you.</p>
+  <section class="home-section home-faq" aria-labelledby="faq-heading">
+    <div class="container home-faq-grid">
+      <div>
+        <p class="home-kicker">Common questions</p>
+        <h2 id="faq-heading">Before we get started.</h2>
+        <p class="home-lead">Find answers or reach out to discuss what fits your business.</p>
+        <a class="home-text-link" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
+      <div class="faq-list">
 
-      <div class="hiw-step fade-in-up" data-delay="120" role="listitem">
-        <div class="hiw-num">2</div>
-        <h3>We Create &amp; Post Content</h3>
-        <p>Our team crafts compelling posts, reels, stories, and captions tailored to your brand voice, then publishes consistently across your chosen platforms.</p>
-      </div>
-
-      <div class="hiw-step fade-in-up" data-delay="240" role="listitem">
-        <div class="hiw-num">3</div>
-        <h3>You Get Real Growth</h3>
-        <p>Watch your following, reach, and leads grow. We report progress monthly and adapt our strategy to keep the momentum building.</p>
-      </div>
-    </div>
-
-    <div style="margin-top:48px;">
-      <a href="contact.html" class="btn btn-primary btn-lg" id="hiw-cta-btn">Start Growing Today</a>
-    </div>
-  </div>
-</section>
-
-<!-- ░░ TESTIMONIALS ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
-<section class="section" aria-labelledby="faq-heading">
-  <div class="container">
-    <div class="text-center">
-      <span class="tag">Common Questions</span>
-      <h2 class="section-heading" id="faq-heading">Questions You Probably Have</h2>
-      <p class="section-sub centered">Everything you need to know before getting started.</p>
-    </div>
-
-    <div class="faq-list">
-
-      <details class="faq-item fade-in" data-delay="0">
+      <details class="faq-item">
         <summary class="faq-q">
           How quickly will I see results?
           <span class="faq-icon" aria-hidden="true">+</span>
         </summary>
-        <p class="faq-a">Most clients see visible engagement growth within the first 2 to 4 weeks. Follower growth and reach typically ramp up from month 2 onward as the content strategy gains traction.</p>
+        <p class="faq-a">Results depend on your goals, audience, content and advertising budget. We review progress each month and adjust the strategy as we learn what works.</p>
       </details>
 
-      <details class="faq-item fade-in" data-delay="60">
+      <details class="faq-item">
         <summary class="faq-q">
           Do I need to provide content or ideas?
           <span class="faq-icon" aria-hidden="true">+</span>
@@ -274,7 +249,7 @@
         <p class="faq-a">No. We handle everything from strategy to design to captions. We just need a short onboarding call to understand your brand, products, and target audience.</p>
       </details>
 
-      <details class="faq-item fade-in" data-delay="120">
+      <details class="faq-item">
         <summary class="faq-q">
           Which platforms do you manage?
           <span class="faq-icon" aria-hidden="true">+</span>
@@ -282,7 +257,7 @@
         <p class="faq-a">We manage Instagram, Facebook, TikTok, and LinkedIn. The number of platforms depends on your chosen plan. We recommend starting with the platforms where your customers already spend time.</p>
       </details>
 
-      <details class="faq-item fade-in" data-delay="180">
+      <details class="faq-item">
         <summary class="faq-q">
           What is the difference between organic and paid ads?
           <span class="faq-icon" aria-hidden="true">+</span>
@@ -290,15 +265,15 @@
         <p class="faq-a">Organic growth means we build your audience through great content, consistent posting, and engagement strategies at no ad spend. Paid ads use a budget to target specific audiences and drive faster reach. We offer both, and can combine them for maximum impact.</p>
       </details>
 
-      <details class="faq-item fade-in" data-delay="240">
+      <details class="faq-item">
         <summary class="faq-q">
           Is there a contract or minimum commitment?
           <span class="faq-icon" aria-hidden="true">+</span>
         </summary>
-        <p class="faq-a">No long-term contracts. Our plans are month to month. We earn your business every month by delivering real results, not by locking you in.</p>
+        <p class="faq-a">Our plans are month to month, with no long-term contracts. We discuss your requirements and recommend a suitable plan during your consultation.</p>
       </details>
 
-      <details class="faq-item fade-in" data-delay="300">
+      <details class="faq-item">
         <summary class="faq-q">
           How do I get started?
           <span class="faq-icon" aria-hidden="true">+</span>
@@ -307,22 +282,18 @@
       </details>
 
     </div>
-  </div>
-</section>
-
-<!-- ░░ FINAL CTA ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
-<section class="section-sm" aria-labelledby="final-cta-heading">
-  <div class="container">
-    <div class="cta-banner">
-      <span class="tag">Ready to Grow?</span>
-      <h2 class="section-heading" id="final-cta-heading">Let's Build Your Audience Together</h2>
-      <p class="section-sub">Book a free 15-minute consultation and let's talk about what real growth can do for your business.</p>
-      <div class="cta-actions">
-        <a href="contact.html" class="btn btn-primary btn-lg" id="cta-contact-btn">Send Us a Message</a>
-      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="home-final" aria-labelledby="final-cta-heading">
+    <div class="container home-final-panel">
+      <div>
+        <h2 id="final-cta-heading">Let's build your audience together.</h2>
+        <p>Book a free 15-minute consultation. Tell us about your goals and let's find the right approach.</p>
+      </div>
+      <a href="contact.html" class="home-button home-button-primary" id="cta-contact-btn">Send us a message <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </main>
 
 <!-- ░░ FOOTER ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
