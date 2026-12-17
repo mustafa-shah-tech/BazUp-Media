@@ -234,7 +234,7 @@ npx serve .
 
 ## Pricing Policy
 
-Approved monthly social media packages are published on `services.html`: Starter PKR 9,000, Growth PKR 18,000 and Premium PKR 30,000 per month. Premium includes ads management; advertising spend is separate. Agree platforms, scheduling, approvals and any extra scope or costs before work begins. Standalone service prices are deferred to C04.
+Approved monthly social media packages are published on `services.html`: Starter PKR 9,000, Growth PKR 18,000 and Premium PKR 30,000 per month. Premium includes ads management; advertising spend is separate. Agree platforms, scheduling, approvals and any extra scope or costs before work begins. Standalone service rates are also published in the Services catalogue, including one-time branding, setup, editing and website work, plus monthly Meta ads management. Extra products cost PKR 75 each on the online catalogue website.
 
 ---
 
@@ -306,7 +306,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 | C01 | Corporate identity, mission, vision and values | Implemented — verified via pull request checks |
 | C02 | Approved founder profile and About page | Implemented — verified via pull request checks |
 | C03 | Public monthly PKR pricing and package deliverables | Implemented — verified via pull request checks |
-| C04 | Updated digital growth services | Pending |
+| C04 | Updated digital growth services | Implemented — verified via pull request checks |
 | C05 | Educational media and entrepreneurship roadmap | Pending |
 | C06 | Navigation, homepage and SEO/social preview alignment | Pending |
 | C07 | Final end-to-end verification | Pending |
@@ -314,3 +314,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
 
 C03 publishes the approved monthly rate card, replacing the previous packages and private-quote policy. Cards, comparison rows and WhatsApp inquiry messages match the three approved plans. C02 publishes the approved founder biography on the About page: Muhammad Mudassir Shah, BS Economics student at the University of Malakand, selected for Malakand Entrepreneurship Club leadership (2026–27), based in Batkhela, Malakand. The editorial profile is text-only because no portrait was approved. The three working-role cards remain responsibilities, not named employees; no headcount or client claims are made. The company is described as early-stage. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.
+
+### C04 standalone service catalogue
+
+Eleven approved prices from the client company profile: logo/basic branding (PKR 3,000), full branding (7,000), Google Business Profile (1,800), Facebook + TikTok setup (1,500), WhatsApp catalogue + Marketplace (2,500), three reels (1,000), long video up to ten minutes (700), Meta ads management (6,500/month), Starter website (12,000), Business website (20,000), and online catalogue website (30,000, up to 30 products; additional uploads PKR 75 each). Project fees are distinguished from monthly fees. The previous monthly social media plans and five core service anchors remain unchanged. The catalogue specifies approved inclusions, separate costs, account access, third-party verification and the absence of an integrated payment gateway in the catalogue website. Each service has an accurate WhatsApp inquiry link without sending or committing a purchase.

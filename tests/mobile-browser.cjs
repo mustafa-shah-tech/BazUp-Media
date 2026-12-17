@@ -195,7 +195,7 @@ const sizes = [
       const prices=await page.locator('.tier-price').allInnerTexts();
       assert.deepEqual(prices.map(v=>v.replace(/\s+/g,' ').trim()),['PKR 9,000 / month','PKR 18,000 / month','PKR 30,000 / month']);
       for(const plan of ['Starter','Growth','Premium']){
-        const url=new URL(await page.getByRole('link',{name:'Enquire about '+plan}).getAttribute('href'));
+        const url=new URL(await page.getByRole('link',{name:'Enquire about '+plan,exact:true}).getAttribute('href'));
         assert.equal(url.pathname,'/923270880908');
         assert.match(url.searchParams.get('text'),new RegExp(plan+' plan'));
       }
@@ -210,6 +210,41 @@ const sizes = [
       assert.equal(await noComparisonScript.locator('.tier-price:visible').count(),3);
     } finally { await noComparisonScript.close(); }
     console.log('PASS service comparison: all package inclusions, responsive rows, keyboard jump, public rates and plan inquiries, contrast and no-JS content');
+
+    // Public standalone catalogue: responsive group cards and keyboard-reachable inquiry links.
+    const cataloguePrices=['PKR 3,000 / project','PKR 7,000 / project','PKR 1,800 / project','PKR 1,500 / project','PKR 2,500 / project','PKR 1,000 / project','PKR 700 / project','PKR 6,500 / month','PKR 12,000 / project','PKR 20,000 / project','PKR 30,000 / project'];
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:800});
+      await page.goto(base+'/services.html');
+      const jump=page.getByRole('link',{name:'Browse standalone services',exact:true});
+      await jump.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(base+'/services.html#service-catalogue');
+      const catalogue=page.locator('.service-catalogue');
+      assert.equal(await catalogue.locator('.catalogue-card').count(),11);
+      assert.deepEqual((await catalogue.locator('.catalogue-price').allInnerTexts()).map(t=>t.replace(/\s+/g,' ').trim()),cataloguePrices);
+      for(const group of await catalogue.locator('.catalogue-grid').all()){
+        const cards=await group.locator('.catalogue-card').evaluateAll(els=>els.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,right:e.getBoundingClientRect().right,bottom:e.getBoundingClientRect().bottom})));
+        assert.ok(cards.every(c=>c.x>=0&&c.right<=width));
+        if(width<=600) assert.ok(cards.every((c,i)=>i===0||c.y>=cards[i-1].bottom));
+        else assert.ok(cards[1].x>=cards[0].right);
+      }
+      for(const link of await catalogue.locator('.catalogue-inquiry').all()){
+        await link.focus();
+        assert.ok((await link.boundingBox()).height>=44);
+        assert.notEqual(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+        assert.equal(new URL(await link.getAttribute('href')).pathname,'/923270880908');
+      }
+      assert.deepEqual((await page.evaluate(readableText)).failures,[],'standalone catalogue contrast at '+width);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    }
+    const noCatalogueScript=await browser.newPage({javaScriptEnabled:false});
+    try {
+      await noCatalogueScript.goto(base+'/services.html');
+      assert.equal(await noCatalogueScript.locator('.catalogue-card:visible').count(),11);
+      assert.equal(await noCatalogueScript.locator('.catalogue-inquiry:visible').count(),11);
+    } finally { await noCatalogueScript.close(); }
+    console.log('PASS standalone rates: eleven cards, group layout, links, keyboard focus, contrast and no-JS content');
 
     // Real loaded media, intact attribution and keyboard-operable sample storyboard.
     for (const width of [320,390,1280]) {

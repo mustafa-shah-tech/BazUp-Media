@@ -412,3 +412,22 @@
 @media (max-width: 780px) {
   .case-study-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Standalone rate card: three service categories with accessible inquiry links. */
+.service-hero-links { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.services-page main .service-catalogue { background: var(--page-paper); scroll-margin-top: 100px; }
+.service-catalogue .section-sub { max-width: 68ch; }
+.catalogue-jumps { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
+.catalogue-jumps a, .catalogue-inquiry { display: inline-flex; align-items: center; min-height: 44px; color: var(--page-accent); font: 750 var(--text-small)/1.5 var(--font-head); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.catalogue-group { margin-top: clamp(32px,5vw,60px); scroll-margin-top: 100px; }
+.catalogue-group h3 { font: 800 clamp(1.4rem,2.8vw,2rem)/1.3 var(--font-head); color: var(--page-ink); letter-spacing: -.025em; margin-bottom: 18px; }
+.catalogue-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.catalogue-card { min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #fffdf9; border: 1px solid var(--page-rule); border-top: 3px solid var(--gold); border-radius: 14px; padding: clamp(18px,2.7vw,28px); scroll-margin-top: 100px; overflow-wrap: anywhere; }
+.catalogue-card h4 { color: var(--page-ink); font: 800 clamp(1.1rem,1.7vw,1.35rem)/1.35 var(--font-head); }
+.catalogue-price { color: var(--page-ink); font: 800 clamp(1.45rem,2.4vw,2rem)/1.3 var(--font-head); font-variant-numeric: tabular-nums; }
+.catalogue-price span { display: block; font: 600 var(--text-small)/1.5 var(--font-head); color: var(--page-muted); }
+.catalogue-card ul { list-style: disc; padding-inline-start: 1.1em; display: grid; gap: 9px; color: var(--page-muted); font-size: var(--text-body); line-height: 1.65; }
+.catalogue-card .catalogue-inquiry { margin-top: auto; align-self: flex-start; }
+.catalogue-note { color: var(--page-muted); font-size: var(--text-small); line-height: 1.75; border-inline-start: 3px solid var(--gold); padding-inline-start: 14px; margin-top: 18px; }
+@media (max-width: 900px) { .catalogue-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .catalogue-grid { grid-template-columns: minmax(0,1fr); } .service-hero-links { flex-direction: column; align-items: flex-start; } }
