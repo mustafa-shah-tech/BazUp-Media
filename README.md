@@ -109,6 +109,14 @@ Run the dependency-free motion regression tests with `node --test tests/motion.t
 
 ---
 
+## Interactive service cards
+
+Homepage service cards and all five core service cards use native HTML disclosure controls for optional deliverable details. They work with mouse, touch and keyboard without JavaScript. Homepage service links jump directly to the corresponding core service; plan features and WhatsApp links remain unchanged.
+
+Run `node --test tests/*.test.cjs` to check both service-card structure and motion regressions.
+
+---
+
 ## Mobile Menu
 
 Full-screen overlay — slides in from the right edge on hamburger tap.
