@@ -36,7 +36,7 @@ test('homepage service links land on unique matching services', () => {
 });
 
 test('all three existing plan inquiries still point to their intended WhatsApp plan', () => {
-  for (const plan of ['Starter', 'Standard', 'Premium']) {
+  for (const plan of ['Starter', 'Growth', 'Premium']) {
     const link = services.match(new RegExp('<a href="(https://wa\\.me/[^"]+)"[^>]+id="' + plan.toLowerCase() + '-plan-btn"'));
     assert.ok(link);
     const url = new URL(link[1]);

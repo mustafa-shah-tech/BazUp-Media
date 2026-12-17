@@ -73,9 +73,11 @@
 .services-page main .tier-card.featured { border: 2px solid #ad8c24; background: var(--page-ink); color: var(--page-paper); }
 .services-page main .tier-card.featured::before { content: 'Recommended'; box-shadow: none; letter-spacing: .04em; }
 .services-page main .tier-name { font-size: 1.6rem; letter-spacing: -.04em; text-transform: none; line-height: 1.2; color: var(--page-ink); }
-.services-page main .tier-cta-label { color: var(--page-muted); font-size: var(--text-body); margin-top: 4px; }
+.services-page main .tier-price { color: var(--page-ink); font-size: clamp(1.5rem,2.5vw,2.15rem); line-height: 1.25; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.services-page main .tier-price span { display: block; color: var(--page-muted); margin: 4px 0 0; font-size: var(--text-small); }
 .services-page main .tier-card.featured .tier-name { color: var(--page-paper); }
-.services-page main .tier-card.featured .tier-cta-label { color: #efd75a; opacity: 1; }
+.services-page main .tier-card.featured .tier-price { color: #efd75a; }
+.services-page main .tier-card.featured .tier-price span { color: #c2c9d3; }
 .services-page main .tier-card.featured .tier-feature { color: #e3e8ef; }
 .services-page main .tier-card.featured .tier-divider { background: #ffffff29; }
 .services-page main .tier-cta { margin-top: auto; }

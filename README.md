@@ -18,7 +18,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 |---|---|
 | `index.html` | Hero, platform trust strip, services overview, gated testimonials |
 | `about.html` | Agency mission, values, working roles and collaboration |
-| `services.html` | Service descriptions, package comparison and private quotes |
+| `services.html` | Service descriptions, public monthly rates and package comparison |
 | `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
 
@@ -234,7 +234,7 @@ npx serve .
 
 ## Pricing Policy
 
-Monthly service inclusions are displayed on `services.html`. Starter, Standard and Premium prices are provided by private quotation; no prices are published. Paid campaign management and advertising spend are not specified in the monthly plans and must be confirmed in the quote.
+Approved monthly social media packages are published on `services.html`: Starter PKR 9,000, Growth PKR 18,000 and Premium PKR 30,000 per month. Premium includes ads management; advertising spend is separate. Agree platforms, scheduling, approvals and any extra scope or costs before work begins. Standalone service prices are deferred to C04.
 
 ---
 
@@ -293,7 +293,7 @@ When publishing real team profiles, confirm each person's name, role, biography,
 
 ## Service descriptions and package comparison (Task 21)
 
-The services page explains each core service and its intended purpose, adds plan-fit descriptions and clearer plan-specific quote links, and compares the existing published monthly inclusions in a responsive semantic table. The Starter, Standard and Premium platform counts, monthly posts and reels, community coverage, content services, stories, reporting and strategy-call descriptions are unchanged. “Not listed” is used where the current offer does not specify a feature, rather than assuming inclusion or exclusion. Existing plan-specific WhatsApp targets are unchanged. No public prices, guaranteed outcomes or new scope commitments are added; paid campaign management and ad spend must be clarified during quotation.
+Historical Task 21 baseline (superseded by C03): the services page explained each core service and added plan-fit descriptions, quote links and a responsive semantic table. The Starter, Standard and Premium platform counts, monthly posts and reels, community coverage, content services, stories, reporting and strategy-call descriptions are unchanged. “Not listed” is used where the current offer does not specify a feature, rather than assuming inclusion or exclusion. Existing plan-specific WhatsApp targets are unchanged. No public prices, guaranteed outcomes or new scope commitments are added; paid campaign management and ad spend must be clarified during quotation.
 
 When package terms change, update both the cards and the comparison table together, confirm changes with the business owner, and update the regression assertions.
 
@@ -305,7 +305,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 |---|---|---|
 | C01 | Corporate identity, mission, vision and values | Implemented — verified via pull request checks |
 | C02 | Approved founder profile and About page | Implemented — verified via pull request checks |
-| C03 | Public monthly PKR pricing and package deliverables | Pending |
+| C03 | Public monthly PKR pricing and package deliverables | Implemented — verified via pull request checks |
 | C04 | Updated digital growth services | Pending |
 | C05 | Educational media and entrepreneurship roadmap | Pending |
 | C06 | Navigation, homepage and SEO/social preview alignment | Pending |
@@ -313,4 +313,4 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 
 The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
 
-The owner has approved public pricing for C03. C02 publishes the approved founder biography on the About page: Muhammad Mudassir Shah, BS Economics student at the University of Malakand, selected for Malakand Entrepreneurship Club leadership (2026–27), based in Batkhela, Malakand. The editorial profile is text-only because no portrait was approved. The three working-role cards remain responsibilities, not named employees; no headcount or client claims are made. The company is described as early-stage. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.
+C03 publishes the approved monthly rate card, replacing the previous packages and private-quote policy. Cards, comparison rows and WhatsApp inquiry messages match the three approved plans. C02 publishes the approved founder biography on the About page: Muhammad Mudassir Shah, BS Economics student at the University of Malakand, selected for Malakand Entrepreneurship Club leadership (2026–27), based in Batkhela, Malakand. The editorial profile is text-only because no portrait was approved. The three working-role cards remain responsibilities, not named employees; no headcount or client claims are made. The company is described as early-stage. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.
