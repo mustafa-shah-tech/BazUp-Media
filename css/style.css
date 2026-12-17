@@ -1960,3 +1960,112 @@ details[open] .faq-icon {
     color: #fffdf9;
   }
 }
+
+/* Mobile navigation: persistent header, scrollable menu and generous targets. */
+@media (max-width: 860px) {
+  .nav.compact { height: var(--nav-height); }
+  .nav.hidden { transform: none; }
+  .nav-inner { gap: 12px; }
+  .nav-ready .nav-toggle {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #0a16282b;
+    border-radius: 10px;
+  }
+  .nav-ready .nav-toggle span { width: 22px; flex: 0 0 2px; }
+  .nav-ready .nav-toggle.open { background: #f5edcc; border-color: #ad8c24; }
+  .nav-ready .nav-toggle:focus-visible { outline-offset: 2px; }
+  .mobile-menu {
+    inset: var(--nav-height) 0 0;
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - var(--nav-height));
+    max-height: calc(100dvh - var(--nav-height));
+    padding: 24px clamp(18px, 5vw, 48px) calc(24px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    align-items: stretch;
+  }
+  .mobile-menu > a {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    color: #f1ece0;
+    font-size: clamp(18px, 3.8vw, 25px);
+  }
+  .mobile-menu > a.active {
+    color: #f0d455;
+    background: #ffffff0d;
+    border-inline-start: 3px solid #d4b100;
+    padding-inline-start: 9px;
+  }
+  .mobile-menu .mobile-cta {
+    flex: 0 0 auto;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .mobile-menu .mobile-cta .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+  .mobile-menu .mobile-cta .btn-outline {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+  .mobile-menu .mobile-cta .btn-whatsapp {
+    background: transparent;
+    color: #f1ece0;
+    border: 1px solid #b7c1ce;
+  }
+  .mobile-menu .mobile-socials {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 24px;
+  }
+  .mobile-menu .mobile-socials a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    color: #e3e8ef;
+    border: 1px solid #ffffff35;
+    border-radius: 8px;
+  }
+  /* No JavaScript: keep the standard page links available, not a dead toggle. */
+  .nav:not(.nav-ready) { position: static; height: auto; }
+  .nav:not(.nav-ready) .nav-inner { flex-wrap: wrap; padding-block: 10px; }
+  .nav:not(.nav-ready) .nav-toggle { display: none; }
+  .nav:not(.nav-ready) .nav-links { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 0 16px; }
+  .nav:not(.nav-ready) .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-col, .footer-brand { min-width: 0; overflow-wrap: anywhere; }
+  .footer-socials .social-icon { width: 44px; height: 44px; }
+  .wa-float {
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 600px) {
+  .contact-page main .form-group input:not([type="hidden"]),
+  .contact-page main .form-group textarea { font-size: 16px; }
+  .footer-bottom { padding-bottom: 52px; }
+  .home-page .home-service-card a { min-height: 44px; }
+}
+@media (max-width: 860px) and (hover: none) {
+  .mobile-menu > a:hover:not(.active) { color: #f1ece0; padding-inline-start: 12px; }
+  .mobile-menu > a.active { padding-inline-start: 9px; }
+}
