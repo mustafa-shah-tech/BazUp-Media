@@ -1,0 +1,81 @@
+// Optional hosted browser test: npm install --no-save --no-package-lock playwright@1.56.1
+// npx playwright install chromium; start a static server, then node tests/mobile-browser.cjs
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.env.TEST_SITE || 'http://127.0.0.1:8080';
+const pages = ['index.html', 'about.html', 'services.html', 'portfolio.html', 'contact.html', 'privacy.html'];
+const sizes = [
+  { width: 320, height: 568 }, { width: 360, height: 640 },
+  { width: 390, height: 844 }, { width: 768, height: 1024 },
+  { width: 844, height: 390 }, { width: 860, height: 900 },
+  { width: 861, height: 900 }, { width: 1280, height: 800 }
+];
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      for (const name of pages) {
+        await page.goto(base + '/' + name, { waitUntil: 'domcontentloaded' });
+        await page.locator('.nav-ready').waitFor();
+        const layout = await page.evaluate(() => {
+          const width = document.documentElement.clientWidth;
+          const overflow = [...document.querySelectorAll('main *, footer *, .nav-inner *')]
+            .filter(el => el.getClientRects().length && getComputedStyle(el).position !== 'fixed')
+            .filter(el => { const rect = el.getBoundingClientRect(); return rect.width > 0 && (rect.left < -2 || rect.right > width + 2); })
+            .map(el => el.tagName + '.' + (typeof el.className === 'string' ? el.className : '')).slice(0, 15);
+          return { width, scrollWidth: document.documentElement.scrollWidth, overflow,
+            toggle: getComputedStyle(document.querySelector('.nav-toggle')).display,
+            desktop: getComputedStyle(document.querySelector('.nav-links')).display };
+        });
+        assert.ok(layout.scrollWidth <= layout.width + 1, name + ' at ' + size.width + ' document overflow');
+        assert.deepEqual(layout.overflow, [], name + ' at ' + size.width + ' element overflow');
+        assert.equal(layout.toggle === 'flex', size.width <= 860);
+        assert.equal(layout.desktop === 'none', size.width <= 860);
+        if (size.width <= 860) {
+          await page.evaluate(() => window.scrollTo(0, Math.min(500, document.documentElement.scrollHeight - innerHeight)));
+          await page.waitForFunction(() => document.querySelector('.nav').getBoundingClientRect().top >= -1);
+          const toggle = page.locator('.nav-toggle');
+          assert.ok((await toggle.boundingBox()).height >= 44);
+          await toggle.click();
+          await page.locator('.mobile-menu.open').waitFor();
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+          assert.equal(await page.locator('main').getAttribute('aria-hidden'), 'true');
+          assert.equal(await page.evaluate(() => document.documentElement.style.overflow), 'hidden');
+          assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Home');
+          const menu = page.locator('.mobile-menu');
+          assert.ok(await menu.evaluate(el => Math.abs(el.getBoundingClientRect().top - document.querySelector('.nav').getBoundingClientRect().bottom) < 2));
+          const cta = menu.getByRole('link', {name: 'Book a Free Consultation'});
+          assert.ok((await cta.boundingBox()).height >= 48);
+          await menu.locator('.mobile-socials a').last().scrollIntoViewIfNeeded();
+          assert.ok(await menu.locator('.mobile-socials a').last().isVisible());
+          await page.keyboard.press('Escape');
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+          assert.equal(await page.evaluate(() => document.activeElement.id), 'nav-toggle-btn');
+          assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '');
+        }
+      }
+      console.log('PASS all six pages at ' + size.width + '×' + size.height);
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(base + '/index.html');
+    await page.locator('.nav-toggle').click();
+    await page.locator('.mobile-menu .mobile-socials a').last().focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'nav-toggle-btn');
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await page.locator('.mobile-menu .mobile-socials a').last().evaluate(el=>document.activeElement===el));
+    await page.setViewportSize({width:1280,height:800});
+    await page.waitForFunction(() => !document.querySelector('.mobile-menu').classList.contains('open'));
+    assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '');
+    await page.close();
+    const fallback = await browser.newPage({ viewport:{width:320,height:568}, javaScriptEnabled:false });
+    await fallback.goto(base + '/index.html');
+    assert.ok(await fallback.locator('.nav-links a').first().isVisible());
+    assert.equal(await fallback.locator('.nav-toggle').isVisible(), false);
+    await fallback.locator('.nav-links a').filter({hasText:'Services'}).click();
+    assert.ok(fallback.url().endsWith('/services.html'));
+    console.log('PASS keyboard, desktop resize and no-JavaScript navigation');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
