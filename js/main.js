@@ -1,6 +1,6 @@
 /* ============================================================
    BazUp Media — main.js
-   Nav toggle, logo uploader, form handler, scroll effects
+   Navigation, form handler, progressive motion
    ============================================================ */
 
 (function () {
@@ -317,31 +317,46 @@
     if (submitButton) submitButton.disabled = false;
   }
 
-  /* ── Intersection fade-in ────────────────────────────── */
-  function initFadeIn() {
-    if (!('IntersectionObserver' in window)) return;
+  /* ── One-time, progressively enhanced motion ───────────────── */
+  function initMotion() {
+    if (!('IntersectionObserver' in window) || !window.matchMedia) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches) return;
 
-    const style = document.createElement('style');
-    style.textContent = [
-      '.fade-in{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease}',
-      '.fade-in.visible{opacity:1;transform:none}',
-      '.fade-in-up{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease}',
-      '.fade-in-up.visible{opacity:1;transform:none}'
-    ].join('');
-    document.head.appendChild(style);
+    // Content is visible by default. Only visible regions receive a short
+    // animation; keyboard focus, missing JS and observer failures never hide it.
+    const targets = $$([
+      '.home-hero-copy', '.home-hero-visual', '.home-platform-bar',
+      '.home-section-heading', '.home-service-card', '.home-process-grid > li',
+      '.home-work-grid > div', '.home-faq-grid > div:first-child', '.home-final-panel',
+      '.inner-hero-grid > div', '.inner-hero-grid > p',
+      '.about-copy', '.approach-panel', '.service-chip', '.tier-card',
+      '.portfolio-feature', '.showcase-card', '.contact-info', '.contact-form', '.cta-banner'
+    ].join(', '));
 
-    const obs = new IntersectionObserver(function (entries) {
+    if (!targets.length) return;
+    const pending = new Set(targets);
+    const observer = new window.IntersectionObserver(function (entries) {
+      if (preference.matches) return;
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const delay = el.dataset.delay || 0;
-          setTimeout(function () { el.classList.add('visible'); }, +delay);
-          obs.unobserve(el);
-        }
+        if (!entry.isIntersecting || !pending.delete(entry.target)) return;
+        entry.target.classList.add('motion-enter');
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+      if (!pending.size) observer.disconnect();
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
 
-    $$('.fade-in, .fade-in-up').forEach(function (el) { obs.observe(el); });
+    targets.forEach(function (el) { observer.observe(el); });
+
+    // Respect changes to OS/browser accessibility preferences mid-session.
+    if (preference.addEventListener) {
+      preference.addEventListener('change', function (event) {
+        if (!event.matches) return;
+        observer.disconnect();
+        pending.clear();
+        targets.forEach(function (el) { el.classList.remove('motion-enter'); });
+      });
+    }
   }
 
   /* ── Boot ────────────────────────────────────────────── */
@@ -351,6 +366,6 @@
     initMobileMenu();
     initPlatformChips();
     initContactForm();
-    initFadeIn();
+    initMotion();
   });
 })();
