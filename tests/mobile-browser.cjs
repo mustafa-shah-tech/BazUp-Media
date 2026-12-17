@@ -147,6 +147,43 @@ const sizes = [
     } finally { await noAboutScript.close(); }
     console.log('PASS About mission, role layout and service links, keyboard focus, contrast and no-JS content');
 
+    // Compare the existing package inclusions in a responsive semantic table.
+    for (const width of [320,390,768,1280]) {
+      await page.setViewportSize({width,height:800});
+      await page.goto(base+'/services.html');
+      const jump=page.getByRole('link',{name:'Compare monthly plans',exact:true});
+      await jump.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(base+'/services.html#plan-comparison');
+      const comparison=page.getByRole('table',{name:'Compare monthly plans'});
+      assert.ok(await comparison.isVisible());
+      assert.equal(await comparison.getByRole('columnheader').count(),4);
+      assert.equal(await comparison.getByRole('rowheader').count(),8);
+      assert.equal(await comparison.getByRole('cell').count(),24);
+      for (const row of await comparison.locator('tbody tr').all()) {
+        const rect=await row.locator('th,td').evaluateAll(cells=>cells.map(el=>({left:el.getBoundingClientRect().left,top:el.getBoundingClientRect().top,right:el.getBoundingClientRect().right})));
+        assert.ok(rect.every(r=>r.left>=0&&r.right<=width));
+        assert.ok(rect.slice(1).every(r=>Math.abs(r.top-rect[1].top)<1));
+        if(width<=680) assert.ok(rect[0].top<rect[1].top);
+        else assert.ok(Math.abs(rect[0].top-rect[1].top)<1);
+      }
+      assert.match(await page.locator('.plan-quote-note').innerText(),/Prices are provided privately/);
+      for(const plan of ['Starter','Standard','Premium']){
+        const url=new URL(await page.getByRole('link',{name:'Request '+plan+' Quote'}).getAttribute('href'));
+        assert.equal(url.pathname,'/923270880908');
+        assert.match(url.searchParams.get('text'),new RegExp(plan+' plan'));
+      }
+      assert.deepEqual((await page.evaluate(readableText)).failures,[],'comparison contrast at '+width);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    }
+    const noComparisonScript=await browser.newPage({javaScriptEnabled:false});
+    try {
+      await noComparisonScript.goto(base+'/services.html');
+      assert.equal(await noComparisonScript.getByRole('table',{name:'Compare monthly plans'}).getByRole('cell').count(),24);
+      assert.equal(await noComparisonScript.locator('.tier-cta:visible').count(),3);
+    } finally { await noComparisonScript.close(); }
+    console.log('PASS service comparison: all package inclusions, responsive rows, keyboard jump, private quote links, contrast and no-JS content');
+
     // Real loaded media, intact attribution and keyboard-operable sample storyboard.
     for (const width of [320,390,1280]) {
       await page.setViewportSize({width,height:800});

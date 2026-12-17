@@ -18,7 +18,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 |---|---|
 | `index.html` | Hero, platform trust strip, services overview, gated testimonials |
 | `about.html` | Agency mission, values, working roles and collaboration |
-| `services.html` | Full service tier breakdown and pricing |
+| `services.html` | Service descriptions, package comparison and private quotes |
 | `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
 
@@ -234,7 +234,7 @@ npx serve .
 
 ## Pricing Policy
 
-Pricing is displayed transparently on the `services.html` page. Tiers include Starter, Standard, and Premium, reflecting a mix of organic growth and paid ad services.
+Monthly service inclusions are displayed on `services.html`. Starter, Standard and Premium prices are provided by private quotation; no prices are published. Paid campaign management and advertising spend are not specified in the monthly plans and must be confirmed in the quote.
 
 ---
 
@@ -289,3 +289,10 @@ Run `node --test tests/*.test.cjs` and the existing browser workflow. Browser fi
 The About page describes BazUp Media’s mission and values, the three areas of work (strategy and account management, content and creative, and campaigns and performance), and how customers can collaborate. Each role links to the corresponding service. These are responsibilities, not named staff profiles or claims about headcount. The page retains the existing consultation CTA and has no invented founders, portraits, credentials, awards, dates, or performance guarantees.
 
 When publishing real team profiles, confirm each person's name, role, biography, relevant credentials and permission to publish any photo or personal details. Keep private verification evidence outside the public repository. Add only approved, accurate profiles; do not use generated or stock portraits to imply a real employee. Review the page and update its assertions when real profiles are added.
+
+
+## Service descriptions and package comparison (Task 21)
+
+The services page explains each core service and its intended purpose, adds plan-fit descriptions and clearer plan-specific quote links, and compares the existing published monthly inclusions in a responsive semantic table. The Starter, Standard and Premium platform counts, monthly posts and reels, community coverage, content services, stories, reporting and strategy-call descriptions are unchanged. “Not listed” is used where the current offer does not specify a feature, rather than assuming inclusion or exclusion. Existing plan-specific WhatsApp targets are unchanged. No public prices, guaranteed outcomes or new scope commitments are added; paid campaign management and ad spend must be clarified during quotation.
+
+When package terms change, update both the cards and the comparison table together, confirm changes with the business owner, and update the regression assertions.
