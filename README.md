@@ -19,7 +19,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 | `index.html` | Hero, platform trust strip, services overview, social proof |
 | `about.html` | About the agency and mission |
 | `services.html` | Full service tier breakdown and pricing |
-| `portfolio.html` | Client results and case studies |
+| `portfolio.html` | Clearly labeled campaign concepts, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
 
 ---
@@ -250,3 +250,13 @@ Private client project. All rights reserved.
 Freelance Web Developer — [Fiverr](https://fiverr.com) · [GitHub](https://github.com/mustafa-shah-tech)
 
 Built with clean code and zero dependencies.
+
+
+## Portfolio samples (Task 17)
+
+The gallery contains two original fictional campaign concepts using AI-generated product photographs and editable HTML design copy, plus a written 15-second reel storyboard. The existing illustrative campaign remains. No client commission, publication or results are claimed. The WebP assets are 840 × 1120 pixels (3:4) and lazy-loaded:
+
+- `assets/portfolio-cafe-concept.webp`: generated editorial café photo of cappuccino and croissant in warm morning light, with an espresso-brown background.
+- `assets/portfolio-skincare-concept.webp`: generated editorial photo of an unlabeled amber skincare bottle on travertine against sage green.
+
+These images were generated with the built-in image generation tool, without logos or text (copy is composed in HTML). Only add real client samples after confirming permission and provenance. The portfolio displays no invented metrics, testimonials or client attributions.

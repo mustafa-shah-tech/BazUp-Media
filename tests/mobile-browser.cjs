@@ -113,6 +113,32 @@ const sizes = [
       }
     }
     console.log('PASS rendered text contrast on seven pages at mobile and desktop widths, including mobile menus and form controls');
+    // Real loaded media, intact attribution and keyboard-operable sample storyboard.
+    for (const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:800});
+      await page.goto(base+'/portfolio.html');
+      assert.equal(await page.locator('.sample-disclosure').count(),2);
+      for (const img of await page.locator('.sample-poster img').all()) {
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate(el=>el.decode());
+        const data=await img.evaluate(el=>({w:el.naturalWidth,h:el.naturalHeight,ratio:el.width/el.height,loaded:el.complete}));
+        assert.equal(data.w,840); assert.equal(data.h,1120); assert.ok(data.loaded);
+        assert.ok(Math.abs(data.ratio-.75)<.01);
+      }
+      const script=page.locator('.sample-script');
+      const summary=script.locator('summary');
+      assert.equal(await script.getAttribute('open'),null);
+      await summary.focus(); await page.keyboard.press('Enter');
+      assert.notEqual(await script.getAttribute('open'),null);
+      assert.equal(await script.locator('li:visible').count(),3);
+      const contrastAudit=await page.evaluate(readableText);
+      assert.deepEqual(contrastAudit.failures,[],'portfolio storyboard contrast at '+width);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+      await page.keyboard.press('Space');
+      assert.equal(await script.getAttribute('open'),null);
+    }
+    console.log('PASS portfolio samples: loaded optimized images, visible attribution and accessible storyboard at three widths');
+
     await page.setViewportSize({width:390,height:844});
     await page.goto(base + '/index.html');
     await page.locator('.nav-toggle').click();
@@ -210,6 +236,10 @@ const sizes = [
     assert.equal(await fallback.locator('#contact-name').isDisabled(),true);
     assert.equal(await fallback.locator('#contact-submit-btn').isDisabled(),true);
     assert.equal(await fallback.getByRole('link',{name:'Message us on WhatsApp'}).isVisible(),true);
+    await fallback.goto(base+'/portfolio.html');
+    assert.equal(await fallback.locator('.sample-disclosure:visible').count(),2);
+    await fallback.locator('.sample-script summary').click();
+    assert.equal(await fallback.locator('.sample-script li:visible').count(),3);
     console.log('PASS keyboard, desktop resize and no-JavaScript navigation/form fallback');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
