@@ -12,9 +12,9 @@
     body { margin: 0; min-height: 100vh; padding: 24px; background: var(--ivory); color: var(--navy); font: 16px/1.6 system-ui, sans-serif; display: grid; place-items: center; }
     main { width: min(100%, 620px); text-align: center; padding: clamp(24px, 6vw, 56px); background: #fff; border: 1px solid #0a16281a; border-radius: 24px; box-shadow: 0 14px 48px #0a162812; }
     .brand { display: inline-block; font-weight: 800; text-decoration: none; color: var(--navy); font-size: 20px; }
-    .code { margin: 24px 0 0; font-weight: 800; font-size: clamp(64px, 16vw, 120px); line-height: 1; color: var(--navy); letter-spacing: -.06em; }
+    .code { margin: 24px 0 0; font-weight: 800; font-size: clamp(76px, 18vw, 144px); line-height: 1; color: var(--navy); letter-spacing: -.06em; }
     .code span { color: #8a7100; }
-    h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.15; margin: 16px 0; }
+    h1 { font-size: clamp(26px, 6vw, 42px); letter-spacing: -.045em; line-height: 1.12; margin: 16px 0; }
     p { margin: 0 auto 24px; max-width: 420px; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .actions a { text-decoration: none; padding: 13px 20px; border-radius: 8px; font-weight: 700; color: var(--navy); border: 2px solid var(--navy); min-width: 150px; }
@@ -22,6 +22,8 @@
     a:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
     .privacy { margin: 20px 0 0; font-size: 14px; }
     .privacy a { color: var(--navy); }
+    .actions a:hover { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+    @media (max-width: 400px) { body { padding: 14px; } .actions a { flex: 1 1 100%; min-width: 0; } }
   </style>
 </head>
 <body>

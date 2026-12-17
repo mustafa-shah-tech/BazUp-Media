@@ -28,8 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
 </head>
-<body>
+<body class="inner-page portfolio-page">
 
 <!-- ░░ NAV ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
 <nav class="nav" role="navigation" aria-label="Main navigation">
@@ -99,12 +100,12 @@
 <main>
 <!-- ░░ PAGE HERO ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
 <section class="page-hero page-top" aria-labelledby="portfolio-page-heading">
-  <div class="container text-center">
-    <span class="tag">Our Work</span>
-    <h1 class="section-heading" id="portfolio-page-heading">See Examples of Our Work</h1>
-    <p class="section-sub centered">
-      Here is what we create for every client. Real campaigns and case studies will be added as our client base grows.
-    </p>
+  <div class="container inner-hero-grid">
+    <div>
+      <p class="inner-kicker">Our work</p>
+      <h1 class="section-heading" id="portfolio-page-heading">Creative work with <em>a purpose.</em></h1>
+    </div>
+    <p class="section-sub">Explore the kind of content, campaigns and reporting we can create for your brand. Illustrative concepts are not client case studies.</p>
   </div>
 </section>
 
@@ -114,47 +115,46 @@
 
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:8px;">
       <div>
-        <h2 class="section-heading" id="portfolio-grid-heading" style="font-size:clamp(22px,3vw,32px);">Sample Work</h2>
-        <p class="section-sub" style="margin-top:6px;">Content designs, post campaigns, and growth results will appear below.</p>
+        <h2 class="section-heading" id="portfolio-grid-heading" style="font-size:clamp(22px,3vw,32px);">Illustrative campaign concept</h2>
+        <p class="section-sub" style="margin-top:6px;">A visual example of the kind of brand direction we can develop.</p>
       </div>
       <a href="contact.html" class="btn btn-primary" id="portfolio-contact-cta">Work With Us</a>
     </div>
 
+    <figure class="portfolio-feature">
+      <img src="assets/home-campaign.webp" width="1200" height="1200" alt="Illustrative navy and gold creative campaign shown on a laptop and phone" loading="lazy" decoding="async">
+      <figcaption><p class="inner-kicker">Concept study</p><h3>Consistent creative across platforms</h3><p>One visual direction adapted to social content and digital campaign layouts. This AI-generated illustration is a design concept, not commissioned client work or evidence of campaign results.</p></figcaption>
+    </figure>
+    <h2 class="section-heading portfolio-capabilities-heading">What we can create</h2>
     <div class="portfolio-showcase" role="list">
 
       <article class="showcase-card fade-in" data-delay="0" role="listitem">
-        <div class="sc-icon" aria-hidden="true">📸</div>
-        <h4>Branded Post Design</h4>
+        <h3>Branded Post Design</h3>
         <p>Scroll-stopping visuals designed for your brand. Every post is created to match your identity and capture attention in the feed.</p>
       </article>
 
       <article class="showcase-card fade-in" data-delay="80" role="listitem">
-        <div class="sc-icon" aria-hidden="true">🎬</div>
-        <h4>Reels and Short Video</h4>
+        <h3>Reels and Short Video</h3>
         <p>Fast-paced, engaging video content designed for TikTok, Instagram Reels, and Facebook Shorts. Built to reach new audiences and drive follows.</p>
       </article>
 
       <article class="showcase-card fade-in" data-delay="160" role="listitem">
-        <div class="sc-icon" aria-hidden="true">✍️</div>
-        <h4>Captions and Copywriting</h4>
-        <p>Every caption is written in your brand voice with proven engagement hooks, calls to action, and optimised hashtag sets.</p>
+        <h3>Captions and Copywriting</h3>
+        <p>Every caption is written in your brand voice with relevant engagement hooks, calls to action, and optimised hashtag sets.</p>
       </article>
 
       <article class="showcase-card fade-in" data-delay="0" role="listitem">
-        <div class="sc-icon" aria-hidden="true">📊</div>
-        <h4>Growth Reporting</h4>
+        <h3>Growth Reporting</h3>
         <p>Monthly reports showing follower growth, reach, engagement rate, and key wins. You always know exactly what is happening on your accounts.</p>
       </article>
 
       <article class="showcase-card fade-in" data-delay="80" role="listitem">
-        <div class="sc-icon" aria-hidden="true">🎯</div>
-        <h4>Paid Ad Campaigns</h4>
+        <h3>Paid Ad Campaigns</h3>
         <p>Targeted Meta and TikTok ads that reach the right people at the right time. We manage the full campaign from creative to budget to results.</p>
       </article>
 
       <article class="showcase-card fade-in" data-delay="160" role="listitem">
-        <div class="sc-icon" aria-hidden="true">💬</div>
-        <h4>Community Management</h4>
+        <h3>Community Management</h3>
         <p>We handle comments, DMs, and inbox messages on your behalf. Every interaction is managed professionally to build trust and convert followers into customers.</p>
       </article>
 
@@ -168,9 +168,9 @@
 <section class="section-sm">
   <div class="container">
     <div class="cta-banner">
-      <span class="tag">Ready to Be Featured Here?</span>
-      <h2 class="section-heading">Let's Create Your Success Story</h2>
-      <p class="section-sub">Start with a free consultation. Your business could be our next portfolio highlight.</p>
+      
+      <h2 class="section-heading">Let's create something together.</h2>
+      <p class="section-sub">Start with a free consultation to discuss your brand and goals.</p>
       <div class="cta-actions">
         <a href="contact.html" class="btn btn-primary btn-lg" id="portfolio-cta-contact">Contact Us</a>
       </div>
