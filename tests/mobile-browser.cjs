@@ -58,6 +58,61 @@ const sizes = [
       }
       console.log('PASS all six pages at ' + size.width + '×' + size.height);
     }
+    // Read the rendered text/background colors, including alpha compositing.
+    // Large text requires 3:1; normal text requires 4.5:1. Disabled controls,
+    // hidden content, decorative SVG and pseudo elements are not text samples.
+    const readableText = () => {
+      const rgb = value => {
+        const parts = value.match(/[\d.]+/g).map(Number);
+        return [parts[0], parts[1], parts[2], parts[3] ?? 1];
+      };
+      const composite = (top, bottom) => top.slice(0,3).map((v,i) => v*top[3]+bottom[i]*(1-top[3]));
+      const luminance = c => c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+        .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+      const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+      const background = el => {
+        const chain = [];
+        for(let ancestor=el; ancestor; ancestor=ancestor.parentElement) chain.unshift(rgb(getComputedStyle(ancestor).backgroundColor));
+        return chain.reduce((bg,fg)=>composite(fg,bg),[255,255,255]);
+      };
+      const failures = [], samples = [];
+      for(const el of document.querySelectorAll('body *')) {
+        if(el.closest('svg,script,style,noscript,[inert],:disabled') || !el.getClientRects().length) continue;
+        if(!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent.trim())) continue;
+        if(!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) continue;
+        const style = getComputedStyle(el), bg = background(el);
+        const ratio = contrast(composite(rgb(style.color),bg),bg);
+        const size = parseFloat(style.fontSize);
+        const minimum = size>=24 || (size>=18.67&&Number(style.fontWeight)>=700) ? 3 : 4.5;
+        const sample = {text:el.textContent.trim().slice(0,55),ratio:Math.round(ratio*100)/100,minimum};
+        samples.push(sample);
+        if(ratio<minimum) failures.push(sample);
+      }
+      return {count:samples.length,failures};
+    };
+    for (const width of [320,1280]) {
+      await page.setViewportSize({width,height:800});
+      for (const name of [...pages,'404.html']) {
+        await page.goto(base+'/'+name);
+        if(name==='index.html'||name==='services.html') await page.locator('details summary').first().click();
+        const audit = await page.evaluate(readableText);
+        assert.ok(audit.count>=(name==='404.html'?6:10), name+' contrast samples');
+        assert.deepEqual(audit.failures,[], name+' at '+width+' text contrast');
+        if(name==='contact.html') {
+          const controls = await page.locator('#contact-name,#contact-message').evaluateAll(elements=>elements.map(el=>({
+            size:parseFloat(getComputedStyle(el).fontSize),border:getComputedStyle(el).borderTopColor
+          })));
+          for(const c of controls) { assert.ok(c.size>=16); assert.equal(c.border,'rgb(120, 129, 141)'); }
+        }
+        if(width===320&&name!=='404.html') {
+          await page.locator('.nav-toggle').click();
+          const menuAudit=await page.evaluate(readableText);
+          assert.deepEqual(menuAudit.failures,[],name+' mobile menu contrast');
+          await page.keyboard.press('Escape');
+        }
+      }
+    }
+    console.log('PASS rendered text contrast on seven pages at mobile and desktop widths, including mobile menus and form controls');
     await page.setViewportSize({width:390,height:844});
     await page.goto(base + '/index.html');
     await page.locator('.nav-toggle').click();

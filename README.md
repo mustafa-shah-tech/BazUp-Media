@@ -69,7 +69,9 @@ All visual tokens are defined as CSS custom properties in `css/style.css`:
 --font-body: 'Inter'
 ```
 
-To retheme the site, update only the `:root` block — everything cascades automatically.
+Shared typography uses relative body, small-text and lead sizes with spacing tokens. The browser's default text size is respected. Gold (#d4b100) remains the brand accent for fills and dark surfaces; dark gold (#6f5900) is used for readable text on light backgrounds. Muted labels and footer text are strengthened, interactive form outlines use a higher-contrast border and WhatsApp uses a darker green for a distinguishable white icon.
+
+The contrast regression tests check palette pairs and rendered normal/large text on all seven pages. The browser suite also checks mobile menus, form controls and responsive layout. These are targeted readability checks, not a full accessibility certification.
 
 ---
 
