@@ -8,7 +8,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 
 ## Live Preview
 
-🌐 **[bazupmedia.online](https://bazupmedia.online)**
+🌐 **[www.bazupmedia.online](https://www.bazupmedia.online)**
 
 ---
 

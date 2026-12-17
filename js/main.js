@@ -15,8 +15,7 @@
     const path = window.location.pathname.split('/').pop() || 'index.html';
     $$('.nav-links a, .mobile-menu > a').forEach(function (a) {
       const href = a.getAttribute('href');
-      if (href === path || (path === '' && href === 'index.html') ||
-          (path === 'index.html' && href === 'index.html')) {
+      if (href === path || (path === 'index.html' && href === './')) {
         a.classList.add('active');
         a.setAttribute('aria-current', 'page');
       }
