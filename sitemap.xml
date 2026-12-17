@@ -30,4 +30,8 @@
     <priority>0.6</priority>
     <changefreq>yearly</changefreq>
   </url>
+  <url>
+    <loc>https://www.bazupmedia.online/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
 </urlset>
