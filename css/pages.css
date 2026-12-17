@@ -306,3 +306,43 @@
 .sample-script ol { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
 .sample-script li { border-inline-start: 2px solid #ad8c24; padding-inline-start: 12px; }
 @media (max-width: 780px) { .portfolio-sample-grid { grid-template-columns: minmax(0,1fr); } }
+
+
+/* Task 18: transparent strategy case studies linked to the original concepts. */
+.portfolio-page main .portfolio-case-studies { margin-block: clamp(44px,7vw,84px); }
+.case-study-intro { margin-bottom: 24px; }
+.portfolio-page main .case-study-intro .section-sub { max-width: 66ch; }
+.case-study-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2.5vw,28px); align-items: stretch; }
+.case-study-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--page-rule);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+.case-study-card:target, .case-study-card:focus-visible { outline: 3px solid #827000; outline-offset: 3px; }
+.case-study-card .case-study-header {
+  background: var(--page-ink);
+  color: var(--page-paper);
+  padding: clamp(20px,3vw,32px);
+  border-radius: 17px 17px 0 0;
+  border-bottom: 3px solid var(--gold);
+}
+.case-study-header .case-study-status { color: #efd75a; font-size: var(--text-small); font-weight: 700; margin-bottom: 12px; }
+.case-study-header h3 { font: 800 clamp(1.35rem,2.7vw,1.85rem)/1.22 var(--font-head); letter-spacing: -.025em; margin-bottom: 10px; }
+.case-study-header p:not(.case-study-status) { color: var(--dark-muted); font-size: var(--text-small); line-height: 1.6; }
+.case-study-details { padding: 8px clamp(20px,3vw,32px) 0; flex: 1; }
+.case-study-details > div { padding-block: 16px; border-bottom: 1px solid var(--page-rule); }
+.case-study-details > div:last-child { border-bottom: 0; }
+.case-study-details dt { color: var(--page-ink); font-weight: 700; margin-bottom: 6px; }
+.case-study-details dd { color: var(--page-muted); font-size: var(--text-body); line-height: 1.7; overflow-wrap: anywhere; }
+.case-study-details a, .case-study-link { font-weight: 700; color: var(--page-accent); text-decoration: underline; text-underline-offset: 4px; }
+.case-study-link { display: flex; align-items: center; min-height: 44px; font-size: var(--text-small); width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.case-study-result { background: #faf7f0; border: 1px solid #ded8c8; border-radius: 10px; color: var(--page-ink); padding: 14px 16px; margin: 0 clamp(20px,3vw,32px) clamp(20px,3vw,32px); font-size: var(--text-small); line-height: 1.6; }
+.case-study-evidence { color: var(--page-muted); margin-top: 20px; max-width: 68ch; font-size: var(--text-small); }
+#cafe-sample-heading, #skincare-sample-heading, #case-studies-heading { scroll-margin-top: calc(var(--nav-height) + 24px); }
+@media (max-width: 780px) {
+  .case-study-grid { grid-template-columns: minmax(0,1fr); }
+}
