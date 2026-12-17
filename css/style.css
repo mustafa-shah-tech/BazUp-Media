@@ -215,61 +215,64 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: 100%;
 }
 
-/* Logo area */
+/* Logo area — original eagle emblem paired with the accessible wordmark. */
 .nav-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
   position: relative;
+  min-width: 0;
 }
 
 .logo-mark {
-  width: 44px;
-  height: 44px;
-  position: relative;
-  cursor: pointer;
-  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(10, 22, 40, .12);
+  border-radius: 11px;
+  background: #fff;
+  overflow: hidden;
 }
 
-.logo-mark img.logo-custom {
-  width: 44px;
-  height: 44px;
+.logo-mark .brand-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 6px;
-}
-
-.logo-mark .logo-svg-wrap {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .logo-text {
   display: flex;
   flex-direction: column;
-  line-height: 1;
+  line-height: 1.05;
+  min-width: 0;
 }
 
 .logo-name {
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 22px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   color: var(--navy);
+  white-space: nowrap;
 }
 
-.logo-name span { color: var(--gold); }
+.logo-name span { color: #6f5900; }
 
 .logo-tagline {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.075em;
   text-transform: uppercase;
-  color: var(--navy-60);
-  margin-top: 2px;
+  color: #4c5768;
+  margin-top: 4px;
+  white-space: nowrap;
 }
+
+.nav-logo:focus-visible { outline: 3px solid #827000; outline-offset: 4px; border-radius: 8px; }
+.nav.compact .logo-mark { width: 40px; height: 40px; }
 
 /* Nav links */
 .nav-links {
@@ -906,7 +909,9 @@ footer {
 
 .footer-brand .logo-text .logo-name { color: var(--bg); }
 .footer-brand .logo-text .logo-name span { color: var(--gold); }
-.footer-brand .logo-text .logo-tagline { color: rgba(250, 247, 240, 0.5); }
+.footer-brand .logo-text .logo-tagline { color: #c2c9d3; }
+.footer-logo .logo-mark { border-color: transparent; }
+.footer-logo .logo-name { font-size: 22px; }
 
 .footer-brand-desc {
   font-size: 14px;
@@ -1589,9 +1594,9 @@ footer {
 
   .logo-name { font-size: 16px; }
   .logo-tagline { display: none; }
-  .logo-mark { width: 36px; height: 36px; }
-  .logo-mark .logo-svg-wrap,
-  .logo-mark .logo-svg-wrap img { width: 36px; height: 36px; }
+  .logo-mark, .nav.compact .logo-mark { width: 36px; height: 36px; }
+  .nav-logo { gap: 8px; }
+  .footer-logo .logo-name { font-size: 18px; }
 
   .services-list { grid-template-columns: 1fr; }
   .service-chip { padding: 16px 12px; }

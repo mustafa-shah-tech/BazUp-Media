@@ -73,6 +73,19 @@ To retheme the site, update only the `:root` block — everything cascades autom
 
 ---
 
+## Brand assets
+
+The original full logo remains at `assets/favicon.png`. The website uses an optimized emblem extracted directly from its eagle artwork, paired with the live BazUp Media wordmark and existing tagline.
+
+- `assets/brand-mark.png` — 192 × 192 px emblem for light and dark site surfaces.
+- `assets/brand-favicon-32.png` and `assets/brand-favicon-48.png` — browser/search icon PNGs.
+- `assets/brand-favicon.ico` — 16, 32 and 48 px compatibility icon.
+- `assets/apple-touch-icon.png` — 180 × 180 px home-screen icon.
+
+Keep the eagle artwork unchanged; the navy/ivory/gold palette remains the visual identity. Dark gold (#6f5900) is used for the wordmark accent on light surfaces, with the original bright gold (#d4b100) on navy. The wordmark is real text and the adjacent emblem is decorative to avoid duplicate screen-reader announcements.
+
+---
+
 ## Navigation Features
 
 The navbar (`js/main.js → initNavScroll()`) includes three scroll-driven behaviors:
