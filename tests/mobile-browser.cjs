@@ -140,6 +140,22 @@ const sizes = [
       const founderBoxes=await founder.locator('.founder-identity,.founder-bio').evaluateAll(els=>els.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,right:e.getBoundingClientRect().right,bottom:e.getBoundingClientRect().bottom})));
       if(width<=740) assert.ok(founderBoxes[1].y>=founderBoxes[0].bottom);
       else assert.ok(founderBoxes[1].x>=founderBoxes[0].right);
+      const roadmap=page.locator('.about-roadmap');
+      assert.ok(await roadmap.getByRole('heading',{name:'Our three business pillars',exact:true}).isVisible());
+      assert.deepEqual(await roadmap.locator('.pillar-status').allInnerTexts(),['Available now','In development','Future initiative']);
+      assert.equal(await roadmap.locator('.pillar-card').count(),3);
+      assert.match(await roadmap.locator('#pillar-education').innerText(),/Pashto first, with English subtitles and gradual Urdu expansion/);
+      assert.match(await roadmap.locator('#pillar-entrepreneurship').innerText(),/No programmes or enrolment dates are announced/);
+      assert.equal(await roadmap.locator('#pillar-education a,#pillar-entrepreneurship a').count(),0);
+      const pillarBoxes=await roadmap.locator('.pillar-card').evaluateAll(els=>els.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,right:e.getBoundingClientRect().right,bottom:e.getBoundingClientRect().bottom})));
+      assert.ok(pillarBoxes.every(c=>c.x>=0&&c.right<=width));
+      if(width<=740) assert.ok(pillarBoxes.every((c,i)=>i===0||c.y>=pillarBoxes[i-1].bottom));
+      else assert.ok(pillarBoxes[1].x>=pillarBoxes[0].right&&pillarBoxes[2].x>=pillarBoxes[1].right);
+      const currentServices=roadmap.getByRole('link',{name:'Explore current services',exact:true});
+      await currentServices.focus();
+      assert.ok((await currentServices.boundingBox()).height>=44);
+      assert.notEqual(await currentServices.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+      assert.equal(await currentServices.getAttribute('href'),'services.html');
       const roleSection=page.locator('.about-roles');
       assert.equal(await roleSection.locator('.about-role-card').count(),3);
       assert.equal(await page.getByRole('heading',{name:'What you can expect'}).count(),1);
@@ -165,6 +181,7 @@ const sizes = [
     try {
       await noAboutScript.goto(base+'/about.html');
       assert.equal(await noAboutScript.locator('.about-role-card:visible').count(),3);
+      assert.equal(await noAboutScript.locator('.pillar-card:visible').count(),3);
       assert.ok(await noAboutScript.getByRole('heading',{name:'Muhammad Mudassir Shah',exact:true}).isVisible());
       assert.ok(await noAboutScript.getByRole('link',{name:'Explore account management'}).isVisible());
       assert.ok(await noAboutScript.getByRole('link',{name:'Book a Free Consultation',exact:true}).last().isVisible());

@@ -15,7 +15,7 @@ test('About page communicates a mission, values and collaboration without fabric
   assert.match(main,/rather than inflated follower counts or promises of guaranteed results/);
   assert.match(main,/What you can expect/);
   assert.equal((main.match(/<h1\b/g)||[]).length,1);
-  for (const id of ['about-page-heading','philosophy-heading','founder-heading','roles-heading','collaboration-heading']) {
+  for (const id of ['about-page-heading','philosophy-heading','pillars-heading','founder-heading','roles-heading','collaboration-heading']) {
     assert.ok(main.includes('aria-labelledby="'+id+'"'));
     assert.equal((main.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
   }
@@ -57,4 +57,18 @@ test('approved founder profile is accurate, text-only and separate from working 
   assert.doesNotMatch(founder,/<img\b|<svg\b|<iframe\b|CEO|graduated|co-founder|awards|paying clients|followers|years of experience/i);
   assert.ok(main.indexOf(founder)<main.indexOf(roles));
   assert.doesNotMatch(roles,/Muhammad Mudassir Shah/);
+});
+
+test('three business pillars accurately separate current, development and future stages',()=>{
+  const roadmap=main.match(/<section class="section about-roadmap"[\s\S]*?<\/section>/)[0];
+  const cards=[...roadmap.matchAll(/<article class="pillar-card" id="([^"]+)" aria-labelledby="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(m=>m[1]),['pillar-digital','pillar-education','pillar-entrepreneurship']);
+  const [digital,education,future]=cards.map(m=>m[3]);
+  for(const [card,stage] of [[digital,'Available now'],[education,'In development'],[future,'Future initiative']]) assert.ok(card.includes('<p class="pillar-status">'+stage+'</p>'));
+  for(const text of ['Digital Growth Solutions','Social media management','branding','video editing','paid advertising and websites','href="services.html"']) assert.ok(digital.includes(text),text);
+  for(const text of ['Business Education &amp; Media','learning material is planned','economics, personal finance, business, entrepreneurship, marketing, technology, case studies and practical skills','Pashto first, with English subtitles and gradual Urdu expansion','Planned channels:','YouTube, Facebook, Instagram and TikTok']) assert.ok(education.includes(text),text);
+  for(const text of ['Entrepreneurial Development','practical workshops','business guidance within the founder’s expertise','founder interviews','research and collaboration with local institutions','depend on demonstrated demand and delivery capacity','No programmes or enrolment dates are announced']) assert.ok(future.includes(text),text);
+  assert.doesNotMatch(education+future,/<a\b|<form\b|<button\b|<iframe\b|<img\b|PKR|10 million|enrol now|register now/i);
+  assert.match(roadmap,/planned opportunities, not currently operating paid services/);
+  assert.match(roadmap,/anonymised lessons and permission where needed/);
 });

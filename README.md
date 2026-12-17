@@ -307,7 +307,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 | C02 | Approved founder profile and About page | Implemented — verified via pull request checks |
 | C03 | Public monthly PKR pricing and package deliverables | Implemented — verified via pull request checks |
 | C04 | Updated digital growth services | Implemented — verified via pull request checks |
-| C05 | Educational media and entrepreneurship roadmap | Pending |
+| C05 | Educational media and entrepreneurship roadmap | Implemented — verified via pull request checks |
 | C06 | Navigation, homepage and SEO/social preview alignment | Pending |
 | C07 | Final end-to-end verification | Pending |
 
@@ -318,3 +318,7 @@ C03 publishes the approved monthly rate card, replacing the previous packages an
 ### C04 standalone service catalogue
 
 Eleven approved prices from the client company profile: logo/basic branding (PKR 3,000), full branding (7,000), Google Business Profile (1,800), Facebook + TikTok setup (1,500), WhatsApp catalogue + Marketplace (2,500), three reels (1,000), long video up to ten minutes (700), Meta ads management (6,500/month), Starter website (12,000), Business website (20,000), and online catalogue website (30,000, up to 30 products; additional uploads PKR 75 each). Project fees are distinguished from monthly fees. The previous monthly social media plans and five core service anchors remain unchanged. The catalogue specifies approved inclusions, separate costs, account access, third-party verification and the absence of an integrated payment gateway in the catalogue website. Each service has an accurate WhatsApp inquiry link without sending or committing a purchase.
+
+### C05 business pillars and educational roadmap
+
+The About page includes a three-pillar roadmap at `about.html#business-pillars`. Digital Growth Solutions is the current service offer; Business Education & Media is in development with planned Pashto-first content, English subtitles, gradual Urdu expansion and the intended YouTube, Facebook, Instagram and TikTok channels. Planned learning topics cover economics, personal finance, business, entrepreneurship, marketing, technology, case studies and practical skills. Entrepreneurial Development is a future initiative, contingent on demonstrated demand and delivery capacity. No workshops, courses, institutions, outcomes, audiences, monetization or dates are represented as active or confirmed. The profile's aspirational audience target is not used as a public metric. Existing founder credentials, working-role cards and all C03/C04 services are unchanged. Homepage and shared navigation discoverability remain for C06.
