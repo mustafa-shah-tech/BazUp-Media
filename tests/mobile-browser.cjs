@@ -113,6 +113,40 @@ const sizes = [
       }
     }
     console.log('PASS rendered text contrast on seven pages at mobile and desktop widths, including mobile menus and form controls');
+    // About role cards are informative, accessible and link to the correct service.
+    for (const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:800});
+      await page.goto(base+'/about.html');
+      const roleSection=page.locator('.about-roles');
+      assert.equal(await roleSection.locator('.about-role-card').count(),3);
+      assert.equal(await page.getByRole('heading',{name:'What you can expect'}).count(),1);
+      assert.equal(await roleSection.locator('img').count(),0);
+      const cardBoxes=await roleSection.locator('.about-role-card').evaluateAll(cards=>cards.map(c=>({x:c.getBoundingClientRect().x,y:c.getBoundingClientRect().y,w:c.getBoundingClientRect().width})));
+      if(width<=600) assert.ok(cardBoxes.every(c=>Math.abs(c.x-cardBoxes[0].x)<1)&&cardBoxes[2].y>cardBoxes[1].y);
+      else assert.ok(cardBoxes.every(c=>Math.abs(c.y-cardBoxes[0].y)<1));
+      for (const target of ['account-management','content-creation','social-media-growth']) {
+        await page.goto(base+'/about.html');
+        const link=roleSection.locator('a[href="services.html#'+target+'"]');
+        await link.focus();
+        assert.ok((await link.boundingBox()).height>=44);
+        assert.notEqual(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+        await page.keyboard.press('Enter');
+        await page.waitForURL(base+'/services.html#'+target);
+        assert.equal(await page.locator('#'+target).count(),1);
+      }
+      await page.goto(base+'/about.html');
+      assert.deepEqual((await page.evaluate(readableText)).failures,[],'About page contrast at '+width);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    }
+    const noAboutScript=await browser.newPage({javaScriptEnabled:false});
+    try {
+      await noAboutScript.goto(base+'/about.html');
+      assert.equal(await noAboutScript.locator('.about-role-card:visible').count(),3);
+      assert.ok(await noAboutScript.getByRole('link',{name:'Explore account management'}).isVisible());
+      assert.ok(await noAboutScript.getByRole('link',{name:'Book a Free Consultation',exact:true}).last().isVisible());
+    } finally { await noAboutScript.close(); }
+    console.log('PASS About mission, role layout and service links, keyboard focus, contrast and no-JS content');
+
     // Real loaded media, intact attribution and keyboard-operable sample storyboard.
     for (const width of [320,390,1280]) {
       await page.setViewportSize({width,height:800});

@@ -17,7 +17,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 | Page | Purpose |
 |---|---|
 | `index.html` | Hero, platform trust strip, services overview, gated testimonials |
-| `about.html` | About the agency and mission |
+| `about.html` | Agency mission, values, working roles and collaboration |
 | `services.html` | Full service tier breakdown and pricing |
 | `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
@@ -282,3 +282,10 @@ Before publishing any entry:
 5. Preview and test the rendered cards on mobile and desktop before deploying. Update the Task 19 empty-production-data assertions and fixture setup when the first approved entry is published (keep the empty/invalid fixture coverage). If consent is withdrawn, remove the entry from the array and redeploy; when the array is empty the entire section disappears. Do not store private evidence or unapproved feedback in the repository history.
 
 Run `node --test tests/*.test.cjs` and the existing browser workflow. Browser fixtures simulate empty, malformed, unapproved and approved content only within the test browser, never in the public site.
+
+
+## About and working roles (Task 20)
+
+The About page describes BazUp Media’s mission and values, the three areas of work (strategy and account management, content and creative, and campaigns and performance), and how customers can collaborate. Each role links to the corresponding service. These are responsibilities, not named staff profiles or claims about headcount. The page retains the existing consultation CTA and has no invented founders, portraits, credentials, awards, dates, or performance guarantees.
+
+When publishing real team profiles, confirm each person's name, role, biography, relevant credentials and permission to publish any photo or personal details. Keep private verification evidence outside the public repository. Add only approved, accurate profiles; do not use generated or stock portraits to imply a real employee. Review the page and update its assertions when real profiles are added.
