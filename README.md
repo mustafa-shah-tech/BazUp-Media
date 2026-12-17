@@ -94,7 +94,7 @@ The navbar (`js/main.js → initNavScroll()`) includes three scroll-driven behav
 |---|---|
 | **Shadow** | Appears when `scrollY > 20px` |
 | **Compact** (56px height) | Activates when `scrollY > 80px` |
-| **Hide on scroll down** | Kicks in after `scrollY > 120px`, hides with `translateY(-100%)` |
+| **Hide on scroll down** | Desktop only, kicks in after `scrollY > 120px` |
 | **Reappear on scroll up** | Smooth slide-down on any upward scroll |
 
 Uses `requestAnimationFrame` throttling to prevent jitter. A `±4px` delta deadzone stops micro-scroll flickering. If the mobile menu is open, the nav **cannot** hide.
@@ -119,14 +119,9 @@ Run `node --test tests/*.test.cjs` to check both service-card structure and moti
 
 ## Mobile Menu
 
-Full-screen overlay — slides in from the right edge on hamburger tap.
+On screens up to 860px the header stays visible, with a 48px menu toggle. A navy slide-in menu beneath the header scrolls independently, including on short landscape screens. It has clear active-page feedback, high-contrast consultation and WhatsApp links, and 48px social targets.
 
-- **Background:** Navy (`#0a1628`)
-- **Animation:** `translateX(100%) → translateX(0)` in 0.38s with `cubic-bezier(0.4, 0, 0.2, 1)`
-- **Links:** 2rem, ivory, gold + indent on hover/active
-- **Hamburger icon:** Turns white when overlay is open (`z-index: 1001` above overlay)
-- **CTA buttons:** Book Free Consultation + Chat on WhatsApp
-- **Social strip:** Instagram, TikTok, Facebook, LinkedIn icons at the bottom, muted ivory → gold on hover
+The menu locks background scrolling, isolates background content, traps keyboard focus, supports Escape, and restores focus when closed or resized. When JavaScript is unavailable, ordinary page navigation remains visible. Mobile form controls use 16px text to avoid unwanted iOS input zoom.
 
 ---
 
