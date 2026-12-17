@@ -132,8 +132,23 @@
     const form = $('#contact-form');
     if (!form) return;
 
+    // An edited inquiry must be prepared again; never reuse an old handoff.
+    var status = document.getElementById('form-status');
+    var link = document.getElementById('form-whatsapp-link');
+    function invalidateHandoff() {
+      if (status) status.classList.remove('show');
+      if (link) link.removeAttribute('href');
+    }
+
+    form.addEventListener('input', invalidateHandoff);
+    form.addEventListener('change', invalidateHandoff);
+    form.addEventListener('click', function (e) {
+      if (e.target.closest('.pchip')) invalidateHandoff();
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      invalidateHandoff();
 
       // Basic client-side validation
       let valid = true;
@@ -170,11 +185,8 @@
 
       var waUrl = 'https://wa.me/923270880908?text=' + encodeURIComponent(text);
 
-      form.reset();
-
-      /* Prepare a handoff, not a delivery confirmation. */
-      var status = document.getElementById('form-status');
-      var link = document.getElementById('form-whatsapp-link');
+      /* Keep all inquiry fields and platform selections available for retry or editing.
+         WhatsApp does not report whether the customer actually sends the message. */
       if (link) link.href = waUrl;
       if (status) status.classList.add('show');
 
