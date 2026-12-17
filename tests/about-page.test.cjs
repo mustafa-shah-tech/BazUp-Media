@@ -10,7 +10,8 @@ const roles=main.match(/<section class="section about-roles"[\s\S]*?<\/section>/
 test('About page communicates a mission, values and collaboration without fabricated proof',()=>{
   assert.match(main,/Our mission/);
   assert.match(main,/What guides our work/);
-  assert.match(main,/Transparent reporting/);
+  assert.match(main,/Integrity/);
+  assert.match(main,/Our vision/);
   assert.match(main,/rather than inflated follower counts or promises of guaranteed results/);
   assert.match(main,/What you can expect/);
   assert.equal((main.match(/<h1\b/g)||[]).length,1);

@@ -1,6 +1,6 @@
 # BazUp Media
 
-> **We Grow Your Business** — Organic social media growth and paid ads for local businesses. Real followers, real engagement, real results.
+> **Empowering Businesses. Inspiring Entrepreneurs.** — A business growth and educational media company. Digital growth services are available; business education is in development.
 
 A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, and JavaScript. No frameworks. No build step. Deploys anywhere.
 
@@ -77,7 +77,7 @@ The contrast regression tests check palette pairs and rendered normal/large text
 
 ## Brand assets
 
-The original full logo remains at `assets/favicon.png`. The website uses an optimized emblem extracted directly from its eagle artwork, paired with the live BazUp Media wordmark and existing tagline.
+The original full logo remains at `assets/favicon.png`. The website uses an optimized emblem extracted directly from its eagle artwork, paired with the live BazUp Media wordmark and corporate tagline.
 
 - `assets/brand-mark.png` — 192 × 192 px emblem for light and dark site surfaces.
 - `assets/brand-favicon-32.png` and `assets/brand-favicon-48.png` — browser/search icon PNGs.
@@ -296,3 +296,21 @@ When publishing real team profiles, confirm each person's name, role, biography,
 The services page explains each core service and its intended purpose, adds plan-fit descriptions and clearer plan-specific quote links, and compares the existing published monthly inclusions in a responsive semantic table. The Starter, Standard and Premium platform counts, monthly posts and reels, community coverage, content services, stories, reporting and strategy-call descriptions are unchanged. “Not listed” is used where the current offer does not specify a feature, rather than assuming inclusion or exclusion. Existing plan-specific WhatsApp targets are unchanged. No public prices, guaranteed outcomes or new scope commitments are added; paid campaign management and ad spend must be clarified during quotation.
 
 When package terms change, update both the cards and the comparison table together, confirm changes with the business owner, and update the regression assertions.
+
+## Client company profile update (2027)
+
+Original improvement roadmap paused after Task 21; resume at Task 22 once the client update is complete.
+
+| Task | Scope | Status |
+|---|---|---|
+| C01 | Corporate identity, mission, vision and values | Implemented — verified via pull request checks |
+| C02 | Approved founder profile and About page | Pending |
+| C03 | Public monthly PKR pricing and package deliverables | Pending |
+| C04 | Updated digital growth services | Pending |
+| C05 | Educational media and entrepreneurship roadmap | Pending |
+| C06 | Navigation, homepage and SEO/social preview alignment | Pending |
+| C07 | Final end-to-end verification | Pending |
+
+The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
+
+The owner has approved public pricing and publication of the supplied founder biography. Implement these in C03 and C02 respectively, not in C01. No unapproved portraits, client results or staffing claims. Update legacy homepage SEO and social preview imagery during C06.

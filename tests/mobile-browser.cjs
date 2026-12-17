@@ -33,6 +33,21 @@ const sizes = [
         assert.deepEqual(layout.overflow, [], name + ' at ' + size.width + ' element overflow');
         assert.equal(layout.toggle === 'flex', size.width <= 860);
         assert.equal(layout.desktop === 'none', size.width <= 860);
+        const tagline = page.locator('.footer-brand .logo-tagline');
+        assert.ok(await tagline.isVisible(), name+' footer tagline');
+        assert.equal((await tagline.innerText()).replace(/\s+/g,' ').trim(),'Empowering Businesses. Inspiring Entrepreneurs.');
+        const brandBounds = await page.evaluate(()=>{
+          const brand=document.querySelector('.nav-logo').getBoundingClientRect();
+          const nav=document.querySelector('.nav-inner').getBoundingClientRect();
+          const neighbor=document.querySelector(innerWidth<=860?'.nav-toggle':'.nav-links').getBoundingClientRect();
+          return {fits:brand.top>=nav.top-1 && brand.bottom<=nav.bottom+1 && brand.right<=neighbor.left+1};
+        });
+        assert.ok(brandBounds.fits,name+' brand fits navigation at '+size.width);
+        if(name==='about.html'){
+          assert.ok(await page.getByRole('heading',{name:'Our mission',exact:true}).isVisible());
+          assert.ok(await page.getByRole('heading',{name:'Our vision',exact:true}).isVisible());
+          assert.equal(await page.locator('.approach-panel dt').count(),4);
+        }
         if (size.width <= 860) {
           await page.evaluate(() => window.scrollTo(0, Math.min(500, document.documentElement.scrollHeight - innerHeight)));
           await page.waitForFunction(() => document.querySelector('.nav').getBoundingClientRect().top >= -1);

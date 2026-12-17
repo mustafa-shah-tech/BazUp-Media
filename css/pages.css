@@ -17,6 +17,8 @@
 .inner-page main .cta-banner .cta-actions { margin: 0; justify-content: flex-start; }
 .inner-page main a:focus-visible, .inner-page main button:focus-visible { outline: 3px solid #827000; outline-offset: 4px; }
 .inner-page main .cta-banner a:focus-visible { outline-color: #f0d455; }
+.about-page main .page-hero h1 { max-width: 18ch; overflow-wrap: anywhere; }
+.about-copy .about-vision-heading { font: 800 clamp(1.5rem,2.7vw,2.25rem)/1.2 var(--font-head); color: var(--page-ink); margin-top: 30px; }
 .about-page main .section { background: #fffdf9; }
 .about-editorial { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,6vw,80px); align-items: start; }
 .about-copy > p:not(.inner-kicker) { color: var(--page-muted); line-height: 1.8; margin-top: 20px; max-width: 56ch; font-size: var(--text-lead); }
