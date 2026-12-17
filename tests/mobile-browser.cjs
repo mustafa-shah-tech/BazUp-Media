@@ -69,6 +69,42 @@ const sizes = [
     await page.setViewportSize({width:1280,height:800});
     await page.waitForFunction(() => !document.querySelector('.mobile-menu').classList.contains('open'));
     assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '');
+    // Verify the actual rendered icons and FAQ state, including at narrow widths.
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({width, height: 800});
+      await page.goto(base + '/index.html');
+      assert.equal(await page.locator('.home-service-card .service-card-icon svg').count(), 3);
+      assert.equal(await page.locator('.ui-icon-arrow').count(), 9);
+      assert.equal(await page.locator('.faq-icon').count(), 6);
+      const faq = page.locator('.faq-q').first();
+      assert.equal(await faq.locator('.icon-vertical').evaluate(el => getComputedStyle(el).visibility), 'visible');
+      await faq.click();
+      assert.equal(await faq.locator('.icon-vertical').evaluate(el => getComputedStyle(el).visibility), 'hidden');
+      await faq.press('Space');
+      assert.equal(await faq.locator('.icon-vertical').evaluate(el => getComputedStyle(el).visibility), 'visible');
+      await page.goto(base + '/services.html');
+      assert.equal(await page.locator('.service-chip .service-card-icon svg').count(),5);
+      assert.ok(await page.locator('.service-card-icon svg').first().evaluate(el => el.getBoundingClientRect().width === 24));
+    }
+    console.log('PASS icon rendering and FAQ indicators at phone and desktop widths');
+    // Test the form's plain-text handoff locally; never open an external WhatsApp window.
+    await page.addInitScript(() => { window.open = url => { window.__testHandoff = String(url); return null; }; });
+    await page.goto(base + '/contact.html');
+    await page.locator('#contact-name').fill('Test Person');
+    await page.locator('#contact-business').fill('Example Business');
+    await page.locator('#contact-email').fill('test@example.com');
+    await page.locator('#contact-phone').fill('+12025550123');
+    await page.locator('#contact-message').fill('Test inquiry & details');
+    await page.getByRole('group', {name:'Select platforms'}).getByRole('button',{name:'Instagram'}).click();
+    await page.locator('#contact-submit-btn').click();
+    const handoff = new URL(await page.evaluate(() => window.__testHandoff));
+    assert.equal(handoff.origin, 'https://wa.me');
+    assert.equal(handoff.pathname, '/923270880908');
+    const message = handoff.searchParams.get('text');
+    for (const field of ['Name: Test Person','Business: Example Business','Email: test@example.com','My WhatsApp/Phone: +12025550123','Platforms: Instagram','Message:\nTest inquiry & details']) assert.ok(message.includes(field), field);
+    assert.doesNotMatch(message, /\p{Extended_Pictographic}/u);
+    assert.equal(await page.locator('#form-whatsapp-link').getAttribute('href'), handoff.href);
+    console.log('PASS locally intercepted plain-text WhatsApp handoff (no message sent)');
     await page.close();
     const fallback = await browser.newPage({ viewport:{width:320,height:568}, javaScriptEnabled:false });
     await fallback.goto(base + '/index.html');

@@ -17,7 +17,7 @@
 .home-lead { color: var(--home-muted); font-size: clamp(1rem, 1.35vw, 1.15rem); max-width: 50ch; margin-top: 24px; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .home-button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 13px 21px; border: 1.5px solid transparent; border-radius: 8px; font-family: var(--font-head); font-size: 14px; font-weight: 750; text-align: center; transition: transform .18s ease, background .18s ease, border-color .18s ease; line-height: 1.4; }
-.home-button span, .home-text-link span, .home-service-card a span { font-size: 1.2em; line-height: 1; }
+.home-button .ui-icon-arrow, .home-text-link .ui-icon-arrow, .home-service-card a .ui-icon-arrow { width: 18px; height: 18px; }
 .home-button-primary { background: var(--home-gold); color: var(--home-navy); border-color: var(--home-gold); }
 .home-button-primary:hover { background: #e4c125; border-color: #e4c125; transform: translateY(-2px); }
 .home-button-secondary { border-color: var(--home-navy); color: var(--home-navy); background: transparent; }
@@ -40,8 +40,7 @@
 .home-service-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .home-service-card { min-width: 0; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--home-border); background: white; border-radius: 14px; display: flex; flex-direction: column; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
 .home-service-card:hover { border-color: #ad8c24; box-shadow: 0 14px 32px #0a16280d; transform: translateY(-3px); }
-.home-service-icon { width: 46px; height: 46px; display: grid; place-items: center; background: #f5edcc; color: #6f5900; border-radius: 10px; margin-bottom: 26px; }
-.home-service-icon svg { width: 25px; height: 25px; }
+.home-service-icon.service-card-icon { margin-bottom: 26px; }
 .home-service-card h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 800; }
 .home-service-card p { font-size: 15px; margin-top: 14px; margin-bottom: 26px; color: var(--home-muted); }
 .home-service-card a, .home-text-link { color: #5e4d00; font-weight: 750; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 4px; }

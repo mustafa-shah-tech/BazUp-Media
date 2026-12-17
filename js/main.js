@@ -325,12 +325,12 @@
 
       var text =
         'Hi BazUp Media! I just filled out your contact form.\n\n' +
-        '\uD83D\uDC64 Name: '     + name     + '\n' +
-        '\uD83C\uDFE2 Business: ' + business + '\n' +
-        (email     ? '\uD83D\uDCE7 Email: '              + email     + '\n' : '') +
-        (phone     ? '\uD83D\uDCF1 My WhatsApp/Phone: '  + phone     + '\n' : '') +
-        (platforms ? '\uD83D\uDCF2 Platforms: '          + platforms + '\n' : '') +
-        '\n\uD83D\uDCAC Message:\n' + message;
+        'Name: '     + name     + '\n' +
+        'Business: ' + business + '\n' +
+        (email     ? 'Email: '              + email     + '\n' : '') +
+        (phone     ? 'My WhatsApp/Phone: '  + phone     + '\n' : '') +
+        (platforms ? 'Platforms: '          + platforms + '\n' : '') +
+        '\nMessage:\n' + message;
 
       var waUrl = 'https://wa.me/923270880908?text=' + encodeURIComponent(text);
 

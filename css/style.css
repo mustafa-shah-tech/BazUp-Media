@@ -1743,14 +1743,15 @@ footer {
 }
 
 .faq-icon {
-  font-size: 1.4rem;
-  font-weight: 400;
-  color: var(--gold);
-  transition: transform 0.3s ease;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-inline-start: 10px;
+  color: #6f5900;
 }
 
-details[open] .faq-icon {
-  transform: rotate(45deg);
+details[open] .faq-icon .icon-vertical {
+  visibility: hidden;
 }
 
 .faq-a {
@@ -2069,3 +2070,19 @@ details[open] .faq-icon {
   .mobile-menu > a:hover:not(.active) { color: #f1ece0; padding-inline-start: 12px; }
   .mobile-menu > a.active { padding-inline-start: 9px; }
 }
+
+
+/* Decorative line icons: shared 24px grid, currentColor, no external font. */
+.ui-icon { display: block; flex-shrink: 0; }
+.service-card-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: #f5edcc;
+  color: #6f5900;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.service-card-icon .ui-icon { width: 24px; height: 24px; }
