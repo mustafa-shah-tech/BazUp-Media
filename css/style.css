@@ -1344,6 +1344,22 @@ footer {
   box-shadow: 0 0 0 3px rgba(212, 177, 0, 0.12);
 }
 
+.form-group [aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.form-group [aria-invalid="true"]:focus {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.form-error {
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
 .form-group textarea { resize: vertical; min-height: 130px; }
 
 .form-row {

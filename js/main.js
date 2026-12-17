@@ -140,6 +140,65 @@
       if (link) link.removeAttribute('href');
     }
 
+    // Format checks only: no email delivery or phone ownership verification.
+    var validationFields = $$('input[required], input[type="email"], textarea[required]', form);
+
+    function validationMessage(field) {
+      var value = field.value.trim();
+      if (!value) {
+        if (!field.required) return '';
+        return {
+          name: 'Enter your name.',
+          business: 'Enter your business name.',
+          phone: 'Enter your WhatsApp or phone number.',
+          message: 'Enter a message.'
+        }[field.name] || 'Complete this field.';
+      }
+
+      if (field.type === 'email') {
+        var domain = value.slice(value.lastIndexOf('@') + 1);
+        if (field.validity.typeMismatch ||
+            !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(domain)) {
+          return 'Enter a valid email address, such as name@example.com.';
+        }
+      }
+
+      if (field.type === 'tel') {
+        var digits = value.replace(/\D/g, '');
+        var international = value.startsWith('+') || value.startsWith('00');
+        if (value.startsWith('00')) digits = digits.slice(2);
+        if (!/^\+?(?:\d|\(\d+\))(?:[\d .-]|\(\d+\))*$/.test(value) ||
+            !/[\d)]$/.test(value) ||
+            (international && digits.startsWith('0')) ||
+            digits.length < 7 || digits.length > 15) {
+          return 'Enter a valid phone number with 7–15 digits. Include your country code for international numbers.';
+        }
+      }
+
+      return '';
+    }
+
+    function validateField(field) {
+      var message = validationMessage(field);
+      var error = document.getElementById(field.id + '-error');
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+      if (error) {
+        error.textContent = message;
+        error.hidden = !message;
+      }
+      return !message;
+    }
+
+    validationFields.forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+    });
+
     form.addEventListener('input', invalidateHandoff);
     form.addEventListener('change', invalidateHandoff);
     form.addEventListener('click', function (e) {
@@ -150,19 +209,14 @@
       e.preventDefault();
       invalidateHandoff();
 
-      // Basic client-side validation
-      let valid = true;
-      $$('[required]', form).forEach(function (field) {
-        if (!field.value.trim()) {
-          field.style.borderColor = '#ef4444';
-          valid = false;
-          field.addEventListener('input', function () {
-            field.style.borderColor = '';
-          }, { once: true });
-        }
+      var firstInvalid = null;
+      validationFields.forEach(function (field) {
+        if (!validateField(field) && !firstInvalid) firstInvalid = field;
       });
-
-      if (!valid) return;
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
 
       /* ── Build WhatsApp message from form fields ── */
       var name      = (form.querySelector('[name="name"]')      || form.querySelector('#contact-name'))      ? (form.querySelector('[name="name"]')      || form.querySelector('#contact-name')).value.trim()      : '';
