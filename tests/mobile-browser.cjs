@@ -175,6 +175,60 @@ const sizes = [
     await page.setViewportSize({width:1280,height:800});
     await page.waitForFunction(() => !document.querySelector('.mobile-menu').classList.contains('open'));
     assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '');
+    // Empty production data stays hidden; test records are provided through a
+    // browser-only route and are never written into the published homepage.
+    const testimonialSection = page.locator('#client-testimonials');
+    const testimonialCards = page.locator('#testimonial-list .testimonial-card');
+    const fixtureHome = require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+    const fixtureRoute = base+'/index.html';
+    const renderFixture = raw => async route => route.fulfill({
+      status:200, contentType:'text/html; charset=utf-8',
+      body:fixtureHome.replace('<script type="application/json" id="testimonial-data">[]</script>',
+        '<script type="application/json" id="testimonial-data">'+raw+'</script>')
+    });
+    for (const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:800});
+      await page.goto(fixtureRoute);
+      assert.equal(await testimonialSection.isVisible(), false);
+      assert.equal(await testimonialCards.count(),0);
+      assert.equal(await page.getByRole('heading',{name:'What our clients say'}).count(),0);
+      assert.equal(await testimonialSection.evaluate(el=>el.getBoundingClientRect().height),0);
+      const quote = 'TEST ONLY <img src=x onerror=alert(1)> '+ 'longword'.repeat(12);
+      const raw = JSON.stringify([
+        {approved:false,quote:'UNAPPROVED TEST',attribution:'TEST'},
+        {approved:true,quote,attribution:'TEST AUTHOR',context:'TEST SERVICE'},
+        {approved:true,quote:'SECOND TEST',attribution:'TEST ANONYMOUS'}
+      ]).replace(/</g,'\\u003c');
+      const approved = renderFixture(raw);
+      await page.route(fixtureRoute,approved);
+      try {
+        await page.goto(fixtureRoute);
+        await testimonialSection.waitFor({state:'visible'});
+        assert.equal(await testimonialCards.count(),2);
+        assert.equal(await testimonialCards.first().locator('blockquote p').textContent(),quote);
+        assert.equal(await testimonialSection.locator('img').count(),0);
+        assert.equal(await testimonialSection.getByText('UNAPPROVED TEST').count(),0);
+        assert.equal(await testimonialCards.last().locator('figcaption span').count(),0);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+        assert.deepEqual((await page.evaluate(readableText)).failures,[],'testimonial contrast at '+width);
+      } finally { await page.unroute(fixtureRoute,approved); }
+    }
+    for (const raw of ['invalid', '[{"approved":false,"quote":"TEST","attribution":"TEST"}]']) {
+      const invalid=renderFixture(raw);
+      await page.route(fixtureRoute,invalid);
+      try {
+        await page.goto(fixtureRoute);
+        assert.equal(await testimonialSection.isVisible(),false);
+        assert.equal(await testimonialCards.count(),0);
+      } finally { await page.unroute(fixtureRoute,invalid); }
+    }
+    const noTestimonialScript=await browser.newPage({javaScriptEnabled:false});
+    try {
+      await noTestimonialScript.goto(fixtureRoute);
+      assert.equal(await noTestimonialScript.locator('#client-testimonials').isVisible(),false);
+    } finally { await noTestimonialScript.close(); }
+    console.log('PASS testimonial publication gate: hidden empty, invalid and unapproved states; approved cards, plain text, contrast and no-JS fallback');
+
     // Verify the actual rendered icons and FAQ state, including at narrow widths.
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({width, height: 800});

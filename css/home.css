@@ -61,6 +61,15 @@
 .home-work-list > div { border-bottom: 1px solid var(--home-border); padding: 22px 0; display: grid; gap: 5px; }
 .home-work-list strong { font-family: var(--font-head); font-size: 1.2rem; color: var(--home-navy); }
 .home-work-list span { color: var(--home-muted); font-size: var(--text-body); }
+/* No blank space, cards or accessible heading until approved feedback exists. */
+.home-testimonials[hidden] { display: none !important; }
+.home-testimonials { background: #fffdf9; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: clamp(24px, 4vw, 36px); }
+.testimonial-card { min-width: 0; margin: 0; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--home-border); border-top: 3px solid var(--home-gold); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 24px; overflow-wrap: anywhere; }
+.testimonial-card blockquote { margin: 0; }
+.testimonial-card blockquote p { color: var(--home-navy); font-size: var(--text-body); white-space: pre-wrap; }
+.testimonial-card figcaption { margin-top: auto; display: grid; gap: 4px; font-size: var(--text-small); color: var(--home-muted); }
+.testimonial-card figcaption strong { color: var(--home-navy); font-family: var(--font-head); font-size: var(--text-body); }
 .home-faq { background: #fffdf9; }
 .home-faq-grid { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: start; gap: clamp(28px,5vw,70px); }
 .home-faq .home-text-link { margin-top: 22px; }

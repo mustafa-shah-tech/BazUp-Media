@@ -16,7 +16,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 
 | Page | Purpose |
 |---|---|
-| `index.html` | Hero, platform trust strip, services overview, social proof |
+| `index.html` | Hero, platform trust strip, services overview, gated testimonials |
 | `about.html` | About the agency and mission |
 | `services.html` | Full service tier breakdown and pricing |
 | `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
@@ -267,3 +267,18 @@ These images were generated with the built-in image generation tool, without log
 The portfolio includes two linked illustrative case studies based on the café and skincare concepts. Each documents a hypothetical brief, proposed channel strategy, the actual sample creative already in the gallery, how a real campaign could be measured, and a clear no-results status. These are not commissioned client work, live campaigns, or verified results.
 
 For any future real client case study, verify and record the client's publication permission, campaign dates and objectives, approved creative and platforms, data source, baseline and comparison windows, metric definitions, spend where relevant, and measured outcomes. If publication consent or reliable evidence is missing, do not publish it as a client case study. Keep proposed metrics separate from observed results.
+
+
+## Genuine testimonials (Task 19)
+
+The homepage testimonial system is prepared but intentionally hidden. The `testimonial-data` JSON array in `index.html` ships empty. `js/testimonials.js` shows the section only when an entry has a boolean `approved: true`, a non-blank quote, and a non-blank attribution. Optional context can identify the approved business or service. Quotes and attribution are rendered as plain text, not injected HTML. Missing, empty or malformed data and disabled JavaScript leave the section hidden. No placeholder reviews, star ratings or review schema are published.
+
+Before publishing any entry:
+
+1. Obtain the original feedback directly from a real customer and verify the engagement. Ask for honest feedback, not a positive review or a predetermined rating.
+2. Obtain explicit written publication consent covering the exact quote, attribution, optional business/service context, and website placement. Respect anonymous attribution if the customer requests it.
+3. Retain the original message, consent and verification privately outside the public GitHub repository; do not include unpublished customer details in HTML, scripts or commits. Do not materially edit or fabricate quotes or imply measured outcomes without evidence.
+4. Add only the approved public fields to the JSON array: `quote` (exact approved words), `attribution` (approved display name), `context` (optional approved text), and `approved` (boolean true). Serialize with a JSON encoder and escape literal less-than characters as `\u003c` before inserting into the HTML script block. The approval flag is a manual publication gate, not independent proof of authenticity.
+5. Preview and test the rendered cards on mobile and desktop before deploying. Update the Task 19 empty-production-data assertions and fixture setup when the first approved entry is published (keep the empty/invalid fixture coverage). If consent is withdrawn, remove the entry from the array and redeploy; when the array is empty the entire section disappears. Do not store private evidence or unapproved feedback in the repository history.
+
+Run `node --test tests/*.test.cjs` and the existing browser workflow. Browser fixtures simulate empty, malformed, unapproved and approved content only within the test browser, never in the public site.
