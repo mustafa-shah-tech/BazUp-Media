@@ -13,11 +13,12 @@
   /* ── Active nav link ─────────────────────────────────── */
   function setActiveNav() {
     const path = window.location.pathname.split('/').pop() || 'index.html';
-    $$('.nav-links a, .mobile-menu a').forEach(function (a) {
+    $$('.nav-links a, .mobile-menu > a').forEach(function (a) {
       const href = a.getAttribute('href');
       if (href === path || (path === '' && href === 'index.html') ||
           (path === 'index.html' && href === 'index.html')) {
         a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
       }
     });
   }
@@ -47,7 +48,7 @@
         if (delta > 4) {
           /* Scrolling down — hide only if mobile menu is not open */
           var menu = $('.mobile-menu');
-          if (!menu || !menu.classList.contains('open')) {
+          if ((!menu || !menu.classList.contains('open')) && !nav.contains(document.activeElement)) {
             nav.classList.add('hidden');
           }
         } else if (delta < -4) {
@@ -70,6 +71,10 @@
       }
     }, { passive: true });
 
+    nav.addEventListener('focusin', function () {
+      nav.classList.remove('hidden');
+    });
+
     updateNav();
   }
 
@@ -77,30 +82,91 @@
   function initMobileMenu() {
     const toggle = $('.nav-toggle');
     const menu   = $('.mobile-menu');
-    if (!toggle || !menu) return;
+    const nav    = $('.nav');
+    if (!toggle || !menu || !nav) return;
+
+    const mobile = window.matchMedia('(max-width: 860px)');
+    const background = $$('main, footer, .wa-float, .nav-logo, .nav-links, .nav-cta');
+    let previousOverflow = '';
+    let backgroundState = [];
+
+    function isOpen() { return menu.classList.contains('open'); }
+    function focusable() { return [toggle].concat($$('a[href]', menu)); }
+
+    function openMenu() {
+      if (!mobile.matches || isOpen()) return;
+      previousOverflow = document.body.style.overflow;
+      backgroundState = background.map(function (element) {
+        return { element: element, inert: element.inert };
+      });
+      menu.inert = false;
+      menu.removeAttribute('aria-hidden');
+      menu.classList.add('open');
+      toggle.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+      nav.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      // Keep the existing toggle inside the keyboard cycle.
+      focusable()[1]?.focus();
+      backgroundState.forEach(function (item) { item.element.inert = true; });
+    }
+
+    function closeMenu(restoreFocus) {
+      if (!isOpen()) return;
+      backgroundState.forEach(function (item) { item.element.inert = item.inert; });
+      backgroundState = [];
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      document.body.style.overflow = previousOverflow;
+      if (restoreFocus) {
+        if (mobile.matches) toggle.focus();
+        else {
+          const desktopLink = $('.nav-links a[aria-current="page"]') || $('.nav-logo');
+          if (desktopLink) desktopLink.focus();
+        }
+      }
+      menu.inert = true;
+      menu.setAttribute('aria-hidden', 'true');
+      menu.classList.remove('open');
+    }
 
     toggle.addEventListener('click', function () {
-      toggle.classList.toggle('open');
-      menu.classList.toggle('open');
-      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+      if (isOpen()) closeMenu(true);
+      else openMenu();
     });
 
-    // Close when a link is tapped
     $$('a', menu).forEach(function (a) {
-      a.addEventListener('click', function () {
-        toggle.classList.remove('open');
-        menu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', function () { closeMenu(true); });
     });
 
-    // Close on outside click
     document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
-        toggle.classList.remove('open');
-        menu.classList.remove('open');
-        document.body.style.overflow = '';
+      if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) closeMenu(true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+      } else if (e.key === 'Tab') {
+        const items = focusable();
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !items.includes(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !items.includes(active))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
+    });
+
+    mobile.addEventListener('change', function () {
+      if (!mobile.matches) closeMenu(true);
     });
   }
 

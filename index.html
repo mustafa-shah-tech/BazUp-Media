@@ -67,7 +67,7 @@
     </div>
 
     <!-- Mobile toggle -->
-    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" id="nav-toggle-btn">
+    <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" id="nav-toggle-btn">
       <span></span><span></span><span></span>
     </button>
 
@@ -75,7 +75,7 @@
 </nav>
 
 <!-- Mobile Menu -->
-<div class="mobile-menu" role="navigation" aria-label="Mobile navigation" id="mobile-menu">
+<div class="mobile-menu" role="navigation" aria-label="Mobile navigation" id="mobile-menu" aria-hidden="true" inert>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="services.html">Services</a>

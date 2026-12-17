@@ -334,7 +334,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .nav-toggle.open span {
-  background: var(--bg);
+  background: var(--navy);
+}
+
+.nav-toggle:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+.mobile-menu a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.nav:focus-within {
+  transform: none;
 }
 
 /* ── Mobile Menu — Full Screen Overlay ───────────────── */
@@ -1587,7 +1602,7 @@ footer {
 
   .nav-toggle { width: 26px; }
 
-  .mobile-menu { padding: 18px 14px 24px; }
+  .mobile-menu { padding: calc(var(--nav-height) + 22px) 14px 24px; }
   .mobile-menu a { font-size: 16px; }
 
   .cta-banner { padding: 28px 14px; border-radius: var(--radius-md); }
