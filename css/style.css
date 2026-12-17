@@ -1352,21 +1352,21 @@ footer {
   gap: 18px;
 }
 
-.form-success {
+.form-status {
   display: none;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #15803d;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--navy);
   border-radius: var(--radius-sm);
   padding: 14px 18px;
   font-size: 14px;
   font-weight: 500;
   margin-top: 12px;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.form-success.show { display: flex; }
+.form-status.show { display: grid; }
+.form-status a { text-decoration: underline; font-weight: 600; }
 
 /* ─── Divider ─────────────────────────────────────────────── */
 .divider {
