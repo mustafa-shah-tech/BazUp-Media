@@ -28,6 +28,17 @@
 .approach-panel dl > div:last-child { padding-bottom: 0; }
 .approach-panel dt { color: #efd75a; font-family: var(--font-head); font-weight: 800; font-size: 1rem; }
 .approach-panel dd { color: #c2c9d3; margin-top: 5px; font-size: var(--text-body); }
+/* Approved founder biography: editorial layout without a fabricated portrait. */
+.about-page main .about-founder { background: var(--page-paper); border-top: 1px solid var(--page-rule); }
+.founder-profile { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(24px,5vw,72px); align-items: start; background: #fffdf9; border: 1px solid var(--page-rule); border-inline-start: 4px solid var(--gold); border-radius: 14px; padding: clamp(22px,4vw,48px); }
+.founder-identity, .founder-bio { min-width: 0; overflow-wrap: anywhere; }
+.founder-identity .section-heading { max-width: 16ch; color: var(--page-ink); }
+.founder-location { margin-top: 14px; color: var(--page-muted); font-size: var(--text-small); line-height: 1.65; }
+.founder-bio { display: grid; gap: 16px; color: var(--page-muted); line-height: 1.75; font-size: var(--text-body); }
+.founder-bio .founder-stage { border-top: 1px solid var(--page-rule); padding-top: 16px; font-weight: 600; }
+@media (max-width: 740px) {
+  .founder-profile { grid-template-columns: minmax(0,1fr); }
+}
 /* About: clear agency positioning and role-based responsibilities. */
 .about-page main .about-roles { background: var(--page-paper); border-block: 1px solid var(--page-rule); }
 .about-section-intro { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: end; gap: 24px 48px; margin-bottom: 32px; }
