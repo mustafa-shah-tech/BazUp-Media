@@ -1426,7 +1426,6 @@ footer {
   justify-content: center;
   box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
   transition: transform var(--transition), box-shadow var(--transition);
-  animation: wa-pulse 2.5s infinite;
 }
 
 .wa-float:hover {
@@ -1435,10 +1434,6 @@ footer {
   animation: none;
 }
 
-@keyframes wa-pulse {
-  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45); }
-  50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.65); }
-}
 
 .wa-float svg { width: 30px; height: 30px; fill: white; }
 
@@ -1763,11 +1758,11 @@ details[open] .faq-icon {
   color: var(--navy-60);
   line-height: 1.75;
   margin: 16px 0 0 0;
-  animation: faq-slide-down 0.3s ease-out;
+  animation: faq-slide-down 0.28s cubic-bezier(.22,1,.36,1);
 }
 
 @keyframes faq-slide-down {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: .88; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1821,3 +1816,56 @@ details[open] .faq-icon {
 .privacy-content a, .privacy-hint a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .privacy-hint { margin: 0 0 14px; font-size: 13px; line-height: 1.5; color: var(--navy-80); }
 #contact-submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ── Premium motion: content remains readable without JavaScript ── */
+@keyframes bazup-enter {
+  from { opacity: .82; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes bazup-hero-enter {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
+.motion-enter {
+  animation: bazup-enter 520ms cubic-bezier(.22,1,.36,1) var(--motion-delay, 0ms) backwards;
+}
+/* Keep above-the-fold content fully opaque and limit stagger to 120ms. */
+.home-hero-copy.motion-enter, .home-hero-visual.motion-enter,
+.inner-hero-grid > .motion-enter {
+  animation-name: bazup-hero-enter;
+}
+.home-hero-visual.motion-enter, .inner-hero-grid > p.motion-enter,
+.home-service-card.motion-enter:nth-child(2), .home-process-grid > .motion-enter:nth-child(2),
+.service-chip.motion-enter:nth-child(2n), .tier-card.motion-enter:nth-child(2),
+.showcase-card.motion-enter:nth-child(3n + 2) { --motion-delay: 60ms; }
+.home-service-card.motion-enter:nth-child(3), .home-process-grid > .motion-enter:nth-child(3),
+.tier-card.motion-enter:nth-child(3), .showcase-card.motion-enter:nth-child(3n) { --motion-delay: 120ms; }
+
+.motion-enter:focus-within { animation: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home-page .home-text-link, .home-page .home-service-card a,
+  .inner-page .tiers-note a { transition: color .22s ease, text-underline-offset .22s ease; }
+  .home-page .home-text-link:hover, .home-page .home-service-card a:hover,
+  .inner-page .tiers-note a:hover { color: #0a1628; text-underline-offset: 6px; }
+}
+.btn:not(:disabled):active, .home-button:active {
+  transform: translateY(0) scale(.985);
+}
+@media (hover: none) {
+  .btn:hover, .home-page .home-button:hover, .home-page .home-service-card:hover,
+  .inner-page .tier-card:hover, .inner-page .service-chip:hover, .inner-page .showcase-card:hover,
+  .wa-float:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .nav.hidden { transform: none; }
+  .btn:hover, .btn:not(:disabled):active, .home-page .home-button:hover,
+  .home-page .home-button:active, .home-page .home-service-card:hover,
+  .inner-page .tier-card:hover, .inner-page .service-chip:hover, .inner-page .showcase-card:hover,
+  .wa-float:hover { transform: none; }
+}

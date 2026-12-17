@@ -101,6 +101,14 @@ Uses `requestAnimationFrame` throttling to prevent jitter. A `±4px` delta deadz
 
 ---
 
+## Motion and accessibility
+
+Short, once-per-visit entrance animations use native IntersectionObserver and CSS, without new libraries. Content stays readable before JavaScript runs and when observers are unavailable. The hero remains fully opaque; cards use brief staggered movement and hover/tap feedback. Reduced-motion preferences disable animations, transitions and smooth scrolling, including preference changes during a visit. The WhatsApp shortcut no longer pulses continuously.
+
+Run the dependency-free motion regression tests with `node --test tests/motion.test.cjs`.
+
+---
+
 ## Mobile Menu
 
 Full-screen overlay — slides in from the right edge on hamburger tap.
