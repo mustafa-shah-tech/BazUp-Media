@@ -138,6 +138,31 @@ const sizes = [
       assert.equal(await script.getAttribute('open'),null);
     }
     console.log('PASS portfolio samples: loaded optimized images, visible attribution and accessible storyboard at three widths');
+    // Strategy cases remain navigable without scripting, distinct from client results.
+    for (const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:800});
+      await page.goto(base+'/portfolio.html');
+      assert.equal(await page.locator('.case-study-card').count(),2);
+      for (const theme of ['cafe','skincare']) {
+        const link=page.locator('a.case-study-link[href="#'+theme+'-case-study"]');
+        await link.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForURL(base+'/portfolio.html#'+theme+'-case-study');
+        const card=page.locator('#'+theme+'-case-study');
+        assert.equal(await card.locator('dt').count(),4);
+        assert.match(await card.locator('.case-study-status').innerText(),/Not client work/);
+        assert.match(await card.locator('.case-study-result').innerText(),/Not launched or measured/);
+        assert.ok(await card.evaluate(el=>el.getBoundingClientRect().top>=-2));
+        const backlink=card.locator('a[href="#'+theme+'-sample-heading"]');
+        await backlink.click();
+        await page.waitForURL(base+'/portfolio.html#'+theme+'-sample-heading');
+      }
+      const contrastAudit=await page.evaluate(readableText);
+      assert.deepEqual(contrastAudit.failures,[],'case study contrast at '+width);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    }
+    console.log('PASS case study disclosures, linked creative samples, keyboard navigation and contrast at three widths');
+
 
     await page.setViewportSize({width:390,height:844});
     await page.goto(base + '/index.html');
@@ -240,6 +265,9 @@ const sizes = [
     assert.equal(await fallback.locator('.sample-disclosure:visible').count(),2);
     await fallback.locator('.sample-script summary').click();
     assert.equal(await fallback.locator('.sample-script li:visible').count(),3);
+    await fallback.locator('a.case-study-link[href="#cafe-case-study"]').click();
+    assert.ok(fallback.url().endsWith('#cafe-case-study'));
+    assert.equal(await fallback.locator('#cafe-case-study .case-study-result').isVisible(),true);
     console.log('PASS keyboard, desktop resize and no-JavaScript navigation/form fallback');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -19,7 +19,7 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 | `index.html` | Hero, platform trust strip, services overview, social proof |
 | `about.html` | About the agency and mission |
 | `services.html` | Full service tier breakdown and pricing |
-| `portfolio.html` | Clearly labeled campaign concepts, sample copy and creative capabilities |
+| `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
 
 ---
@@ -260,3 +260,10 @@ The gallery contains two original fictional campaign concepts using AI-generated
 - `assets/portfolio-skincare-concept.webp`: generated editorial photo of an unlabeled amber skincare bottle on travertine against sage green.
 
 These images were generated with the built-in image generation tool, without logos or text (copy is composed in HTML). Only add real client samples after confirming permission and provenance. The portfolio displays no invented metrics, testimonials or client attributions.
+
+
+## Case studies (Task 18)
+
+The portfolio includes two linked illustrative case studies based on the café and skincare concepts. Each documents a hypothetical brief, proposed channel strategy, the actual sample creative already in the gallery, how a real campaign could be measured, and a clear no-results status. These are not commissioned client work, live campaigns, or verified results.
+
+For any future real client case study, verify and record the client's publication permission, campaign dates and objectives, approved creative and platforms, data source, baseline and comparison windows, metric definitions, spend where relevant, and measured outcomes. If publication consent or reliable evidence is missing, do not publish it as a client case study. Keep proposed metrics separate from observed results.
