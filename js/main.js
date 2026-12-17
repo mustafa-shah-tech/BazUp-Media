@@ -211,8 +211,19 @@
       var chip = e.target.closest('.pchip');
       if (!chip) return;
 
-      chip.classList.toggle('selected');
-      chip.setAttribute('aria-pressed', chip.classList.contains('selected') ? 'true' : 'false');
+      const selectedNow = !chip.classList.contains('selected');
+      const notYet = 'Not yet on social media';
+      // "Not yet" and existing platforms describe mutually exclusive states.
+      if (selectedNow) {
+        $$('.pchip', container).forEach(function (other) {
+          if (other !== chip && (chip.dataset.value === notYet || other.dataset.value === notYet)) {
+            other.classList.remove('selected');
+            other.setAttribute('aria-pressed', 'false');
+          }
+        });
+      }
+      chip.classList.toggle('selected', selectedNow);
+      chip.setAttribute('aria-pressed', selectedNow ? 'true' : 'false');
 
       /* Collect all selected values into hidden input */
       var selected = Array.from(container.querySelectorAll('.pchip.selected'))
@@ -342,7 +353,10 @@
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
 
-    // Prevent a native form submission if JavaScript is unavailable.
+    // Enable the fields only after the validated handoff is installed.
+    // Without JavaScript, the direct WhatsApp link remains available and
+    // no personal details can be entered into a native GET submission.
+    $$('[data-contact-fields]', form).forEach(function (fieldset) { fieldset.disabled = false; });
     const submitButton = $('[type="submit"]', form);
     if (submitButton) submitButton.disabled = false;
   }

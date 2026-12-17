@@ -156,7 +156,7 @@ WhatsApp number is stored as `923270880908` across all five HTML files and `js/m
 
 ## Contact Form Setup
 
-The contact form is purely frontend. It collects all field values (Name, Email, Platforms, Message) and redirects the user directly to a pre-filled WhatsApp conversation using the `wa.me` API. No backend, keys, or third-party form services are required.
+The contact form is purely frontend and groups contact details and business goals. Name, business, phone and message are required; email and platforms are optional. Platform selections support multiple channels, while "Not yet on social media" is mutually exclusive. After validation a pre-filled WhatsApp conversation opens; the customer reviews and presses Send there. The website does not store or submit the inquiry to its own server. Without JavaScript, fields stay disabled and direct WhatsApp links remain available. No backend, keys or third-party form services are required.
 
 ---
 
