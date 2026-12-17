@@ -27,6 +27,7 @@
     var nav = $('.nav');
     if (!nav) return;
 
+    var mobile = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
     var lastY      = window.scrollY;
     var ticking    = false;
     var COMPACT_AT = 80;   /* px — shrink threshold */
@@ -43,7 +44,10 @@
       nav.classList.toggle('compact', y > COMPACT_AT);
 
       /* Hide / show — only after scrolled past threshold */
-      if (y > HIDE_AT) {
+      if (mobile && mobile.matches) {
+        // A small-screen user must never have to scroll up to reach navigation.
+        nav.classList.remove('hidden');
+      } else if (y > HIDE_AT) {
         if (delta > 4) {
           /* Scrolling down — hide only if mobile menu is not open */
           var menu = $('.mobile-menu');
@@ -74,6 +78,10 @@
       nav.classList.remove('hidden');
     });
 
+    if (mobile) {
+      if (mobile.addEventListener) mobile.addEventListener('change', updateNav);
+      else if (mobile.addListener) mobile.addListener(updateNav);
+    }
     updateNav();
   }
 
@@ -82,11 +90,12 @@
     const toggle = $('.nav-toggle');
     const menu   = $('.mobile-menu');
     const nav    = $('.nav');
-    if (!toggle || !menu || !nav) return;
+    if (!toggle || !menu || !nav || !window.matchMedia) return;
 
     const mobile = window.matchMedia('(max-width: 860px)');
     const background = $$('main, footer, .wa-float, .nav-logo, .nav-links, .nav-cta');
     let previousOverflow = '';
+    let previousRootOverflow = '';
     let backgroundState = [];
 
     function isOpen() { return menu.classList.contains('open'); }
@@ -95,8 +104,9 @@
     function openMenu() {
       if (!mobile.matches || isOpen()) return;
       previousOverflow = document.body.style.overflow;
+      previousRootOverflow = document.documentElement.style.overflow;
       backgroundState = background.map(function (element) {
-        return { element: element, inert: element.inert };
+        return { element: element, inert: element.inert, ariaHidden: element.getAttribute('aria-hidden') };
       });
       menu.inert = false;
       menu.removeAttribute('aria-hidden');
@@ -106,24 +116,35 @@
       toggle.setAttribute('aria-label', 'Close navigation menu');
       nav.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      // Keep the existing toggle inside the keyboard cycle.
-      focusable()[1]?.focus();
-      backgroundState.forEach(function (item) { item.element.inert = true; });
+      document.documentElement.style.overflow = 'hidden';
+      menu.scrollTop = 0;
+      // Move focus before making background content inaccessible.
+      const firstLink = focusable()[1];
+      if (firstLink) firstLink.focus({ preventScroll: true });
+      backgroundState.forEach(function (item) {
+        item.element.inert = true;
+        item.element.setAttribute('aria-hidden', 'true');
+      });
     }
 
     function closeMenu(restoreFocus) {
       if (!isOpen()) return;
-      backgroundState.forEach(function (item) { item.element.inert = item.inert; });
+      backgroundState.forEach(function (item) {
+        item.element.inert = item.inert;
+        if (item.ariaHidden === null) item.element.removeAttribute('aria-hidden');
+        else item.element.setAttribute('aria-hidden', item.ariaHidden);
+      });
       backgroundState = [];
       toggle.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open navigation menu');
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
       if (restoreFocus) {
-        if (mobile.matches) toggle.focus();
+        if (mobile.matches) toggle.focus({ preventScroll: true });
         else {
           const desktopLink = $('.nav-links a[aria-current="page"]') || $('.nav-logo');
-          if (desktopLink) desktopLink.focus();
+          if (desktopLink) desktopLink.focus({ preventScroll: true });
         }
       }
       menu.inert = true;
@@ -164,9 +185,18 @@
       }
     });
 
-    mobile.addEventListener('change', function () {
+    function onBreakpointChange() {
       if (!mobile.matches) closeMenu(true);
+    }
+    if (mobile.addEventListener) mobile.addEventListener('change', onBreakpointChange);
+    else if (mobile.addListener) mobile.addListener(onBreakpointChange);
+
+    // Restore the normal page when a browser returns via its back/forward cache.
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) closeMenu(true);
     });
+    // CSS keeps ordinary wrapped navigation visible until enhancement is ready.
+    nav.classList.add('nav-ready');
   }
 
 
