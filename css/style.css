@@ -1808,3 +1808,11 @@ details[open] .faq-icon {
   margin: 0;
 }
 
+
+/* Website privacy notice */
+.privacy-content { max-width: 850px; }
+.privacy-content h2 { font-family: var(--font-head); font-size: 1.3rem; margin: 28px 0 8px; }
+.privacy-content p { margin-bottom: 14px; }
+.privacy-content a, .privacy-hint a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-hint { margin: 0 0 14px; font-size: 13px; line-height: 1.5; color: var(--navy-80); }
+#contact-submit-btn:disabled { opacity: .6; cursor: not-allowed; }

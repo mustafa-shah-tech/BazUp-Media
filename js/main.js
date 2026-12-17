@@ -311,6 +311,10 @@
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
+
+    // Prevent a native form submission if JavaScript is unavailable.
+    const submitButton = $('[type="submit"]', form);
+    if (submitButton) submitButton.disabled = false;
   }
 
   /* ── Intersection fade-in ────────────────────────────── */
