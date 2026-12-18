@@ -75,7 +75,7 @@
   <a href="portfolio.html">Portfolio</a>
   <a href="contact.html">Contact</a>
   <div class="mobile-cta">
-    <a href="contact.html" class="btn btn-outline" id="mobile-contact-cta">Book a Free Consultation</a>
+    <a href="#inquiry-heading" class="btn btn-outline" id="mobile-contact-cta">Request a Free Consultation</a>
     <a href="https://wa.me/923270880908" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="mobile-whatsapp-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Chat on WhatsApp
@@ -106,7 +106,10 @@
       <p class="inner-kicker">Contact</p>
       <h1 class="section-heading" id="contact-page-heading">Let's talk about <em>your business.</em></h1>
     </div>
-    <p class="section-sub">Send us a message or reach out on WhatsApp. We offer a free initial consultation and aim to respond within 24 hours.</p>
+    <div>
+      <p class="section-sub">Tell us what you need, or reach out directly on WhatsApp. We offer a free initial consultation and aim to respond within 24 hours.</p>
+      <a class="btn btn-primary consultation-hero-cta" href="#inquiry-heading">Request a Free Consultation</a>
+    </div>
   </div>
 </section>
 
@@ -192,12 +195,30 @@
       <!-- Right: Inquiry form -->
       <div class="contact-form fade-in" data-delay="100">
         <header class="form-panel-header">
-          <h3 id="inquiry-heading">Send us a message</h3>
-          <p>Tell us about your business so we can find the right approach.</p>
+          <h3 id="inquiry-heading">Request a free consultation</h3>
+          <p>Tell us what you need. We’ll discuss your goals and agree on the next step directly with you.</p>
         </header>
         <form id="contact-form" novalidate aria-labelledby="inquiry-heading" aria-describedby="inquiry-required">
           <p class="form-required-note" id="inquiry-required">Required fields are marked with an asterisk.</p>
           <noscript><p class="form-no-script">This form requires JavaScript. Use the direct WhatsApp link below instead.</p></noscript>
+
+          <div class="form-group consultation-interest">
+            <label for="contact-service">Service of interest <span class="form-optional">(optional)</span></label>
+            <select id="contact-service" name="service" aria-describedby="contact-service-hint" disabled>
+              <option value="">Choose a service</option>
+              <option value="social-media-growth">Social media growth</option>
+              <option value="content-creation">Content creation</option>
+              <option value="account-management">Social media account management</option>
+              <option value="audience-strategy">Audience growth strategy</option>
+              <option value="lead-generation">Lead generation</option>
+              <option value="branding">Logo and branding</option>
+              <option value="digital-setup">Digital account setup</option>
+              <option value="video-editing">Video editing</option>
+              <option value="website-development">Website development</option>
+              <option value="not-sure">Not sure yet / general consultation</option>
+            </select>
+            <p class="form-field-hint" id="contact-service-hint">You can change this selection or leave it blank.</p>
+          </div>
 
           <fieldset class="inquiry-fields" data-contact-fields disabled>
             <legend>Your details</legend>
@@ -272,7 +293,7 @@
 
           <div class="form-handoff-note">
             <p class="form-handoff-title">What happens next?</p>
-            <p class="privacy-hint">By continuing, your entered details will be included in a message opened in WhatsApp. Review and send it there. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+            <p class="privacy-hint">By continuing, your entered details will be included in a message opened in WhatsApp. Review and send it there. Your consultation is a request, not a confirmed appointment. Read our <a href="privacy.html">Privacy Policy</a>.</p>
           </div>
 
           <button type="submit" disabled class="btn btn-navy form-submit" id="contact-submit-btn">

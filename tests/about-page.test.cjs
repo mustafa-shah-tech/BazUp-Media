@@ -39,7 +39,7 @@ test('all links to related services and contact have valid local destinations',(
     assert.equal((services.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
   }
   assert.match(main,/href="portfolio.html"/);
-  assert.match(main,/href="contact.html"[^>]*id="about-contact-btn"/);
+  assert.match(main,/href="contact.html#inquiry-heading"[^>]*id="about-contact-btn"/);
   assert.match(html,/<link rel="canonical" href="https:\/\/www\.bazupmedia\.online\/about\.html"/);
 });
 

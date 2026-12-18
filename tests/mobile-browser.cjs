@@ -64,7 +64,7 @@ const sizes = [
           assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Home');
           const menu = page.locator('.mobile-menu');
           assert.ok(await menu.evaluate(el => Math.abs(el.getBoundingClientRect().top - document.querySelector('.nav').getBoundingClientRect().bottom) < 2));
-          const cta = menu.getByRole('link', {name: 'Book a Free Consultation'});
+          const cta = menu.getByRole('link', {name: 'Request a Free Consultation'});
           assert.ok((await cta.boundingBox()).height >= 48);
           await menu.locator('.mobile-socials a').last().scrollIntoViewIfNeeded();
           assert.ok(await menu.locator('.mobile-socials a').last().isVisible());
@@ -135,7 +135,7 @@ const sizes = [
       assert.ok(await page.locator('#'+href.split('#')[1]).isVisible());
       await staticDetail.goto(base+'/'+name);
       assert.ok(await staticDetail.locator('h1').isVisible());
-      assert.ok(await staticDetail.locator('.detail-actions a[href="contact.html"]').isVisible());
+      assert.ok(await staticDetail.locator('.detail-actions a[href^="contact.html?service="]').isVisible());
       const staticPrice=staticDetail.locator('.detail-pricing .detail-links a').first();
       await staticPrice.focus();
       await staticPrice.press('Enter');
@@ -254,7 +254,7 @@ const sizes = [
       assert.equal(await noAboutScript.locator('.pillar-card:visible').count(),3);
       assert.ok(await noAboutScript.getByRole('heading',{name:'Muhammad Mudassir Shah',exact:true}).isVisible());
       assert.ok(await noAboutScript.getByRole('link',{name:'Explore account management'}).isVisible());
-      assert.ok(await noAboutScript.getByRole('link',{name:'Book a Free Consultation',exact:true}).last().isVisible());
+      assert.ok(await noAboutScript.getByRole('link',{name:'Request a Free Consultation',exact:true}).last().isVisible());
     } finally { await noAboutScript.close(); }
     console.log('PASS About mission, role layout and service links, keyboard focus, contrast and no-JS content');
 
@@ -469,6 +469,40 @@ const sizes = [
     console.log('PASS icon rendering and FAQ indicators at phone and desktop widths');
     // Test the form's plain-text handoff locally; never open an external WhatsApp window.
     await page.addInitScript(() => { window.open = url => { window.__testHandoff = String(url); return null; }; });
+    // Task 23: service context is preselected only from a public, approved identifier.
+    for(const name of servicePages){
+      const slug=name.slice(8,-5);
+      await page.setViewportSize({width:390,height:844});
+      await page.goto(base+'/'+name);
+      await page.locator('.detail-actions a[href^="contact.html?service="]').click();
+      await page.waitForURL(base+'/contact.html?service='+slug+'#inquiry-heading');
+      assert.equal(await page.locator('#contact-service').inputValue(),slug);
+      assert.equal(await page.locator('#contact-name').inputValue(),'');
+      assert.equal(await page.evaluate(()=>window.__testHandoff),undefined);
+    }
+    await page.goto(base+'/service-website-development.html');
+    await page.locator('#nav-toggle-btn').click();
+    await page.locator('#mobile-contact-cta').click();
+    await page.waitForURL(base+'/contact.html?service=website-development#inquiry-heading');
+    assert.equal(await page.locator('#contact-service').inputValue(),'website-development');
+    assert.equal(await page.locator('#nav-toggle-btn').getAttribute('aria-expanded'),'false');
+    // Same-page mobile consultation link must retain edited form data and service query.
+    await page.locator('#contact-name').fill('Test Person');
+    await page.locator('#nav-toggle-btn').click();
+    await page.locator('#mobile-contact-cta').click();
+    assert.equal(await page.locator('#contact-name').inputValue(),'Test Person');
+    assert.equal(await page.locator('#contact-service').inputValue(),'website-development');
+    await page.setViewportSize({width:1280,height:800});
+    await page.goto(base+'/index.html');
+    await page.locator('#hero-get-started-btn').click();
+    await page.waitForURL(base+'/contact.html#inquiry-heading');
+    assert.equal(await page.locator('#contact-service').inputValue(),'');
+    for(const query of ['service=unknown','service=%3Cscript%3E','service=website-development&service=branding','service=not-sure']){
+      await page.goto(base+'/contact.html?'+query+'#inquiry-heading');
+      assert.equal(await page.locator('#contact-service').inputValue(),'');
+      assert.equal(await page.evaluate(()=>window.__testHandoff),undefined);
+    }
+    console.log('PASS nine service-aware consultation routes, mobile CTA, safe query allowlist and generic consultation');
     await page.setViewportSize({width:320,height:700});
     await page.goto(base + '/contact.html');
     await page.locator('#contact-submit-btn').click();
@@ -490,6 +524,7 @@ const sizes = [
     await page.locator('#contact-email').fill('test@example.com');
     await page.locator('#contact-phone').fill('+12025550123');
     await page.locator('#contact-message').fill('Test inquiry & details');
+    await page.locator('#contact-service').selectOption('website-development');
     const group = page.getByRole('group', {name:'Select platforms'});
     await group.getByRole('button',{name:'Instagram'}).click();
     await group.getByRole('button',{name:'Facebook'}).click();
@@ -505,21 +540,29 @@ const sizes = [
     assert.equal(handoff.origin, 'https://wa.me');
     assert.equal(handoff.pathname, '/923270880908');
     const message = handoff.searchParams.get('text');
-    for (const field of ['Name: Test Person','Business: Example Business','Email: test@example.com','My WhatsApp/Phone: +12025550123','Platforms: Instagram','Message:\nTest inquiry & details']) assert.ok(message.includes(field), field);
+    for (const field of ['Name: Test Person','Business: Example Business','Email: test@example.com','My WhatsApp/Phone: +12025550123','Platforms: Instagram','Service of interest: Website development','Message:\nTest inquiry & details']) assert.ok(message.includes(field), field);
     assert.doesNotMatch(message, /\p{Extended_Pictographic}/u);
     assert.equal(await page.locator('#form-whatsapp-link').getAttribute('href'), handoff.href);
     assert.ok(await page.locator('#form-status').isVisible());
     assert.equal(await page.locator('#contact-message').inputValue(),'Test inquiry & details');
+    await page.locator('#contact-service').selectOption('branding');
+    assert.equal(await page.locator('#form-whatsapp-link').getAttribute('href'),null);
+    assert.equal(await page.locator('#form-status').isVisible(),false);
+    await page.locator('#contact-submit-btn').click();
+    const editedServiceMessage = new URL(await page.evaluate(() => window.__testHandoff)).searchParams.get('text');
+    assert.ok(editedServiceMessage.includes('Service of interest: Logo and branding'));
+    assert.ok(!editedServiceMessage.includes('Service of interest: Website development'));
     await page.locator('#contact-message').fill('Edited inquiry');
     assert.equal(await page.locator('#form-whatsapp-link').getAttribute('href'),null);
     assert.equal(await page.locator('#form-status').isVisible(),false);
     // Optional fields can be omitted and the old handoff must be replaced.
     await page.locator('#contact-email').fill('');
+    await page.locator('#contact-service').selectOption('');
     await group.getByRole('button',{name:'Instagram'}).click();
     await page.locator('#contact-submit-btn').click();
     const updatedMessage = new URL(await page.evaluate(() => window.__testHandoff)).searchParams.get('text');
     assert.ok(updatedMessage.includes('Message:\nEdited inquiry'));
-    assert.ok(!updatedMessage.includes('Email:') && !updatedMessage.includes('Platforms:'));
+    assert.ok(!updatedMessage.includes('Email:') && !updatedMessage.includes('Platforms:') && !updatedMessage.includes('Service of interest:'));
     assert.equal(await page.locator('[aria-invalid="true"]').count(),0);
     await page.setViewportSize({width:1280,height:800});
     assert.ok(await page.locator('#contact-submit-btn').isVisible());
@@ -535,6 +578,7 @@ const sizes = [
     assert.ok(fallback.url().endsWith('/about.html#business-pillars'));
     await fallback.goto(base + '/contact.html');
     assert.equal(await fallback.locator('#contact-name').isDisabled(),true);
+    assert.equal(await fallback.locator('#contact-service').isDisabled(),true);
     assert.equal(await fallback.locator('#contact-submit-btn').isDisabled(),true);
     assert.equal(await fallback.getByRole('link',{name:'Message us on WhatsApp'}).isVisible(),true);
     await fallback.goto(base+'/portfolio.html');

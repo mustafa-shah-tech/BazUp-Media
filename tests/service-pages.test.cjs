@@ -35,7 +35,7 @@ test('service details provide unique content, client preparation, scope and acce
   titles.add(title);descriptions.add(description);
   assert.match(html,/<nav class="detail-breadcrumb" aria-label="Breadcrumb">/);
   assert.match(html,/href="services.html">Services<\/a>/);
-  assert.match(html,/href="contact.html">Book a Free Consultation/);
+  assert.ok(html.includes('href="contact.html?service='+p.slice(8,-5)+'#inquiry-heading">Request a Free Consultation'));
   assert.match(html,/id="detail-scope-heading">Before work starts/);
   assert.match(html,/<h3>Scope and expectations<\/h3>/);
   assert.equal((html.match(/<article class="detail-feature">/g)||[]).length,3);

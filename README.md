@@ -339,4 +339,10 @@ C07 refreshes the five materially updated pages’ sitemap last-modified dates t
 
 Nine separate, indexable service pages cover the five original core offerings plus branding, digital account setup, video editing and website development approved during C04. Each page explains its audience, deliverables, client preparation, scope limitations, related services and current pricing links. The Services page remains the single source of public prices and inquiry links. All prior routes, catalogue cards and anchor URLs are retained. Each new page has distinct metadata, a canonical URL, breadcrumb, responsive layout, no-JavaScript links, and a sitemap entry. Shared navigation marks Services as the parent location.
 
-Task 22 implemented; verify through the pull request regression checks. Original roadmap resumes with Task 23, consultation flow, only when requested.
+Task 22 implemented; verify through the pull request regression checks. Task 23 follows the service pages with a consultation flow improvement.
+
+## Calls to action and consultation flow (Task 23)
+
+Primary consultation actions link directly to the contact form. Each of the nine service detail pages passes only its public service slug as a URL query parameter, and the editable optional selector accepts only matching predefined options. Generic requests start without a preselected service; unknown or ambiguous parameters do not populate the form. The selected option label is included in the plain-text WhatsApp message only when chosen. All fourteen approved price and direct inquiry links, required contact fields, optional email and platforms, validation, no-JavaScript fallback, and no-message-sent status remain unchanged. The consultation is a request, not an automatically confirmed booking. Privacy copy and sitemap are updated accordingly.
+
+Task 23 implemented; verify through pull request checks before proceeding to Task 24.

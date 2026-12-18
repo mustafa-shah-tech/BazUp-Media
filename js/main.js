@@ -244,6 +244,17 @@
     const form = $('#contact-form');
     if (!form) return;
 
+    // A service link supplies only a public service identifier, never personal data.
+    // Accept a single identifier matching an actual selectable option.
+    var serviceField = $('#contact-service', form);
+    if (serviceField) {
+      var requested = new URLSearchParams(window.location.search || '').getAll('service');
+      if (requested.length === 1 && requested[0] &&
+          Array.from(serviceField.options).some(function (option) { return option.value === requested[0] && option.value !== 'not-sure'; })) {
+        serviceField.value = requested[0];
+      }
+    }
+
     // An edited inquiry must be prepared again; never reuse an old handoff.
     var status = document.getElementById('form-status');
     var link = document.getElementById('form-whatsapp-link');
@@ -340,12 +351,17 @@
         : '';
       var message   = (form.querySelector('[name="message"]')   || form.querySelector('#contact-message'))   ? (form.querySelector('[name="message"]')   || form.querySelector('#contact-message')).value.trim()   : '';
 
+      // Use the selected option's approved label, not raw query-string text.
+      var serviceLabel = serviceField && serviceField.value && serviceField.selectedIndex >= 0
+        ? serviceField.options[serviceField.selectedIndex].textContent.trim() : '';
+
       var text =
         'Hi BazUp Media! I just filled out your contact form.\n\n' +
         'Name: '     + name     + '\n' +
         'Business: ' + business + '\n' +
         (email     ? 'Email: '              + email     + '\n' : '') +
         (phone     ? 'My WhatsApp/Phone: '  + phone     + '\n' : '') +
+        (serviceLabel ? 'Service of interest: ' + serviceLabel + '\n' : '') +
         (platforms ? 'Platforms: '          + platforms + '\n' : '') +
         '\nMessage:\n' + message;
 
@@ -363,6 +379,7 @@
     // Without JavaScript, the direct WhatsApp link remains available and
     // no personal details can be entered into a native GET submission.
     $$('[data-contact-fields]', form).forEach(function (fieldset) { fieldset.disabled = false; });
+    if (serviceField) serviceField.disabled = false;
     const submitButton = $('[type="submit"]', form);
     if (submitButton) submitButton.disabled = false;
   }
