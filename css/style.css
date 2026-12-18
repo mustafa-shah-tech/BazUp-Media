@@ -291,7 +291,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(12px, 2vw, 28px);
 }
 
 .nav-links a {

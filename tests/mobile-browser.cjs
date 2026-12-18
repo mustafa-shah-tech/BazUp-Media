@@ -73,6 +73,41 @@ const sizes = [
       }
       console.log('PASS all six pages at ' + size.width + '×' + size.height);
     }
+    // C06: homepage links, status distinctions, same-page mobile navigation and sharing asset.
+    for (const width of [320, 861, 1280]) {
+      await page.setViewportSize({width,height:900});
+      await page.goto(base+'/index.html');
+      assert.equal((await page.locator('#hero-heading').innerText()).replace(/\s+/g,' ').trim(),'Empowering Businesses. Inspiring Entrepreneurs.');
+      assert.deepEqual(await page.locator('.home-stage').allInnerTexts(),['Available now','In development','Future initiative']);
+      assert.match(await page.locator('.home-hero-note').innerText(),/PKR 9,000/);
+      for (const [label,target] of [['Compare our monthly plans','plan-comparison'],['Explore standalone services','service-catalogue']]) {
+        await page.getByRole('link',{name:label,exact:true}).click();
+        await page.waitForURL(base+'/services.html#'+target);
+        assert.ok(await page.locator('#'+target).isVisible());
+        await page.goto(base+'/index.html');
+      }
+      if(width<=860) {
+        await page.locator('#nav-toggle-btn').click();
+        await page.locator('.mobile-menu').getByRole('link',{name:'Roadmap',exact:true}).click();
+      } else {
+        await page.locator('.nav-links').getByRole('link',{name:'Roadmap',exact:true}).click();
+      }
+      await page.waitForURL(base+'/about.html#business-pillars');
+      assert.ok(await page.locator('#business-pillars').isVisible());
+      assert.equal(await page.locator('.nav-links [aria-current="page"]').innerText(),'About');
+      if(width<=860) {
+        await page.locator('#nav-toggle-btn').click();
+        await page.locator('.mobile-menu').getByRole('link',{name:'Roadmap',exact:true}).click();
+        assert.equal(await page.locator('#nav-toggle-btn').getAttribute('aria-expanded'),'false');
+        assert.equal(await page.locator('main').getAttribute('aria-hidden'),null);
+      }
+    }
+    const og=await page.request.get(base+'/assets/og-company-profile.png');
+    assert.equal(og.status(),200);
+    const ogBytes=await og.body();
+    assert.equal(ogBytes.readUInt32BE(16),1200);
+    assert.equal(ogBytes.readUInt32BE(20),630);
+    console.log('PASS homepage message, pricing/catalogue, roadmap desktop/mobile navigation and sharing preview');
     // Read the rendered text/background colors, including alpha compositing.
     // Large text requires 3:1; normal text requires 4.5:1. Disabled controls,
     // hidden content, decorative SVG and pseudo elements are not text samples.
@@ -461,6 +496,8 @@ const sizes = [
     assert.equal(await fallback.locator('.nav-toggle').isVisible(), false);
     await fallback.locator('.nav-links a').filter({hasText:'Services'}).click();
     assert.ok(fallback.url().endsWith('/services.html'));
+    await fallback.locator('.nav-links a').filter({hasText:'Roadmap'}).click();
+    assert.ok(fallback.url().endsWith('/about.html#business-pillars'));
     await fallback.goto(base + '/contact.html');
     assert.equal(await fallback.locator('#contact-name').isDisabled(),true);
     assert.equal(await fallback.locator('#contact-submit-btn').isDisabled(),true);

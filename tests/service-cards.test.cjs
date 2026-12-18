@@ -32,7 +32,7 @@ test('homepage service links land on unique matching services', () => {
     assert.ok(card.includes('href="services.html#' + anchors[i] + '"'));
     assert.equal(services.split('id="' + anchors[i] + '"').length, 2);
   });
-  assert.match(home, /href="services.html">Compare our monthly plans/);
+  assert.match(home, /href="services.html#plan-comparison">Compare our monthly plans/);
 });
 
 test('all three existing plan inquiries still point to their intended WhatsApp plan', () => {

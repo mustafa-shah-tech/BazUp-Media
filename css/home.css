@@ -12,7 +12,7 @@
 .home-hero { padding-top: calc(var(--nav-height) + clamp(42px, 6vw, 84px)); background: var(--home-ivory); }
 .home-hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5.2vw, 78px); }
 .home-kicker { text-transform: uppercase; font-family: var(--font-head); font-size: .8125rem; font-weight: 800; letter-spacing: .1em; color: #665500; margin-bottom: 20px; }
-.home-hero h1 { font-size: clamp(3rem, 5.6vw, 5.3rem); font-weight: 800; line-height: 1.07; max-width: 11ch; }
+.home-hero h1 { font-size: clamp(2.65rem, 4.5vw, 4.6rem); font-weight: 800; line-height: 1.1; max-width: 17ch; overflow-wrap: anywhere; }
 .home-hero h1 em { font-style: normal; color: #6f5900; }
 .home-lead { color: var(--home-muted); font-size: clamp(1rem, 1.35vw, 1.15rem); max-width: 50ch; margin-top: 24px; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -45,7 +45,7 @@
 .home-service-card p { font-size: var(--text-body); margin-top: var(--space-4); margin-bottom: var(--space-6); color: var(--home-muted); }
 .home-service-card a, .home-text-link { color: #5e4d00; font-weight: 750; font-size: var(--text-small); display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 4px; }
 .home-service-card a { margin-top: auto; align-self: flex-start; }
-.home-section-action { margin-top: 28px; text-align: center; }
+.home-section-action { margin-top: 28px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .home-process { background: var(--home-navy); color: var(--home-ivory); }
 .home-process .home-kicker { color: #efd75a; }
 .home-process .home-section-heading p:not(.home-kicker) { color: #c2c9d3; }
@@ -86,7 +86,7 @@
 
 @media (max-width: 900px) {
   .home-hero-grid, .home-section-heading, .home-work-grid, .home-faq-grid { grid-template-columns: 1fr; }
-  .home-hero h1 { max-width: 15ch; font-size: clamp(2.75rem, 7.3vw, 4.5rem); }
+  .home-hero h1 { max-width: 18ch; font-size: clamp(2.65rem, 6.5vw, 4rem); }
   .home-image-frame { aspect-ratio: 5 / 4; }
   .home-platform-bar .hero-platforms-icons { justify-content: flex-start; }
   .home-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -95,7 +95,7 @@
 @media (max-width: 600px) {
   .home-hero { padding-top: calc(var(--nav-height) + 36px); }
   .home-kicker { font-size: .8125rem; margin-bottom: 14px; }
-  .home-hero h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); max-width: 13ch; }
+  .home-hero h1 { font-size: clamp(2rem, 8.5vw, 3.15rem); max-width: 18ch; }
   .home-lead { margin-top: 16px; }
   .home-actions { margin-top: 22px; }
   .home-actions .home-button { flex: 1 1 100%; }
@@ -115,3 +115,12 @@
   .home-page *, .home-page *::before, .home-page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .home-page .home-button:hover, .home-page .home-service-card:hover { transform: none; }
 }
+
+/* Company roadmap — status labels reflect actual delivery stage. */
+.home-roadmap { background: var(--home-ivory); }
+.home-roadmap-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.home-roadmap-grid article { min-width: 0; padding: clamp(20px,3vw,32px); background: #fff; border: 1px solid var(--home-border); border-radius: 14px; }
+.home-roadmap-grid .home-stage { color: #665500; font-size: .8125rem; font-weight: 800; margin-bottom: 12px; }
+.home-roadmap-grid h3 { font-size: clamp(1.15rem,2vw,1.5rem); margin-bottom: 12px; }
+.home-roadmap-grid p:not(.home-stage) { color: var(--home-muted); }
+@media (max-width: 740px) { .home-roadmap-grid { grid-template-columns: 1fr; } }
