@@ -2,11 +2,12 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const crypto=require('node:crypto');
 const read=(p)=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const pages=fs.readdirSync(path.join(__dirname,'..')).filter(p=>p.endsWith('.html')&&p!=='404.html').map(p=>p.slice(0,-5));
 const meta=(html,name)=>html.match(new RegExp('<meta (?:name|property)="'+name+'"\\s+content="([^"]+)"'))?.[1];
 test('canonical pages have unique aligned titles, descriptions and preview metadata',()=>{
-  const titles=new Set(), descriptions=new Set();
+  const titles=new Set(), descriptions=new Set(), previews=new Set(), hashes=new Set(), alts=new Set();
   for(const page of pages){
     const html=read(page+'.html');
     const title=html.match(/<title>(.*?)<\/title>/)[1],description=meta(html,'description');
@@ -17,7 +18,18 @@ test('canonical pages have unique aligned titles, descriptions and preview metad
     assert.equal(meta(html,'twitter:title'),title);
     assert.equal(meta(html,'og:description'),description);
     assert.equal(meta(html,'twitter:description'),description);
-    assert.equal(meta(html,'og:image'),url.split('/').slice(0,3).join('/')+'/assets/og-company-profile.png');
+    const imagePath=page==='index'?'assets/og-company-profile.png':'assets/social/'+page+'.png';
+    assert.equal(meta(html,'og:image'),'https://www.bazupmedia.online/'+imagePath);
+    assert.equal(meta(html,'og:image:type'),'image/png');
+    const bytes=fs.readFileSync(path.join(__dirname,'..',imagePath));
+    assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(bytes.readUInt32BE(16),1200);
+    assert.equal(bytes.readUInt32BE(20),630);
+    assert.ok(bytes.length<100*1024,page+' preview size budget');
+    previews.add(meta(html,'og:image'));
+    hashes.add(crypto.createHash('sha256').update(bytes).digest('hex'));
+    alts.add(meta(html,'og:image:alt'));
+    assert.equal(meta(html,'twitter:card'),'summary_large_image');
     assert.equal(meta(html,'twitter:image'),meta(html,'og:image'));
     assert.equal(meta(html,'og:image:width'),'1200');
     assert.equal(meta(html,'og:image:height'),'630');
@@ -26,9 +38,10 @@ test('canonical pages have unique aligned titles, descriptions and preview metad
     titles.add(title);descriptions.add(description);
   }
   assert.equal(titles.size,pages.length);assert.equal(descriptions.size,pages.length);
-  const image=fs.readFileSync(path.join(__dirname,'../assets/og-company-profile.png'));
-  assert.equal(image.subarray(1,4).toString(),'PNG');
-  assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
+  assert.equal(previews.size,15);assert.equal(hashes.size,15);assert.equal(alts.size,15);
+  assert.match(meta(read('portfolio.html'),'og:image:alt'),/Not commissioned client work/);
+  assert.match(meta(read('about.html'),'og:image:alt'),/Business education in development/);
+  assert.doesNotMatch(read('404.html'),/og:image|twitter:image/);
 });
 test('all shared navigation links point to real roadmap, pricing and catalogue targets',()=>{
   for(const page of pages){
