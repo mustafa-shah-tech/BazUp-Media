@@ -275,10 +275,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 46px;
   height: 46px;
   flex: 0 0 auto;
-  border: 1px solid rgba(10, 22, 40, .12);
-  border-radius: 11px;
-  background: #fff;
-  overflow: hidden;
 }
 
 .logo-mark .brand-mark {
@@ -304,7 +300,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   white-space: nowrap;
 }
 
-.logo-name span { color: #6f5900; }
+.logo-name span { color: var(--gold-dark); }
 
 .logo-tagline {
   font-size: 10px;
@@ -912,7 +908,7 @@ footer {
 .footer-brand .logo-text .logo-name { color: var(--bg); }
 .footer-brand .logo-text .logo-name span { color: var(--gold); }
 .footer-brand .logo-text .logo-tagline { color: #c2c9d3; display: block; }
-.footer-logo .logo-mark { border-color: transparent; }
+.footer-logo .logo-mark { outline: 1px solid rgb(250 247 240 / .22); border-radius: 18%; }
 .footer-logo .logo-name { font-size: 22px; }
 
 .footer-brand-desc {

@@ -30,18 +30,18 @@ test('all 15 pages preload only the two local Latin variable fonts, no Google fo
 });
 test('responsive WebP variants have verified dimensions and reduce transfer size',()=>{
   for(const [name,width,height] of [['home-campaign-480',480,480],['home-campaign-768',768,768],['portfolio-cafe-concept-420',420,560],['portfolio-skincare-concept-420',420,560]]){
-    const buf=fs.readFileSync(path.join(root,'assets',name+'.webp'));
-    const original=fs.readFileSync(path.join(root,'assets',name.replace(/-\d+$/,'')+'.webp'));
+    const buf=fs.readFileSync(path.join(root,'assets','images',name.startsWith('home-')?'home':'portfolio',name+'.webp'));
+    const original=fs.readFileSync(path.join(root,'assets','images',name.startsWith('home-')?'home':'portfolio',name.replace(/-\d+$/,'')+'.webp'));
     assert.equal(buf.toString('ascii',8,16),'WEBPVP8 ');
     assert.equal(buf.readUInt16LE(26)&0x3fff,width);
     assert.equal(buf.readUInt16LE(28)&0x3fff,height);
     assert.ok(buf.length<original.length*.85,name);
   }
   const home=read('index.html'), portfolio=read('portfolio.html');
-  assert.match(home,/<img src="assets\/home-campaign.webp"[^>]*fetchpriority="high"[^>]*srcset="[^"]*480w[^"]*768w[^"]*1200w"[^>]*sizes="/);
-  assert.doesNotMatch(home,/<img src="assets\/home-campaign.webp"[^>]*loading="lazy"/);
-  assert.match(portfolio,/<img src="assets\/home-campaign.webp"[^>]*loading="lazy"[^>]*srcset=/);
-  assert.equal((portfolio.match(/srcset="assets\/portfolio-[^"]+420w[^"]+840w"/g)||[]).length,2);
+  assert.match(home,/<img src="assets\/images\/home\/home-campaign\.webp"[^>]*fetchpriority="high"[^>]*srcset="[^"]*480w[^"]*768w[^"]*1200w"[^>]*sizes="/);
+  assert.doesNotMatch(home,/<img src="assets\/images\/home\/home-campaign\.webp"[^>]*loading="lazy"/);
+  assert.match(portfolio,/<img src="assets\/images\/home\/home-campaign\.webp"[^>]*loading="lazy"[^>]*srcset=/);
+  assert.equal((portfolio.match(/srcset="assets\/images\/portfolio\/portfolio-[^"]+420w[^"]+840w"/g)||[]).length,2);
 });
 test('footer logos are lazy; primary navigation logos retain eager loading',()=>{
   for(const page of pages){

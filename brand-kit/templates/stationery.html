@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Print stationery | BazUp Media</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    html { color-scheme: light; }
+    body { padding: 1.25rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; max-width: 210mm; margin: 0 auto 1rem; }
+    .controls a { text-decoration: underline; }
+    .controls button { background: var(--navy); color: var(--white); padding: .5em 1em; border-radius: .4em; }
+    .stationery { width: min(100%, 210mm); margin: auto; }
+    .letter { display: flex; flex-direction: column; min-height: min(120vw, 270mm); padding: 10%; background: white; }
+    .letter img { width: 61mm; }
+    .letter-content { flex: 1; margin: 15mm 0; }
+    .letter-content h1 { font-size: 1.45rem; font-family: var(--font-head); margin-bottom: .6rem; }
+    .letter footer { padding: 5mm 0 0; border-top: 2px solid var(--gold); background: transparent; color: var(--navy); font-size: .8rem; }
+    .cards { padding-top: 1.5rem; }
+    .cards h2 { margin-bottom: .7rem; }
+    .business-card { width: 85mm; max-width: 100%; aspect-ratio: 85 / 55; padding: 6mm; display: flex; flex-direction: column; justify-content: space-between; background: var(--navy); color: var(--bg); font-size: .75rem; }
+    .business-card img { width: 43mm; }
+    .business-card strong { display: block; font: 800 1rem var(--font-head); color: var(--gold); }
+    [contenteditable]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body, .stationery { padding: 0; margin: 0; width: 210mm; background: white; }
+      .controls, .cards h2 { display: none; }
+      .letter { height: 297mm; padding: 21mm; break-after: page; }
+      .cards { padding: 21mm; }
+      .business-card { height: 55mm; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <a href="../index.html">Brand kit</a>
+    <p>Edit the sample copy, then print at actual size with background graphics enabled.</p>
+    <button type="button" onclick="window.print()">Print stationery</button>
+  </div>
+  <main class="stationery">
+    <article class="letter">
+      <img src="../../assets/brand/logos/horizontal-light.svg" alt="BazUp Media">
+      <div class="letter-content" contenteditable="true" aria-label="Letter content">
+        <h1>Letter subject</h1>
+        <p>Write your message here.</p>
+      </div>
+      <footer>bazupmedia.online · bazupmedia@gmail.com · Batkhela, Malakand</footer>
+    </article>
+    <section class="cards" aria-labelledby="card-heading">
+      <h2 id="card-heading">Business card</h2>
+      <article class="business-card">
+        <img src="../../assets/brand/logos/horizontal-dark.svg" alt="BazUp Media">
+        <div contenteditable="true" aria-label="Business card contact information">
+          <strong>Your name</strong>
+          <p>Your role</p>
+          <p>bazupmedia@gmail.com · bazupmedia.online</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

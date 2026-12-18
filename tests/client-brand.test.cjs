@@ -5,13 +5,13 @@ const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const plain=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const brand='Empowering Businesses. Inspiring Entrepreneurs.';
-test('shared brand identity uses exact corporate tagline and original eagle on every main page',()=>{
+test('shared brand identity uses exact corporate tagline and shared eagle artwork on every main page',()=>{
   for(const page of ['index','about','services','portfolio','contact','privacy']){
     const html=read(page+'.html');
     const tags=[...html.matchAll(/<span class="logo-tagline">([\s\S]*?)<\/span>/g)];
     assert.equal(tags.length,2,page);
     for(const tag of tags) assert.equal(plain(tag[1]),brand,page);
-    assert.equal((html.match(/class="brand-mark" src="assets\/brand-mark.png"/g)||[]).length,2,page);
+    assert.equal((html.match(/class="brand-mark" src="assets\/brand\/web\/brand-tile\.svg"/g)||[]).length,2,page);
     assert.doesNotMatch(html,/We Grow Your Business/);
     assert.match(html,/business education in development/);
   }

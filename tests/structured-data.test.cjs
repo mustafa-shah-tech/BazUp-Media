@@ -46,7 +46,7 @@ test('homepage is the single authoritative website and organization identity',()
  const home=all['index.html'],identity=home.find(n=>n['@type']==='Organization'),web=home.find(n=>n['@type']==='WebSite');
  assert.equal(identity['@id'],org);assert.equal(identity.name,'BazUp Media');assert.equal(identity.url,site);
  assert.equal(identity.telephone,'+923270880908');assert.equal(identity.email,'bazupmedia@gmail.com');
- assert.equal(identity.logo,site+'assets/brand-mark.png');
+ assert.equal(identity.logo,site+'assets/brand/web/app-icon-512.png');
  assert.ok(fs.existsSync(path.join(root,identity.logo.slice(site.length))));
  assert.deepEqual(web,{'@type':'WebSite','@id':website,url:site,name:'BazUp Media',inLanguage:'en',publisher:ref(org)});
  assert.equal(Object.values(all).flat().filter(n=>n['@type']==='Organization').length,1);

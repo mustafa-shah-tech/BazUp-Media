@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Social post template | BazUp Media</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    body { padding: max(20px, 3vw); }
+    .template-help { width: min(100%, 1080px); margin: 0 auto 1rem; }
+    .template-help a { text-decoration: underline; }
+    .post { width: min(100%, 1080px); margin: auto; container-type: inline-size; }
+    .post-art { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1; padding: 7cqi; background: var(--navy); color: var(--bg); }
+    .post-art::before { content: ""; position: absolute; inset: 38% -9% 0 54%; z-index: -1; background: url("../../assets/brand/graphics/flight-lines.svg") bottom right / contain no-repeat; opacity: .22; }
+    .post-art img { width: 34cqi; }
+    .post h1 { width: min(100%, 59cqi); font: 800 9cqi/1.04 var(--font-head); letter-spacing: -.04em; overflow-wrap: break-word; }
+    .post h1 em { color: var(--gold); font-style: normal; }
+    .post p { color: var(--bg); font-size: 2.8cqi; font-weight: 600; }
+    [contenteditable]:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <p class="template-help"><a href="../index.html">Brand kit</a> · Edit the headline and footer text, then capture the square at 1080 × 1080.</p>
+  <main class="post">
+    <article class="post-art">
+      <img src="../../assets/brand/logos/horizontal-dark.svg" alt="BazUp Media">
+      <h1 contenteditable="true" aria-label="Post headline">Give more customers a way to <em>find you.</em></h1>
+      <p contenteditable="plaintext-only" aria-label="Post footer">bazupmedia.online</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -125,7 +125,7 @@ const sizes = [
         assert.equal(await page.locator('main').getAttribute('aria-hidden'),null);
       }
     }
-    const og=await page.request.get(base+'/assets/og-company-profile.png');
+    const og=await page.request.get(base+'/assets/brand/social/share-card.png');
     assert.equal(og.status(),200);
     const ogBytes=await og.body();
     assert.equal(ogBytes.readUInt32BE(16),1200);

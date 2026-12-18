@@ -1,0 +1,32 @@
+.kit-wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.kit-hero { padding-block: clamp(36px, 8vw, 100px); color: var(--bg); background: var(--navy); }
+.kit-hero h1 { margin: .3em 0 0; font: 800 clamp(3rem, 10vw, 7.5rem)/1.08 var(--font-head); letter-spacing: -.045em; }
+.kit-hero p { margin: 1rem 0; font-size: var(--text-lead); }
+.kit-hero a { color: var(--gold); }
+.kit main { padding-block: 2rem 5rem; }
+.kit main section { margin-top: 2.6rem; }
+.kit h2 { margin-bottom: 1rem; font: 800 clamp(1.6rem, 4vw, 2.6rem)/1.1 var(--font-head); letter-spacing: -.04em; }
+.kit a { text-decoration: underline; text-underline-offset: .18em; }
+.kit a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.kit-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); }
+.kit-card > img { width: 100%; height: auto; }
+.kit-art { min-height: 11rem; display: grid; place-items: center; padding: 1rem; }
+.kit-art img { height: auto; }
+.kit-dark, .kit-navy { background: var(--navy); color: var(--bg); }
+.kit-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding: .75rem 1rem; font-weight: 650; }
+.kit-card figcaption span { font-size: var(--text-small); font-weight: 500; }
+.kit-note { color: var(--navy-60); margin-top: 1rem; }
+.kit-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .5rem; }
+.kit-swatches li { display: grid; align-content: space-between; min-height: 6rem; padding: .85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-weight: 700; }
+.kit-ivory { background: var(--bg); }
+.kit-gold { background: var(--gold); }
+.kit-ochre { background: var(--gold-dark); color: var(--white); }
+.kit-slate { background: var(--navy-60); color: var(--white); }
+.kit-type { margin-top: 1rem; }
+.kit-type p { padding: 1rem; background: var(--white); border-radius: var(--radius-sm); }
+.kit-type strong { display: block; font-size: 1.4rem; }
+.kit-type p:first-child strong { font-family: var(--font-head); font-weight: 800; }
+.kit-assets { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: center; height: calc(100% - 3rem); }
+.kit-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding-top: .7rem; }
+@media (max-width: 640px) { .kit-grid { grid-template-columns: 1fr; } }

@@ -40,6 +40,20 @@ test('every first-party stylesheet, script, icon and image reference exists in t
   }
  }
 });
+test('responsive image candidates reference valid local files',()=>{
+ for(const page of pages){
+  for(const tag of tags(html[page],'img')){
+   const srcset=attr(tag,'srcset');
+   if(!srcset)continue;
+   for(const candidate of srcset.split(',')){
+    const [raw]=candidate.trim().split(/\s+/);
+    assert.ok(raw && !raw.includes('\\'),page+' malformed responsive image URL '+raw);
+    const url=new URL(raw,sourceURL(page));
+    if(url.origin===site)assert.ok(fs.existsSync(path.join(root,fileName(url))),page+' missing responsive image '+raw);
+   }
+  }
+ }
+});
 test('sitemap matches all indexable canonical URLs, crawl rules and meaningful update dates',()=>{
  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const entries=[...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];

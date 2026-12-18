@@ -43,18 +43,17 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 
 ```
 BazUp-Media/
-├── index.html          # Home page
-├── about.html          # About page
-├── services.html       # Services page
-├── portfolio.html      # Portfolio page
-├── contact.html        # Contact page
-├── robots.txt          # Crawl rules
-├── sitemap.xml         # XML sitemap for search engines
-├── assets/             # Images and static assets
-├── css/
-│   └── style.css       # Full design system — variables, layout, components
-└── js/
-    └── main.js         # Nav scroll, mobile menu, contact form, scroll animations
+├── *.html              # Public pages, including service detail pages
+├── assets/
+│   ├── brand/          # SVG logos, web icons, social artwork, and pattern
+│   ├── fonts/          # Self-hosted typefaces and licences
+│   └── images/         # Responsive homepage and portfolio photography
+├── brand-kit/          # Visual brand guide, usage notes, and editable templates
+├── css/                # Shared design tokens and page styles
+├── js/                 # Navigation, contact form, motion, and testimonials
+├── tests/              # Static and browser regression checks
+├── robots.txt
+└── sitemap.xml
 ```
 
 ---
@@ -79,14 +78,7 @@ The contrast regression tests check palette pairs and rendered normal/large text
 
 ## Brand assets
 
-The original full logo remains at `assets/favicon.png`. The website uses an optimized emblem extracted directly from its eagle artwork, paired with the live BazUp Media wordmark and corporate tagline.
-
-- `assets/brand-mark.png` — 192 × 192 px emblem for light and dark site surfaces.
-- `assets/brand-favicon-32.png` and `assets/brand-favicon-48.png` — browser/search icon PNGs.
-- `assets/brand-favicon.ico` — 16, 32 and 48 px compatibility icon.
-- `assets/apple-touch-icon.png` — 180 × 180 px home-screen icon.
-
-Keep the eagle artwork unchanged; the navy/ivory/gold palette remains the visual identity. Dark gold (#6f5900) is used for the wordmark accent on light surfaces, with the original bright gold (#d4b100) on navy. The wordmark is real text and the adjacent emblem is decorative to avoid duplicate screen-reader announcements.
+Open the [visual brand guide](brand-kit/index.html) or read the [usage guidelines](brand-kit/README.md) for logo downloads, colour, type, messaging, and templates. The simplified eagle carries the original wing shape into a clean silhouette suitable for the site header and small icons. The website pairs the emblem with a live wordmark and corporate tagline. Dark gold (#6f5900) accents the wordmark on light surfaces, and gold (#d4b100) accents it on navy. The emblem is decorative beside the accessible wordmark.
 
 ---
 
@@ -258,8 +250,8 @@ Built with clean code and zero dependencies.
 
 The gallery contains two original fictional campaign concepts using AI-generated product photographs and editable HTML design copy, plus a written 15-second reel storyboard. The existing illustrative campaign remains. No client commission, publication or results are claimed. The WebP assets are 840 × 1120 pixels (3:4) and lazy-loaded:
 
-- `assets/portfolio-cafe-concept.webp`: generated editorial café photo of cappuccino and croissant in warm morning light, with an espresso-brown background.
-- `assets/portfolio-skincare-concept.webp`: generated editorial photo of an unlabeled amber skincare bottle on travertine against sage green.
+- `assets/images/portfolio/portfolio-cafe-concept.webp` shows a cappuccino and croissant in warm morning light.
+- `assets/images/portfolio/portfolio-skincare-concept.webp` shows an unlabeled amber skincare bottle on travertine against sage green.
 
 These images were generated with the built-in image generation tool, without logos or text (copy is composed in HTML). Only add real client samples after confirming permission and provenance. The portfolio displays no invented metrics, testimonials or client attributions.
 
@@ -313,7 +305,7 @@ Client updates C01–C07 are complete. The original improvement roadmap resumed 
 | C06 | Navigation, homepage and SEO/social preview alignment | Implemented — verified via pull request checks |
 | C07 | Final end-to-end verification | Complete — live site and automated regression verified |
 
-The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
+The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline “We Grow Your Sales.” describes a customer-acquisition objective. Refer to the [brand guidelines](brand-kit/README.md) for the eagle and navy, gold, and ivory palette. Describe future initiatives as in development.
 
 C03 publishes the approved monthly rate card, replacing the previous packages and private-quote policy. Cards, comparison rows and WhatsApp inquiry messages match the three approved plans. C02 publishes the approved founder biography on the About page: Muhammad Mudassir Shah, BS Economics student at the University of Malakand, selected for Malakand Entrepreneurship Club leadership (2026–27), based in Batkhela, Malakand. The editorial profile is text-only because no portrait was approved. The three working-role cards remain responsibilities, not named employees; no headcount or client claims are made. The company is described as early-stage. No unapproved portraits, client results or staffing claims. Homepage SEO and social preview imagery are aligned in C06.
 

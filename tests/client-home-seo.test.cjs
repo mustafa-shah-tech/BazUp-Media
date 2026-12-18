@@ -17,7 +17,7 @@ test('canonical pages have unique aligned titles, descriptions and preview metad
     assert.equal(meta(html,'twitter:title'),title);
     assert.equal(meta(html,'og:description'),description);
     assert.equal(meta(html,'twitter:description'),description);
-    assert.equal(meta(html,'og:image'),url.split('/').slice(0,3).join('/')+'/assets/og-company-profile.png');
+    assert.equal(meta(html,'og:image'),url.split('/').slice(0,3).join('/')+'/assets/brand/social/share-card.png');
     assert.equal(meta(html,'twitter:image'),meta(html,'og:image'));
     assert.equal(meta(html,'og:image:width'),'1200');
     assert.equal(meta(html,'og:image:height'),'630');
@@ -26,7 +26,7 @@ test('canonical pages have unique aligned titles, descriptions and preview metad
     titles.add(title);descriptions.add(description);
   }
   assert.equal(titles.size,pages.length);assert.equal(descriptions.size,pages.length);
-  const image=fs.readFileSync(path.join(__dirname,'../assets/og-company-profile.png'));
+  const image=fs.readFileSync(path.join(__dirname,'../assets/brand/social/share-card.png'));
   assert.equal(image.subarray(1,4).toString(),'PNG');
   assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
 });
@@ -55,7 +55,7 @@ test('homepage structured data is limited to verified organization identity',()=
  assert.equal(schema['@type'],'Organization');
  assert.equal(schema.name,'BazUp Media');
  assert.equal(schema.url,'https://www.bazupmedia.online/');
- assert.equal(schema.logo,'https://www.bazupmedia.online/assets/brand-mark.png');
+ assert.equal(schema.logo,'https://www.bazupmedia.online/assets/brand/web/app-icon-512.png');
  assert.equal(schema.slogan,'Empowering Businesses. Inspiring Entrepreneurs.');
  assert.equal(schema['@id'],'https://www.bazupmedia.online/#organization');
  assert.deepEqual(Object.keys(schema).sort(),['@context','@type','@id','description','email','logo','name','slogan','telephone','url'].sort());
