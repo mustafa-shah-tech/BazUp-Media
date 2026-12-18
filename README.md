@@ -12,6 +12,12 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 
 ---
 
+## Project roadmap
+
+See [remaining roadmap checklist](REMAINING-TASKS.md) for Tasks 30–44, the pending Task 26 Search Console verification, dependencies, and task-by-task acceptance criteria.
+
+---
+
 ## Pages
 
 | Page | Purpose |
