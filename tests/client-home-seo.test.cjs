@@ -57,5 +57,6 @@ test('homepage structured data is limited to verified organization identity',()=
  assert.equal(schema.url,'https://www.bazupmedia.online/');
  assert.equal(schema.logo,'https://www.bazupmedia.online/assets/brand-mark.png');
  assert.equal(schema.slogan,'Empowering Businesses. Inspiring Entrepreneurs.');
- assert.deepEqual(Object.keys(schema).sort(),['@context','@type','description','email','logo','name','slogan','telephone','url'].sort());
+ assert.equal(schema['@id'],'https://www.bazupmedia.online/#organization');
+ assert.deepEqual(Object.keys(schema).sort(),['@context','@type','@id','description','email','logo','name','slogan','telephone','url'].sort());
 });
