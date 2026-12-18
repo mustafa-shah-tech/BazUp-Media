@@ -364,3 +364,18 @@ The schema uses existing page titles, descriptions, canonical URLs and visible n
 Run `node --test tests/*.test.cjs` and the responsive workflow. New schema tests check valid JSON, unique node IDs, resolved local references, accurate visible breadcrumbs and service links, indexability, and the absence of unsupported claims. For further validation use [Schema.org Validator](https://validator.schema.org/), [Google Rich Results Test](https://search.google.com/test/rich-results), and [Google's structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Service and page-type markup provides semantic context, not a promise of rich results, ranking, indexing or a Knowledge Panel. Search Console submission and broader visibility work are separate.
 
 Task 25 implemented; verify through pull request checks before proceeding to Task 26.
+
+## Google search visibility (Task 26)
+
+Improved the homepage search title and lead to identify the actual digital marketing offer and approved Batkhela, Malakand location. The Services page and nine service-detail pages have descriptive, differentiated title links and meta summaries based on current services and public catalogue terms. Open Graph, Twitter and WebPage/Service JSON-LD stay in sync. Corporate tagline, concept labels, founder identity, future-initiative status, approved prices and all URLs remain unchanged. The 15 canonical pages are reachable through ordinary HTML links, included in robots-discoverable sitemap and indexable at source; 404 remains excluded. No invented locations, search volumes, rankings, reviews or keyword-stuffing.
+
+### Search Console verification checklist
+
+1. Use the client-authorized Google account at [Search Console](https://search.google.com/search-console). Prefer an existing verified domain property for `bazupmedia.online`; if only a URL-prefix property is verified, use the exact canonical prefix `https://www.bazupmedia.online/`. Do not add or replace ownership verification records without permission.
+2. In Sitemaps, submit or confirm the existing canonical sitemap `https://www.bazupmedia.online/sitemap.xml`. Record the submission date, processing status and discovered URLs. A successful submission is not the same as indexing.
+3. Inspect the canonical home and Services URLs plus representative new service pages. Check live availability, indexing permission and Google-selected canonical where available. Request indexing only for priority updated URLs when warranted; repeated requests do not accelerate crawling.
+4. Monitor Page indexing for exclusions and Search performance for real impressions, clicks, CTR and queries. Compare like-for-like periods after data has accumulated; do not infer ranking or indexing from a public site-search result alone.
+
+Sources: [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [request recrawling](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Google determines indexing and search appearance; results are not guaranteed.
+
+Task 26 website implementation and tests cover on-site search readiness. Search Console ownership, sitemap processing, and actual Google indexing require separate evidence from the client-authorized property.
