@@ -17,10 +17,12 @@ A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, an
 | Page | Purpose |
 |---|---|
 | `index.html` | Hero, platform trust strip, services overview, gated testimonials |
-| `about.html` | Agency mission, values, working roles and collaboration |
-| `services.html` | Service descriptions, public monthly rates and package comparison |
+| `about.html` | Mission, vision, approved founder, business roadmap and working roles |
+| `services.html` | Public monthly rates, package comparison and standalone service catalogue |
 | `portfolio.html` | Campaign concepts, illustrative case studies, sample copy and creative capabilities |
 | `contact.html` | Contact form + WhatsApp CTA |
+| `privacy.html` | Contact form and third-party privacy notice |
+| `404.html` | Not-found page (excluded from search index) |
 
 ---
 
@@ -299,7 +301,7 @@ When package terms change, update both the cards and the comparison table togeth
 
 ## Client company profile update (2027)
 
-Original improvement roadmap paused after Task 21; resume at Task 22 once the client update is complete.
+Client updates C01–C07 are complete. The original improvement roadmap remains paused after Task 21; resume at Task 22 only when requested.
 
 | Task | Scope | Status |
 |---|---|---|
@@ -309,7 +311,7 @@ Original improvement roadmap paused after Task 21; resume at Task 22 once the cl
 | C04 | Updated digital growth services | Implemented — verified via pull request checks |
 | C05 | Educational media and entrepreneurship roadmap | Implemented — verified via pull request checks |
 | C06 | Navigation, homepage and SEO/social preview alignment | Implemented — verified via pull request checks |
-| C07 | Final end-to-end verification | Pending |
+| C07 | Final end-to-end verification | Complete — live site and automated regression verified |
 
 The client-approved corporate tagline is “Empowering Businesses. Inspiring Entrepreneurs.” The marketing tagline is “We Grow Your Sales.” and must be presented as a customer-acquisition objective, not a sales guarantee. Preserve the original eagle and navy/gold/ivory palette; describe future initiatives as in development, not as operational services.
 
@@ -326,3 +328,9 @@ The About page includes a three-pillar roadmap at `about.html#business-pillars`.
 ### C06 homepage, navigation and search presentation
 
 The homepage uses the approved corporate tagline and positions current digital services alongside the explicitly staged roadmap. The catalogue and monthly comparison are directly linked. Desktop, mobile and footer navigation include the roadmap; footer links also include pricing and standalone services. All six canonical pages use consistent, page-specific metadata and a new 1200 × 630 sharing preview using the unchanged official eagle. Homepage Organization structured data contains only established company details. No routes, canonical URLs, sitemap entries, active services or approved pricing were changed. Search and social platforms refresh their own caches.
+
+### C07 final verification (18 December 2026)
+
+Verified the C06 production commit `71cd04cb0df730497eb6aa0bb17324a51ca5ca80` against the approved 2027 company profile. [Production regression run](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50203637042) passed all 52 existing tests, eight viewport sizes (320–1280 px), rendered contrast, keyboard/no-JavaScript navigation, all 14 pricing inquiries, concept portfolio, testimonial gating and contact form handoff without sending a message. The six live pages were visited directly; the roadmap and pricing anchor links worked, published package quantities and all 11 standalone prices matched the profile, the portfolio images loaded, and the 1200 × 630 sharing image loaded. The original eagle blob was unchanged.
+
+C07 refreshes the five materially updated pages’ sitemap last-modified dates to 18 December 2026 while retaining all six canonical URLs and the privacy notice's content date. Adds whole-site local route/anchor, asset, unique-ID, crawl and sitemap regression tests. No client message, purchase or external account change was made; client testimonials remain hidden until approved genuine feedback is available. Search indexing, social sharing cache refresh and external social account ownership are not represented as independently verified.
