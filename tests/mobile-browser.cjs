@@ -16,6 +16,25 @@ const sizes = [
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    // Task 27: validate the browser really loads local fonts and selects small WebP candidates.
+    for (const [width, dpr, candidate] of [[390, 1, 'home-campaign-480.webp'], [390, 2, 'home-campaign-768.webp']]) {
+      const assetPage = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: dpr });
+      const requests = [];
+      assetPage.on('request', r => requests.push(r.url()));
+      try {
+        await assetPage.goto(base + '/index.html', { waitUntil: 'load' });
+        await assetPage.evaluate(() => document.fonts.ready);
+        const assets = await assetPage.evaluate(() => ({
+          image: document.querySelector('.home-image-frame img').currentSrc,
+          loaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family),
+          complete: document.querySelector('.home-image-frame img').naturalWidth > 0
+        }));
+        assert.ok(assets.image.endsWith(candidate), assets.image);
+        assert.ok(assets.complete, 'hero image decoded');
+        for (const family of ['Inter','Plus Jakarta Sans']) assert.ok(assets.loaded.some(f=>f.replace(/['"]/g,'')===family), family + ' font loaded');
+        assert.ok(!requests.some(u => /fonts\.(googleapis|gstatic)\.com/.test(u)), 'no external font requests');
+      } finally { await assetPage.close(); }
+    }
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     for (const size of sizes) {
       await page.setViewportSize(size);
