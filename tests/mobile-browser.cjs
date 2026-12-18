@@ -125,12 +125,36 @@ const sizes = [
         assert.equal(await page.locator('main').getAttribute('aria-hidden'),null);
       }
     }
-    const og=await page.request.get(base+'/assets/brand/social/share-card.png');
-    assert.equal(og.status(),200);
-    const ogBytes=await og.body();
-    assert.equal(ogBytes.readUInt32BE(16),1200);
-    assert.equal(ogBytes.readUInt32BE(20),630);
-    console.log('PASS homepage message, pricing/catalogue, roadmap desktop/mobile navigation and sharing preview');
+    const previewPaths = new Set();
+    for(const name of pages) {
+      const doc=await page.request.get(base+'/'+name);
+      assert.equal(doc.status(),200);
+      const html=await doc.text();
+      const preview=html.match(/<meta property="og:image"\s+content="([^"]+)"/)?.[1];
+      const twitter=html.match(/<meta name="twitter:image"\s+content="([^"]+)"/)?.[1];
+      assert.ok(preview,name+' sharing preview');
+      assert.equal(preview,twitter);
+      const url=new URL(preview);
+      assert.equal(url.origin,'https://www.bazupmedia.online');
+      previewPaths.add(url.pathname);
+      const og=await page.request.get(base+url.pathname);
+      assert.equal(og.status(),200);
+      assert.match(og.headers()['content-type'],/^image\/png/);
+      const ogBytes=await og.body();
+      assert.equal(ogBytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+      assert.equal(ogBytes.readUInt32BE(16),1200);
+      assert.equal(ogBytes.readUInt32BE(20),630);
+      // Decode the real HTTP response in Chromium, independent of the metadata.
+      const decoded=await page.evaluate(async data=>{
+        const image=new Image();
+        image.src='data:image/png;base64,'+data;
+        await image.decode();
+        return [image.naturalWidth,image.naturalHeight];
+      },ogBytes.toString('base64'));
+      assert.deepEqual(decoded,[1200,630]);
+    }
+    assert.equal(previewPaths.size,15);
+    console.log('PASS homepage message, pricing/catalogue, roadmap desktop/mobile navigation and 15 unique decoded sharing previews');
     // Task 22: every detail page is discoverable, keyboard accessible and linked to current pricing.
     const staticDetail=await browser.newPage({viewport:{width:320,height:800},javaScriptEnabled:false,reducedMotion:'reduce'});
     for(const name of servicePages){

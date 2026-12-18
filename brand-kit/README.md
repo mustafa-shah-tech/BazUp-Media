@@ -50,6 +50,6 @@ Show recognizable small-business settings, people, products, and the work itself
 
 - [SVG logo masters](../assets/brand/logos/) include horizontal, stacked, wordmark, and eagle artwork for light and dark backgrounds, plus black and white versions.
 - [Web icons](../assets/brand/web/) include a simplified SVG favicon, 48 px favicon, Apple touch icon, and a 512 px square app icon. The site uses the 512 px image in its Organization metadata.
-- [Social artwork](../assets/brand/social/) includes 800 × 800 avatar, 1200 × 630 share card, and 1584 × 396 LinkedIn cover in PNG and SVG. The website uses the share card for Open Graph and Twitter previews.
+- [Social artwork](../assets/brand/social/) includes 800 × 800 avatar, 1200 × 630 share card, and 1584 × 396 LinkedIn cover in PNG and SVG. The homepage uses the share card for Open Graph and Twitter previews. Inner pages use dedicated cards from [assets/social](../assets/social/).
 - [Social post template](templates/social-post.html) uses editable headline and footer text. Reset the text by reloading. Capture the square at 1080 × 1080 for export.
 - [Print stationery](templates/stationery.html) contains an A4 letterhead and an 85 × 55 mm business card. Edit the sample copy in the browser before printing. Use actual size and enable background graphics when printing to PDF.
