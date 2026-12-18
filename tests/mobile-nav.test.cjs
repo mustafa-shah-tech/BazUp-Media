@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const script = readFileSync(path.join(root, 'js/main.js'), 'utf8');
 const css = readFileSync(path.join(root, 'css/style.css'), 'utf8');
 
-function harness({ mobile = true, matchMedia = true } = {}) {
+function harness({ mobile = true, matchMedia = true, pathname = "/", clean = false } = {}) {
   let document;
   let frame;
   function events(obj) {
@@ -45,14 +45,14 @@ function harness({ mobile = true, matchMedia = true } = {}) {
   const wa = element('whatsapp');
   const desktop = element('desktop');
   const cta = element('cta');
-  const links = [element('home', {href:'./'}), element('services', {href:'services.html'}), element('last', {href:'contact.html'})];
+  const links = [element('home', {href:'./'}), element('services', {href:clean?'/services':'services.html'}), element('last', {href:clean?'/contact':'contact.html'})];
   nav.children = [toggle, logo, desktop, cta];
   menu.children = links;
   menu.querySelectorAll = () => links;
   const background = [main, footer, wa, logo, desktop, cta];
   const media = events({ matches: mobile });
   const window = events({
-    location: { pathname: '/' }, scrollY: 0,
+    location: { pathname }, scrollY: 0,
     requestAnimationFrame(fn) { frame = fn; },
     ...(matchMedia ? { matchMedia: () => media } : {})
   });
@@ -141,4 +141,18 @@ test('mobile CSS targets, menu scrolling, and input font sizing', () => {
   assert.match(css, /\.mobile-menu\s*\{[^}]*max-height: calc\(100dvh - var\(--nav-height\)\);[^}]*overscroll-behavior-y: contain/);
   assert.match(css, /\.mobile-menu \.mobile-cta \.btn-outline\s*\{[^}]*background: var\(--gold\);[^}]*color: var\(--navy\)/);
   assert.match(css, /\.contact-page main \.form-group textarea\s*\{ font-size: 16px/);
+});
+
+test('service parent and page highlighting works on static and extensionless host routes', () => {
+ for (const clean of [false,true]) {
+  const suffix=clean?'':'.html';
+  const detail=harness({pathname:'/service-website-development'+suffix,clean});
+  assert.equal(detail.links[1].getAttribute('aria-current'),'location');
+  assert.ok(detail.links[1].classList.contains('active'));
+  assert.equal(detail.links[0].getAttribute('aria-current'),null);
+  const services=harness({pathname:'/services'+suffix,clean});
+  assert.equal(services.links[1].getAttribute('aria-current'),'page');
+  const contact=harness({pathname:'/contact'+suffix,clean});
+  assert.equal(contact.links[2].getAttribute('aria-current'),'page');
+ }
 });

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const read=(p)=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
-const pages=['index','about','services','portfolio','contact','privacy'];
+const pages=fs.readdirSync(path.join(__dirname,'..')).filter(p=>p.endsWith('.html')&&p!=='404.html').map(p=>p.slice(0,-5));
 const meta=(html,name)=>html.match(new RegExp('<meta (?:name|property)="'+name+'"\\s+content="([^"]+)"'))?.[1];
 test('canonical pages have unique aligned titles, descriptions and preview metadata',()=>{
   const titles=new Set(), descriptions=new Set();
@@ -25,7 +25,7 @@ test('canonical pages have unique aligned titles, descriptions and preview metad
     assert.ok(meta(html,'og:image:alt'));
     titles.add(title);descriptions.add(description);
   }
-  assert.equal(titles.size,6);assert.equal(descriptions.size,6);
+  assert.equal(titles.size,pages.length);assert.equal(descriptions.size,pages.length);
   const image=fs.readFileSync(path.join(__dirname,'../assets/og-company-profile.png'));
   assert.equal(image.subarray(1,4).toString(),'PNG');
   assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);

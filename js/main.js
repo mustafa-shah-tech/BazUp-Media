@@ -12,12 +12,18 @@
 
   /* ── Active nav link ─────────────────────────────────── */
   function setActiveNav() {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
+    // Static hosts may serve the same page with or without the .html suffix.
+    const path = (window.location.pathname.split('/').filter(Boolean).pop() || 'index').replace(/\.html$/, '');
     $$('.nav-links a, .mobile-menu > a').forEach(function (a) {
-      const href = a.getAttribute('href');
-      if (href === path || (path === 'index.html' && href === './')) {
+      const href = a.getAttribute('href') || '';
+      if (!href || href.includes('#')) return;
+      const target = (href === './' || href === '/') ? 'index' : href.replace(/^\.?\//, '').replace(/\.html$/, '');
+      if (target === path) {
         a.classList.add('active');
         a.setAttribute('aria-current', 'page');
+      } else if (/^service-[a-z-]+$/.test(path) && target === 'services') {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'location');
       }
     });
   }
@@ -143,7 +149,7 @@
       if (restoreFocus) {
         if (mobile.matches) toggle.focus({ preventScroll: true });
         else {
-          const desktopLink = $('.nav-links a[aria-current="page"]') || $('.nav-logo');
+          const desktopLink = $('.nav-links a[aria-current="page"]') || $('.nav-links a[aria-current="location"]') || $('.nav-logo');
           if (desktopLink) desktopLink.focus({ preventScroll: true });
         }
       }

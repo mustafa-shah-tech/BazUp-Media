@@ -301,7 +301,7 @@ When package terms change, update both the cards and the comparison table togeth
 
 ## Client company profile update (2027)
 
-Client updates C01–C07 are complete. The original improvement roadmap remains paused after Task 21; resume at Task 22 only when requested.
+Client updates C01–C07 are complete. The original improvement roadmap resumed at Task 22 after C07.
 
 | Task | Scope | Status |
 |---|---|---|
@@ -334,3 +334,9 @@ The homepage uses the approved corporate tagline and positions current digital s
 Verified the C06 production commit `71cd04cb0df730497eb6aa0bb17324a51ca5ca80` against the approved 2027 company profile. [Production regression run](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50203637042) passed all 52 existing tests, eight viewport sizes (320–1280 px), rendered contrast, keyboard/no-JavaScript navigation, all 14 pricing inquiries, concept portfolio, testimonial gating and contact form handoff without sending a message. The six live pages were visited directly; the roadmap and pricing anchor links worked, published package quantities and all 11 standalone prices matched the profile, the portfolio images loaded, and the 1200 × 630 sharing image loaded. The original eagle blob was unchanged.
 
 C07 refreshes the five materially updated pages’ sitemap last-modified dates to 18 December 2026 while retaining all six canonical URLs and the privacy notice's content date. Adds whole-site local route/anchor, asset, unique-ID, crawl and sitemap regression tests. No client message, purchase or external account change was made; client testimonials remain hidden until approved genuine feedback is available. Search indexing, social sharing cache refresh and external social account ownership are not represented as independently verified.
+
+## Individual service pages (Task 22)
+
+Nine separate, indexable service pages cover the five original core offerings plus branding, digital account setup, video editing and website development approved during C04. Each page explains its audience, deliverables, client preparation, scope limitations, related services and current pricing links. The Services page remains the single source of public prices and inquiry links. All prior routes, catalogue cards and anchor URLs are retained. Each new page has distinct metadata, a canonical URL, breadcrumb, responsive layout, no-JavaScript links, and a sitemap entry. Shared navigation marks Services as the parent location.
+
+Task 22 implemented; verify through the pull request regression checks. Original roadmap resumes with Task 23, consultation flow, only when requested.
