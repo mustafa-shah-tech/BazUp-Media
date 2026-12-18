@@ -1,0 +1,171 @@
+# BazUp Media — Remaining roadmap checklist
+
+**Status as of 18 December 2026:** 28 of 44 original tasks fully verified (63.6%). 16 remain: Task 26 external verification and Tasks 30–44. Task 29 is the latest completed task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
+
+- [x] Tasks 01–25 — completed in the original roadmap.
+- [x] Tasks 27–29 — complete; [Task 27 PR #34](https://github.com/mustafa-shah-tech/BazUp-Media/pull/34), [Task 28 PR #35](https://github.com/mustafa-shah-tech/BazUp-Media/pull/35), [Task 29 PR #36](https://github.com/mustafa-shah-tech/BazUp-Media/pull/36).
+
+Latest verified implementation baseline: [Task 29 commit `86e7ab33e883e9c12a7168e4f20099c4c93329ef`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/86e7ab33e883e9c12a7168e4f20099c4c93329ef). Production CI [50262104834](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50262104834) passed; live sitemap and robots.txt returned HTTP 200 and matched the committed files exactly.
+
+## How to use this checklist
+
+Process one numbered task at a time, starting with Task 30, while Task 26 remains explicitly blocked on external access. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
+
+The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the applicable engineering reference. Preserve existing brand assets, current public pricing, approved founder profile, all 15 canonical public URLs, noindex utility pages, and the existing WhatsApp inquiry flow. Keep concept case studies explicitly labeled; testimonials stay hidden until genuine, approved customer feedback is available. Do not invent metrics, customer information, social proofs or services.
+
+No paid service, new production database, tracking provider, security rule, third-party integration or new client-facing workflow is authorized merely by this checklist. Obtain the required client approval, account access and budget before activation. Use staging/synthetic data and preserve a rollback path.
+
+## Master remaining tasks
+
+- [ ] Task 26 — Google search visibility (partially verified)
+- [ ] Task 30 — Add website analytics
+- [ ] Task 31 — Optimize loading speed
+- [ ] Task 32 — Perform cross-browser and mobile testing
+- [ ] Task 33 — Consider migrating to Astro
+- [ ] Task 34 — Create reusable website components
+- [ ] Task 35 — Centralize business information and settings
+- [ ] Task 36 — Add security headers
+- [ ] Task 37 — Set up automated testing and GitHub Actions
+- [ ] Task 38 — Improve README and project documentation
+- [ ] Task 39 — Secure admin portal
+- [ ] Task 40 — Customer inquiry management
+- [ ] Task 41 — Portfolio and content management
+- [ ] Task 42 — Analytics dashboard
+- [ ] Task 43 — Blog system
+- [ ] Task 44 — Online consultation booking
+
+## Outstanding verification
+
+### Task 26 — Google search visibility (partially verified)
+
+- [x] On-site SEO titles, descriptions, canonical metadata and internal discoverability improved.
+- [x] Website-side sitemap and robots.txt verified in Task 29.
+- [ ] Obtain access to the client-authorized verified Search Console property.
+- [ ] Confirm ownership and sitemap submission/processing; submit the canonical sitemap if appropriate and authorized.
+- [ ] Inspect the homepage, Services page and representative service URLs; record indexing status, crawl permissions and Google-selected canonical where available.
+- [ ] Record actual indexing evidence or outstanding processing/exclusions; do not claim guaranteed rankings or indexing. Finish the task only when the agreed external checks are verified.
+
+**Blocker:** authorized Google Search Console access and real external evidence. Website-side completion: [PR #33](https://github.com/mustafa-shah-tech/BazUp-Media/pull/33).
+
+## Phase: SEO, analytics and performance
+
+### Task 30 — Add website analytics
+
+- [ ] Audit existing measurement and choose a client-approved provider with appropriate privacy controls, ownership, cost and data retention.
+- [ ] Agree measurement goals: traffic, page views, acquisition sources and relevant conversion events such as WhatsApp or inquiry CTA clicks.
+- [ ] Integrate only approved, minimal measurement; exclude contact details, message content, other personal data and internal/preview traffic where practical.
+- [ ] Update privacy disclosure and applicable consent controls before activation.
+- [ ] Verify event delivery, no duplicate events, no personal data leakage, and no material performance or contact-flow regression. Record genuine dashboard/test evidence.
+
+### Task 31 — Optimize loading speed
+
+- [ ] Record a reproducible mobile/desktop performance baseline on representative production pages (including Core Web Vitals where real field data exists).
+- [ ] Audit remaining render-blocking requests, CSS/JS, caching, compression, resource priorities and unnecessary requests; preserve the verified responsive WebP and self-hosted fonts from Task 27.
+- [ ] Apply measured, justified improvements without removing accessibility or functionality.
+- [ ] Compare before/after results under equivalent conditions; record lab versus field evidence separately and confirm production performance and regression tests.
+
+### Task 32 — Perform cross-browser and mobile testing
+
+- [ ] Establish a browser/device matrix covering Chromium, Firefox, WebKit/Safari, desktop and mobile; document unavailable physical-device checks.
+- [ ] Verify all public pages, 320px upward and landscape widths, keyboard navigation, touch targets, zoom, reduced motion, focus, contrast and menu behavior.
+- [ ] Verify contact validation, WhatsApp links, pricing, service pages, portfolio, 404, copy and no-JS behavior where intended.
+- [ ] Fix material defects, rerun the matrix and document exact browser versions, viewport sizes, results and remaining limitations.
+
+## Phase: architecture, quality and documentation
+
+### Task 33 — Consider migrating to Astro
+
+- [ ] Compare the current static stack against Astro using maintainability, build complexity, hosting compatibility, security, accessibility and SEO requirements.
+- [ ] Document a decision and measurable benefit; retain the existing stack if migration is not justified.
+- [ ] If approved, prototype on a separate branch, preserve all routes/canonicals and public content, pin dependency versions and maintain a rollback plan.
+- [ ] Verify equivalent builds, routing, performance, SEO and browser regressions before any migration; if declined, record the reviewed decision and evidence.
+
+### Task 34 — Create reusable website components
+
+- [ ] Identify repeated navigation, footer, CTA, service cards, metadata and shared layout code.
+- [ ] Choose a maintainable reuse approach compatible with the approved Task 33 stack; avoid unnecessary client-side templating for crawlable pages.
+- [ ] Refactor incrementally, retaining accessibility, responsive behavior and page-specific content.
+- [ ] Verify rendered output, links, metadata, reusable behavior, tests and production deployment.
+
+### Task 35 — Centralize business information and settings
+
+- [ ] Inventory business name, tagline, approved founder profile, contact details, public prices, services, social links and public metadata.
+- [ ] Establish a single validated source for shared public business information and clearly separate private configuration/secrets.
+- [ ] Preserve approved values, concept labels and public pricing; eliminate inconsistent duplicates without inventing information.
+- [ ] Verify generated/rendered pages, JSON-LD, social metadata, contact destinations and tests against the source of truth.
+
+### Task 36 — Add security headers
+
+- [ ] Audit actual HTTPS response headers on the canonical website and both supported hosting configurations.
+- [ ] Establish suitable CSP, MIME-sniffing, framing, referrer and permissions controls; evaluate HSTS only after domain/subdomain and HTTPS readiness is confirmed.
+- [ ] Deploy restrictive rules incrementally with staging and a rollback strategy; avoid unnecessary wildcard permissions.
+- [ ] Verify real production responses, negative security checks, allowed fonts/images/scripts and inquiry integrations; record remaining security limitations.
+
+### Task 37 — Set up automated testing and GitHub Actions
+
+- [ ] Audit and preserve the existing working source-test and browser-regression workflow.
+- [ ] Add missing checks as justified: lint/syntax, build, link/metadata validation, accessibility, security and relevant integration or cross-browser coverage.
+- [ ] Configure reliable PR and main gates, reproducible dependencies, least-privilege workflow permissions and useful failure logs.
+- [ ] Verify a passing run, an intentional failing test on a safe branch, and restored success; document the exact commands and CI evidence.
+
+### Task 38 — Improve README and project documentation
+
+- [ ] Refresh architecture, project structure, setup, local development and hosting instructions to match the actual approved stack.
+- [ ] Document page routes, sitemap generation, brand assets, public business settings, analytics/privacy, contact workflow and any environment variables without exposing secrets.
+- [ ] Add testing, release, rollback, troubleshooting and client handover instructions. Link the master checklist and relevant playbook guidance.
+- [ ] Verify the documented commands on a clean checkout, review links and ensure the instructions accurately reflect production.
+
+## Phase: advanced client features (approval and architecture dependent)
+
+Tasks 39–44 are not authorized to introduce a backend or collect client data until the business requirements, ownership, roles, storage/retention policy, cost, security design and deployment plan are approved. Preserve the current public site if these prerequisites are not met. Complete appropriate security, privacy and accessibility acceptance gates for each feature.
+
+### Task 39 — Secure admin portal
+
+- [ ] Confirm approved admin users, roles, identity provider, hosting/database architecture, recovery process and permissions.
+- [ ] Implement secure authentication and server/data-layer authorization using default-deny policies, session protection, least privilege and audit logging.
+- [ ] Protect all private pages/APIs and sensitive records; never rely on a hidden URL or frontend checks as authorization.
+- [ ] Verify authorized and unauthorized access, session expiry, recovery, role enforcement, abuse protections and safe deployment with synthetic data.
+
+### Task 40 — Customer inquiry management
+
+- [ ] Confirm approved inquiry channels, required/optional fields, statuses, retention, access and notification preferences.
+- [ ] Implement validated inquiry capture, secure storage, duplicate/abuse prevention and authorized admin workflow without breaking existing public WhatsApp contact.
+- [ ] Provide search, filtering, status changes and history; protect contact details and avoid unnecessary data collection.
+- [ ] Verify end-to-end capture, retries, permissions, state changes, data handling, notifications if approved and customer-facing feedback.
+
+### Task 41 — Portfolio and content management
+
+- [ ] Define approved editable content, media rules, authorship, review and publication workflow.
+- [ ] Provide secure draft/publish/update/archive controls with validation and rollback/history.
+- [ ] Preserve clear concept-work attribution; permit real case studies/testimonials only with verified content and approval.
+- [ ] Verify access controls, uploads, draft visibility, published rendering, metadata/sitemap updates, and recovery from invalid edits.
+
+### Task 42 — Analytics dashboard
+
+- [ ] Agree dashboard audience, approved metrics, data sources, freshness and permissions; depend on verified Task 30 analytics.
+- [ ] Use actual data with clear definitions, date filters and empty/error states; avoid invented numbers or exposed client information.
+- [ ] Protect administrative analytics access and exports; handle attribution/consent limitations honestly.
+- [ ] Verify totals against the source, date filters, authorization, failure handling, responsive layout and performance.
+
+### Task 43 — Blog system
+
+- [ ] Confirm editorial scope, ownership, approved content, author attribution and publishing workflow.
+- [ ] Implement accessible articles, listing, stable slugs, drafts and preview/publish controls using the approved architecture.
+- [ ] Include unique metadata, appropriate structured data, internal links, canonical URLs and sitemap updates; do not publish placeholder or misleading content.
+- [ ] Verify draft privacy, safe content rendering, public article URLs, SEO, accessibility, admin permissions and publishing rollback.
+
+### Task 44 — Online consultation booking
+
+- [ ] Confirm business availability, duration, time zone, booking/cancellation rules, contact fields and approved calendar/notification integration.
+- [ ] Implement accessible booking or request flow, availability validation, conflict prevention, safe retry handling and confirmation/cancellation.
+- [ ] Protect customer data and admin access; avoid claiming a slot is confirmed until it is actually reserved.
+- [ ] Verify booking, duplicate/conflicting requests, cancellation, time-zone handling, notifications if approved, failure recovery and real client-approved production workflow.
+
+## Completion / handover gate
+
+- [ ] All 44 original tasks have recorded verified outcomes; any declined optional implementation has a documented approved decision.
+- [ ] Outstanding external verification and client approvals are resolved or explicitly recorded as outstanding (do not claim 44/44 while blocked).
+- [ ] Production regression, deployment, security/privacy, accessibility and performance evidence is recorded, with real metrics distinguished from lab/mock results.
+- [ ] Repository documentation, ownership/access, recovery/rollback and client handover are current.
+
+**Next implementation task:** Task 30 — Add website analytics. Confirm provider, client authorization and measurement scope before activating tracking.
