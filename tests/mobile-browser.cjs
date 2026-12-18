@@ -112,7 +112,7 @@ const sizes = [
     assert.equal(ogBytes.readUInt32BE(20),630);
     console.log('PASS homepage message, pricing/catalogue, roadmap desktop/mobile navigation and sharing preview');
     // Task 22: every detail page is discoverable, keyboard accessible and linked to current pricing.
-    const staticDetail=await browser.newPage({viewport:{width:320,height:800},javaScriptEnabled:false});
+    const staticDetail=await browser.newPage({viewport:{width:320,height:800},javaScriptEnabled:false,reducedMotion:'reduce'});
     for(const name of servicePages){
       await page.setViewportSize({width:390,height:844});
       await page.goto(base+'/services.html');
@@ -136,7 +136,9 @@ const sizes = [
       await staticDetail.goto(base+'/'+name);
       assert.ok(await staticDetail.locator('h1').isVisible());
       assert.ok(await staticDetail.locator('.detail-actions a[href="contact.html"]').isVisible());
-      await staticDetail.locator('.detail-pricing .detail-links a').first().click();
+      const staticPrice=staticDetail.locator('.detail-pricing .detail-links a').first();
+      await staticPrice.focus();
+      await staticPrice.press('Enter');
       await staticDetail.waitForURL(base+'/'+href);
     }
     await staticDetail.close();
