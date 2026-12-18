@@ -467,3 +467,24 @@
 .detail-category-links { margin-top: 8px; }
 .detail-category-links .service-detail-entry { margin-top: 0; }
 @media (max-width: 740px) { .detail-grid, .detail-scope-grid { grid-template-columns: 1fr; } }
+
+/* Task 23: direct, accessible consultation entry and optional service context. */
+.contact-page main .consultation-hero-cta { margin-top: 18px; }
+#inquiry-heading { scroll-margin-top: calc(var(--nav-height) + 24px); }
+.contact-page main .consultation-interest { margin-block: 0 var(--space-6); }
+.contact-page main .form-group select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 50px;
+  padding: 12px 13px;
+  border: 1px solid var(--control-border);
+  border-radius: 9px;
+  background: #fffdf9;
+  color: var(--page-ink);
+  font: inherit;
+  font-size: max(16px,var(--text-body));
+  line-height: 1.6;
+}
+.contact-page main .form-group select:focus-visible { outline: 2px solid #827000; outline-offset: 2px; }

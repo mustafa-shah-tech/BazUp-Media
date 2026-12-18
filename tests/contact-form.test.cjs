@@ -25,6 +25,8 @@ test('contact form preserves the required and optional fields, semantic groups a
     assert.ok(form.includes('id="contact-'+name+'-error" hidden'));
   }
   assert.ok(controls.some(c=>c.includes('type="hidden"')&&c.includes('name="platforms"')));
+  assert.match(form, /<select id="contact-service" name="service" aria-describedby="contact-service-hint" disabled>/);
+  assert.match(form, /<label for="contact-service">Service of interest/);
   assert.match(form, /<button type="submit" disabled/);
   assert.match(form, /<noscript>[\s\S]*?direct WhatsApp link/);
   assert.match(form, /href="https:\/\/wa\.me\/923270880908"/);
