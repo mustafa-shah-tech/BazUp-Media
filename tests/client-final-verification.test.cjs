@@ -4,14 +4,14 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
 const site='https://www.bazupmedia.online';
-const pages=['index.html','about.html','services.html','portfolio.html','contact.html','privacy.html','404.html'];
+const pages=fs.readdirSync(root).filter(p=>p.endsWith('.html')).sort();
 const html=Object.fromEntries(pages.map(p=>[p,fs.readFileSync(path.join(root,p),'utf8')]));
 const tags=(input,name)=>[...input.matchAll(new RegExp('<'+name+'\\b[^>]*>','gi'))].map(m=>m[0]);
 const attr=(tag,name)=>tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*["\\\']([^"\\\']*)["\\\']','i'))?.[1];
 const sourceURL=p=>site+'/'+(p==='index.html'?'':p);
 const fileName=url=>decodeURIComponent(url.pathname).replace(/^\//,'')||'index.html';
 const ids=Object.fromEntries(pages.map(p=>[p,[...html[p].matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])]));
-test('all seven HTML documents contain unique element IDs and valid first-party links and fragments',()=>{
+test('all HTML documents contain unique element IDs and valid first-party links and fragments',()=>{
  for(const page of pages){
   assert.equal(ids[page].length,new Set(ids[page]).size,page+' duplicate IDs');
   for(const a of tags(html[page],'a')){
@@ -40,7 +40,7 @@ test('every first-party stylesheet, script, icon and image reference exists in t
   }
  }
 });
-test('sitemap matches all six indexable canonical URLs, crawl rules and meaningful update dates',()=>{
+test('sitemap matches all indexable canonical URLs, crawl rules and meaningful update dates',()=>{
  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const entries=[...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
  const expected=pages.filter(p=>p!=='404.html').map(sourceURL);

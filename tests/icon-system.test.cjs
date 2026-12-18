@@ -3,13 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-const pages = ['index.html','about.html','services.html','portfolio.html','contact.html','privacy.html'];
+const pages = fs.readdirSync(path.join(__dirname,'..')).filter(p=>p.endsWith('.html')&&p!=='404.html');
 const home = read('index.html');
 const services = read('services.html');
 const js = read('js/main.js');
 const css = read('css/style.css');
 
-test('all six pages use decorative, non-focusable inline icons with accessible surrounding names', () => {
+test('all canonical pages use decorative, non-focusable inline icons with accessible surrounding names', () => {
   for (const file of [...pages, '404.html']) {
     const source = read(file);
     const icons = [...source.matchAll(/<svg\b[^>]*>/g)].map(m=>m[0]);

@@ -18,6 +18,9 @@
       if (href === path || (path === 'index.html' && href === './')) {
         a.classList.add('active');
         a.setAttribute('aria-current', 'page');
+      } else if (/^service-[a-z-]+\.html$/.test(path) && href === 'services.html') {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'location');
       }
     });
   }

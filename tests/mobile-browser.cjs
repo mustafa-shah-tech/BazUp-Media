@@ -3,7 +3,10 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.env.TEST_SITE || 'http://127.0.0.1:8080';
-const pages = ['index.html', 'about.html', 'services.html', 'portfolio.html', 'contact.html', 'privacy.html'];
+const fs=require('node:fs');
+const path=require('node:path');
+const pages=fs.readdirSync(path.join(__dirname,'..')).filter(p=>p.endsWith('.html')&&p!=='404.html').sort();
+const servicePages=pages.filter(p=>p.startsWith('service-'));
 const sizes = [
   { width: 320, height: 568 }, { width: 360, height: 640 },
   { width: 390, height: 844 }, { width: 768, height: 1024 },
@@ -71,7 +74,7 @@ const sizes = [
           assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '');
         }
       }
-      console.log('PASS all six pages at ' + size.width + '×' + size.height);
+      console.log('PASS all '+pages.length+' canonical pages at ' + size.width + '×' + size.height);
     }
     // C06: homepage links, status distinctions, same-page mobile navigation and sharing asset.
     for (const width of [320, 861, 1280]) {
@@ -108,6 +111,36 @@ const sizes = [
     assert.equal(ogBytes.readUInt32BE(16),1200);
     assert.equal(ogBytes.readUInt32BE(20),630);
     console.log('PASS homepage message, pricing/catalogue, roadmap desktop/mobile navigation and sharing preview');
+    // Task 22: every detail page is discoverable, keyboard accessible and linked to current pricing.
+    const staticDetail=await browser.newPage({viewport:{width:320,height:800},javaScriptEnabled:false});
+    for(const name of servicePages){
+      await page.setViewportSize({width:390,height:844});
+      await page.goto(base+'/services.html');
+      const entry=page.locator('.service-detail-entry[href="'+name+'"]').first();
+      assert.ok(await entry.isVisible(),name+' local discovery link');
+      await entry.focus();
+      assert.notEqual(await entry.evaluate(e=>getComputedStyle(e).outlineStyle),'none');
+      await entry.press('Enter');
+      await page.waitForURL(base+'/'+name);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.locator('.nav-links a[href="services.html"]').getAttribute('aria-current'),'location');
+      assert.equal(await page.locator('.detail-feature').count(),4);
+      assert.equal(await page.locator('.detail-breadcrumb [aria-current="page"]').innerText(),await page.locator('h1').innerText());
+      await page.locator('.detail-actions a[href="#service-pricing"]').click();
+      await page.waitForURL(base+'/'+name+'#service-pricing');
+      const priceLink=page.locator('.detail-pricing .detail-links a').first();
+      const href=await priceLink.getAttribute('href');
+      await priceLink.click();
+      await page.waitForURL(base+'/'+href);
+      assert.ok(await page.locator('#'+href.split('#')[1]).isVisible());
+      await staticDetail.goto(base+'/'+name);
+      assert.ok(await staticDetail.locator('h1').isVisible());
+      assert.ok(await staticDetail.locator('.detail-actions a[href="contact.html"]').isVisible());
+      await staticDetail.locator('.detail-pricing .detail-links a').first().click();
+      await staticDetail.waitForURL(base+'/'+href);
+    }
+    await staticDetail.close();
+    console.log('PASS individual service pages, breadcrumbs, parent navigation, keyboard and no-JS pricing links');
     // Read the rendered text/background colors, including alpha compositing.
     // Large text requires 3:1; normal text requires 4.5:1. Disabled controls,
     // hidden content, decorative SVG and pseudo elements are not text samples.
@@ -162,7 +195,7 @@ const sizes = [
         }
       }
     }
-    console.log('PASS rendered text contrast on seven pages at mobile and desktop widths, including mobile menus and form controls');
+    console.log('PASS rendered text contrast on all pages at mobile and desktop widths, including mobile menus and form controls');
     // About role cards are informative, accessible and link to the correct service.
     for (const width of [320,390,1280]) {
       await page.setViewportSize({width,height:800});

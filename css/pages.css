@@ -443,3 +443,27 @@
 .pillar-card .about-text-link { margin-top: auto; }
 .roadmap-note { color: var(--page-muted); font-size: var(--text-body); line-height: 1.75; margin-top: 20px; border-inline-start: 3px solid var(--gold); padding-inline-start: 14px; max-width: 85ch; }
 @media (max-width: 740px) { .pillar-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Task 22: shared service-detail layouts. */
+.detail-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--page-muted); margin-bottom: clamp(24px,4vw,42px); font-size: var(--text-small); }
+.detail-breadcrumb a, .detail-link { display: inline-flex; align-items: center; min-height: 44px; color: #6f5900; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.service-detail-page main .detail-hero h1 { max-width: 20ch; font-size: clamp(2.35rem,4.8vw,4.5rem); overflow-wrap: anywhere; margin-bottom: 20px; }
+.detail-actions, .detail-category-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.detail-fit { min-width: 0; background: var(--page-ink); color: var(--page-paper); padding: clamp(22px,4vw,40px); border-radius: 16px; }
+.detail-fit h2 { color: #efd75a; font: 800 clamp(1.25rem,2vw,1.6rem)/1.3 var(--font-head); margin-bottom: 12px; }
+.detail-fit p { color: #e3e8ef; line-height: 1.75; }
+.detail-deliverables, .detail-pricing { background: #fffdf9; }
+.detail-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+.detail-feature { padding: clamp(22px,3vw,34px); border: 1px solid var(--page-rule); border-top: 3px solid var(--gold); border-radius: 14px; background: white; min-width: 0; overflow-wrap: anywhere; }
+.detail-feature h3 { font: 800 clamp(1.15rem,2vw,1.5rem)/1.3 var(--font-head); color: var(--page-ink); margin-bottom: 12px; }
+.detail-feature p, .detail-scope-grid > div > p { color: var(--page-muted); line-height: 1.75; margin-top: 14px; }
+.detail-scope, .detail-related { background: var(--page-paper); border-block: 1px solid var(--page-rule); }
+.detail-scope-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,5vw,64px); align-items: start; }
+.detail-links { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+.detail-links a { width: 100%; background: #fff; padding: 10px 16px; border: 1px solid var(--page-rule); border-radius: 8px; }
+.detail-links a:hover { border-color: #ad8c24; }
+.detail-pricing { scroll-margin-top: 100px; }
+.service-detail-entry { margin-top: 12px; }
+.detail-category-links { margin-top: 8px; }
+.detail-category-links .service-detail-entry { margin-top: 0; }
+@media (max-width: 740px) { .detail-grid, .detail-scope-grid { grid-template-columns: 1fr; } }
