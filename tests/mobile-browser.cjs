@@ -35,6 +35,7 @@ const sizes = [
         assert.ok(!requests.some(u => /fonts\.(googleapis|gstatic)\.com/.test(u)), 'no external font requests');
       } finally { await assetPage.close(); }
     }
+    console.log('PASS local variable fonts and responsive hero image candidates at 1x and 2x');
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     for (const size of sizes) {
       await page.setViewportSize(size);
@@ -360,8 +361,14 @@ const sizes = [
       for (const img of await page.locator('.sample-poster img').all()) {
         await img.scrollIntoViewIfNeeded();
         await img.evaluate(el=>el.decode());
-        const data=await img.evaluate(el=>({w:el.naturalWidth,h:el.naturalHeight,ratio:el.width/el.height,loaded:el.complete}));
-        assert.equal(data.w,840); assert.equal(data.h,1120); assert.ok(data.loaded);
+        const data=await img.evaluate(el=>({w:el.naturalWidth,h:el.naturalHeight,ratio:el.width/el.height,loaded:el.complete,src:el.getAttribute('src'),current:el.currentSrc}));
+        // naturalWidth/naturalHeight are density-corrected for width-descriptor srcsets.
+        // The source test separately validates the actual encoded candidate dimensions.
+        const chosen=new URL(data.current).pathname.split('/').pop();
+        const original=data.src.split('/').pop();
+        assert.ok([original,original.replace('.webp','-420.webp')].includes(chosen),chosen);
+        assert.ok(data.loaded && data.w>0 && data.h>0);
+        assert.ok(Math.abs(data.w/data.h-.75)<.01,'decoded image aspect ratio');
         assert.ok(Math.abs(data.ratio-.75)<.01);
       }
       const script=page.locator('.sample-script');
