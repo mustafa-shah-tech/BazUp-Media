@@ -37,6 +37,35 @@ const sizes = [
     }
     console.log('PASS local variable fonts and responsive hero image candidates at 1x and 2x');
     const page = await browser.newPage({ reducedMotion: 'reduce' });
+    // Task 29: check discovery files over HTTP, and validate XML using a real parser.
+    const robotsResponse=await page.request.get(base+'/robots.txt');
+    assert.equal(robotsResponse.status(),200);
+    assert.match(robotsResponse.headers()['content-type'],/^text\/plain/);
+    assert.equal(await robotsResponse.text(),fs.readFileSync(path.join(__dirname,'../robots.txt'),'utf8'));
+    const sitemapResponse=await page.request.get(base+'/sitemap.xml');
+    assert.equal(sitemapResponse.status(),200);
+    assert.match(sitemapResponse.headers()['content-type'],/^(?:application|text)\/xml/);
+    const sitemapText=await sitemapResponse.text();
+    const parsed=await page.evaluate(xml=>{
+      const document=new DOMParser().parseFromString(xml,'application/xml');
+      return {valid:!document.querySelector('parsererror'), namespace:document.documentElement.namespaceURI,
+        urls:[...document.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9','loc')].map(el=>el.textContent)};
+    },sitemapText);
+    assert.ok(parsed.valid,'valid sitemap XML');
+    assert.equal(parsed.namespace,'http://www.sitemaps.org/schemas/sitemap/0.9');
+    assert.deepEqual(parsed.urls,require('../scripts/sitemap.cjs').discover().urls);
+    for(const url of parsed.urls) {
+      const response=await page.request.get(base+new URL(url).pathname);
+      assert.equal(response.status(),200,url);
+      const html=await response.text();
+      assert.ok(html.includes('rel="canonical" href="'+url+'"'),url+' canonical');
+    }
+    for(const name of require('../scripts/sitemap.cjs').discover().excluded) {
+      const response=await page.request.get(base+'/'+name);
+      assert.equal(response.status(),200,name);
+      assert.match(await response.text(),/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i,name);
+    }
+    console.log('PASS crawl discovery: robots.txt, valid XML sitemap, 15 canonical HTTP pages and four noindex exclusions');
     for (const size of sizes) {
       await page.setViewportSize(size);
       for (const name of pages) {
