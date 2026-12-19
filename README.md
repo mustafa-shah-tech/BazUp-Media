@@ -1,8 +1,10 @@
 # BazUp Media
 
+<p align="center"><img src="assets/brand/web/brand-tile.svg" alt="BazUp Media golden eagle" width="96" /></p>
+
 > **Empowering Businesses. Inspiring Entrepreneurs.** — A business growth and educational media company. Digital growth services are available; business education is in development.
 
-A clean, fast, fully static agency landing site built with Vanilla HTML, CSS, and JavaScript. No frameworks. No build step. Deploys anywhere.
+A fully static agency website built with Vanilla HTML, CSS, and JavaScript. No frameworks. No build step. Deploys anywhere.
 
 ---
 
