@@ -7,7 +7,7 @@ const crypto=require('node:crypto');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 const config=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
-const rules=config.headers.map(rule=>[rule.source.replace(':path*',''),rule.headers[0].value]);
+const rules=config.headers.filter(rule=>rule.headers.some(h=>h.key==='Cache-Control')).map(rule=>[rule.source.replace(':path*',''),rule.headers.find(h=>h.key==='Cache-Control').value]);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon'};
 const baseline='public, max-age=0, must-revalidate';
 async function benchmark(browser,viewport,deviceScaleFactor,optimized){

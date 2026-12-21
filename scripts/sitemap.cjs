@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const SITE = 'https://www.bazupmedia.online/';
+const SITE = require('./business.json').site;
 const ROOT = path.join(__dirname, '..');
 const SKIP = new Set(['node_modules', 'tests', 'scripts']);
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1].toLowerCase(), m[2] ?? m[3]]));

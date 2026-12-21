@@ -6,7 +6,21 @@ on:
 permissions:
   contents: read
 jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix tests test
+      - run: npm --prefix tests run check
+      - run: git diff --check
   responsive:
+    needs: source
     strategy:
       fail-fast: false
       matrix:
@@ -15,15 +29,24 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/*.test.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --prefix tests --ignore-scripts
+      - run: npx --prefix tests playwright install --with-deps ${{ matrix.browser }}
       - name: Verify mobile and desktop viewports
         env:
           TEST_BROWSER: ${{ matrix.browser }}
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/bazup-server.log 2>&1 &
           node tests/mobile-browser.cjs
+      - name: Verify staged security policy
+        if: matrix.browser == 'chromium'
+        run: node tests/security-browser.cjs
+      - name: Server diagnostics on failure
+        if: failure()
+        run: tail -100 /tmp/bazup-server.log || true

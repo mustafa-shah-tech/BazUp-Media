@@ -1,6 +1,6 @@
 # BazUp Media — Remaining roadmap checklist
 
-**Status as of 21 December 2026:** 29 of 44 original tasks fully verified (65.9%). 15 remain: Task 26 external verification, Task 30 approval and Tasks 32–44. Task 31 is the latest completed task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
+**Status as of 21 December 2026:** 30 of 44 original tasks fully verified (68.2%). 14 remain, including external Tasks 26 and 30, Tasks 33–38 (implementation/verification in progress), and approval-dependent Tasks 39–44. Task 32 is the latest verified task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
 
 - [x] Tasks 01–25 — completed in the original roadmap.
 - [x] Tasks 27–29 — complete; [Task 27 PR #34](https://github.com/mustafa-shah-tech/BazUp-Media/pull/34), [Task 28 PR #35](https://github.com/mustafa-shah-tech/BazUp-Media/pull/35), [Task 29 PR #36](https://github.com/mustafa-shah-tech/BazUp-Media/pull/36).
@@ -11,7 +11,7 @@ Previous verified baseline: [Task 29 commit `86e7ab33e883e9c12a7168e4f20099c4c93
 
 ## How to use this checklist
 
-Process one numbered task at a time, starting with Task 32, while Tasks 26 and 30 remain explicitly blocked on external access or approval. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
+Process one numbered task at a time, starting with Task 33, while Tasks 26 and 30 remain explicitly blocked on external access or approval. The owner directed continuation without routine confirmations; record external blockers and continue independently available work. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
 
 The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the applicable engineering reference. Preserve existing brand assets, current public pricing, approved founder profile, all 15 canonical public URLs, noindex utility pages, and the existing WhatsApp inquiry flow. Keep concept case studies explicitly labeled; testimonials stay hidden until genuine, approved customer feedback is available. Do not invent metrics, customer information, social proofs or services.
 
@@ -22,7 +22,7 @@ No paid service, new production database, tracking provider, security rule, thir
 - [ ] Task 26 — Google search visibility (partially verified)
 - [ ] Task 30 — Add website analytics
 - [x] Task 31 — Optimize loading speed
-- [ ] Task 32 — Perform cross-browser and mobile testing
+- [x] Task 32 — Perform cross-browser and mobile testing
 - [ ] Task 33 — Consider migrating to Astro
 - [ ] Task 34 — Create reusable website components
 - [ ] Task 35 — Centralize business information and settings
@@ -72,10 +72,12 @@ No paid service, new production database, tracking provider, security rule, thir
 
 ### Task 32 — Perform cross-browser and mobile testing
 
-- [ ] Establish a browser/device matrix covering Chromium, Firefox, WebKit/Safari, desktop and mobile; document unavailable physical-device checks.
-- [ ] Verify all public pages, 320px upward and landscape widths, keyboard navigation, touch targets, zoom, reduced motion, focus, contrast and menu behavior.
-- [ ] Verify contact validation, WhatsApp links, pricing, service pages, portfolio, 404, copy and no-JS behavior where intended.
-- [ ] Fix material defects, rerun the matrix and document exact browser versions, viewport sizes, results and remaining limitations.
+- [x] Established the Chromium, Firefox and WebKit regression matrix (desktop, mobile-sized emulation and landscape).
+- [x] Verified 15 public pages at eight widths; keyboard focus, touch navigation, contrast, reduced motion, mobile menu and no-JS paths; added all 16 root pages at 200% root text size and 404 return navigation.
+- [x] Verified pricing, service routes, portfolio, contact validation and synthetic WhatsApp handoff without sending messages.
+- [x] Fixed enlarged-text reflow on homepage, Services, Contact, Portfolio and the 404 page. Stabilized lazy-image decode verification for Firefox.
+
+**Verified:** [PR #41](https://github.com/mustafa-shah-tech/BazUp-Media/pull/41), [main commit `56d3dcd`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/56d3dcd60617b8a30d92a9a775620759f2eb9eb8), [PR CI 50789911654](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50789911654) and [main CI 50790330772](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50790330772) all three engines passed. Local Chromium 141.0.7390.37 and Firefox 142.0.1 confirmed 16-page enlarged-text reflow and touch, and the full Chromium/Firefox regressions passed. Production HTTP files `css/home.css`, `css/pages.css` and `404.html` matched the merged content by SHA-256. Physical Safari/iOS/Android devices, platform-specific clipboard features, full browser zoom and accessibility certification were not tested; WebKit is an engine test, and the 200% check is root text enlargement, not pinch zoom.
 
 ## Phase: architecture, quality and documentation
 
@@ -174,4 +176,4 @@ Tasks 39–44 are not authorized to introduce a backend or collect client data u
 - [ ] Production regression, deployment, security/privacy, accessibility and performance evidence is recorded, with real metrics distinguished from lab/mock results.
 - [ ] Repository documentation, ownership/access, recovery/rollback and client handover are current.
 
-**Next implementation task:** Task 32 — Perform cross-browser and mobile testing. Tasks 26 and 30 remain pending external access and approval.
+**Next verification:** Tasks 33–38 in the architecture/quality branch; complete checks and production validation before marking them verified. Tasks 26 and 30 remain pending external access and approval. See [advanced feature gates](docs/FEATURE-GATES.md) for the proposed Tasks 39–44 scope and required client decisions.
