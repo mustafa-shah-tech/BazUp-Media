@@ -1,0 +1,143 @@
+{
+  "name": "BazUp Media",
+  "tagline": "Empowering Businesses. Inspiring Entrepreneurs.",
+  "site": "https://www.bazupmedia.online/",
+  "email": "bazupmedia@gmail.com",
+  "whatsapp": "923270880908",
+  "socials": {
+    "instagram": "https://instagram.com/bazupmedia1",
+    "facebook": "https://facebook.com/bazupmedia",
+    "tiktok": "https://tiktok.com/@bazupmedia1",
+    "linkedin": "https://linkedin.com/company/bazupmedia"
+  },
+  "founder": {
+    "name": "Muhammad Mudassir Shah",
+    "location": "Batkhela, Malakand, Khyber Pakhtunkhwa, Pakistan",
+    "bio": [
+      "Muhammad Mudassir Shah is a BS Economics student at the University of Malakand and was selected for Malakand Entrepreneurship Club leadership (2026–27).",
+      "Through BazUp Media, he aims to make digital growth solutions and business knowledge more accessible to entrepreneurs and small businesses, starting in Khyber Pakhtunkhwa.",
+      "BazUp Media is at an early stage of market validation."
+    ]
+  },
+  "plans": [
+    {
+      "label": "Starter",
+      "price": 9000
+    },
+    {
+      "label": "Growth",
+      "price": 18000
+    },
+    {
+      "label": "Premium",
+      "price": 30000
+    }
+  ],
+  "catalogue": [
+    {
+      "id": "basic-branding",
+      "label": "Logo and basic branding",
+      "price": 3000,
+      "unit": "project"
+    },
+    {
+      "id": "full-branding",
+      "label": "Full branding package",
+      "price": 7000,
+      "unit": "project"
+    },
+    {
+      "id": "google-business-profile",
+      "label": "Google Business Profile",
+      "price": 1800,
+      "unit": "project"
+    },
+    {
+      "id": "facebook-tiktok-setup",
+      "label": "Facebook + TikTok setup",
+      "price": 1500,
+      "unit": "project"
+    },
+    {
+      "id": "whatsapp-marketplace",
+      "label": "WhatsApp catalogue + Marketplace",
+      "price": 2500,
+      "unit": "project"
+    },
+    {
+      "id": "three-reels",
+      "label": "3 reels",
+      "price": 1000,
+      "unit": "project"
+    },
+    {
+      "id": "long-video",
+      "label": "Long video (up to 10 min)",
+      "price": 700,
+      "unit": "project"
+    },
+    {
+      "id": "meta-ads",
+      "label": "Meta ads management",
+      "price": 6500,
+      "unit": "month"
+    },
+    {
+      "id": "starter-website",
+      "label": "Starter website",
+      "price": 12000,
+      "unit": "project"
+    },
+    {
+      "id": "business-website",
+      "label": "Business website",
+      "price": 20000,
+      "unit": "project"
+    },
+    {
+      "id": "online-catalogue",
+      "label": "Online catalogue website",
+      "price": 30000,
+      "unit": "project"
+    }
+  ],
+  "extraProductUploadPrice": 75,
+  "services": [
+    {
+      "id": "social-media-growth",
+      "label": "Social media growth"
+    },
+    {
+      "id": "content-creation",
+      "label": "Content creation"
+    },
+    {
+      "id": "account-management",
+      "label": "Social media account management"
+    },
+    {
+      "id": "audience-strategy",
+      "label": "Audience growth strategy"
+    },
+    {
+      "id": "lead-generation",
+      "label": "Lead generation"
+    },
+    {
+      "id": "branding",
+      "label": "Logo and branding"
+    },
+    {
+      "id": "digital-setup",
+      "label": "Digital account setup"
+    },
+    {
+      "id": "video-editing",
+      "label": "Video editing"
+    },
+    {
+      "id": "website-development",
+      "label": "Website development"
+    }
+  ]
+}
