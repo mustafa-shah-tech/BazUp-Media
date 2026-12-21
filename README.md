@@ -4,7 +4,7 @@
 
 > **Empowering Businesses. Inspiring Entrepreneurs.** — A business growth and educational media company. Digital growth services are available; business education is in development.
 
-A fully static agency website built with Vanilla HTML, CSS, and JavaScript. No frameworks. No build step. Deploys anywhere.
+A fully static agency website built with Vanilla HTML, CSS, and JavaScript. No runtime framework or production build step. The checked-in HTML is served directly; dependency-free authoring scripts keep shared markup and public business data consistent.
 
 ---
 
@@ -16,7 +16,7 @@ A fully static agency website built with Vanilla HTML, CSS, and JavaScript. No f
 
 ## Project roadmap
 
-See [remaining roadmap checklist](REMAINING-TASKS.md) for Tasks 30–44, the pending Task 26 Search Console verification, dependencies, and task-by-task acceptance criteria.
+See [remaining roadmap checklist](REMAINING-TASKS.md) for the authoritative task status and dependencies, [stack decision](docs/STACK-DECISION.md) for Task 33, and [operations and handover guide](docs/HANDOVER.md) for current development, release and rollback. The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the engineering reference.
 
 ---
 
@@ -41,9 +41,9 @@ See [remaining roadmap checklist](REMAINING-TASKS.md) for Tasks 30–44, the pen
 | Markup | HTML5 (semantic) |
 | Styling | CSS3 (custom properties, flexbox, grid, CSS transitions) |
 | Scripting | Vanilla JavaScript (ES6+, IIFE module pattern) |
-| Fonts | Plus Jakarta Sans + Inter (Google Fonts) |
+| Fonts | Self-hosted Plus Jakarta Sans + Inter variable WOFF2 (SIL OFL) |
 | Form backend | Custom WhatsApp Redirect (No API required) |
-| Hosting | GitHub Pages / Netlify / any static host |
+| Hosting | Vercel (canonical production); compatible static hosts with their matching header config |
 
 ---
 
@@ -59,7 +59,9 @@ BazUp-Media/
 ├── brand-kit/          # Visual brand guide, usage notes, and editable templates
 ├── css/                # Shared design tokens and page styles
 ├── js/                 # Navigation, contact form, motion, and testimonials
-├── tests/              # Static and browser regression checks
+├── scripts/            # Shared fragments, public data, sitemap and offline checks
+├── docs/               # Architecture, handover and gated feature decisions
+├── tests/              # Source/browser checks and pinned development dependencies
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -154,7 +156,7 @@ The menu locks background scrolling, isolates background content, traps keyboard
 | Instagram DM | [@bazupmedia1](https://instagram.com/bazupmedia1) |
 | Email | bazupmedia@gmail.com |
 
-WhatsApp number is stored as `923270880908` across all five HTML files and `js/main.js`. To update it, search the project for `923270880908` and replace all instances.
+Public business data is maintained in `scripts/business.json`; edit only client-approved values, then run `npm --prefix tests run sync` and `npm --prefix tests run check`. Review the generated HTML, WhatsApp destinations, structured data and prices before committing. Do not put secrets or inquiry records in this public repository.
 
 ---
 
@@ -166,28 +168,11 @@ The contact form is purely frontend and groups contact details and business goal
 
 ## Deployment
 
-### GitHub Pages
+Production is [www.bazupmedia.online](https://www.bazupmedia.online), hosted by Vercel. The root contains the static release files; `vercel.json` sets response policies and `_headers` mirrors them for compatible hosts. Keep the production root and published routes unchanged. No server-side environment variables or database are required by the current site.
 
-1. Push the repo to GitHub.
-2. Go to **Settings → Pages**.
-3. Set source to `main` branch, root folder.
-4. Your site is live at `https://<your-username>.github.io/BazUp-Media/`.
+Use a branch/PR, run the quality gates, verify the preview with synthetic inputs, merge only after passing CI, and check real deployed status, canonical URLs, asset cache and security headers. Roll back to the prior known-good deployment or revert the specific change if smoke checks fail. See [handover](docs/HANDOVER.md).
 
-### Netlify (recommended for custom domain)
-
-1. Drag and drop the repo folder into [netlify.com/drop](https://app.netlify.com/drop).
-2. Or connect your GitHub repo for automatic deploys on push.
-3. Add your custom domain in **Site Settings → Domain Management**.
-
-### Custom Domain Checklist
-
-After pointing your domain:
-
-- [x] Update all `canonical` URLs in the 5 HTML files
-- [x] Update `og:url` in the OG meta blocks
-- [x] Update `Sitemap:` URL in `robots.txt`
-- [x] Update all `<loc>` URLs in `sitemap.xml`
-- [ ] Submit `sitemap.xml` to [Google Search Console](https://search.google.com/search-console)
+A GitHub Pages subpath deployment is not an equivalent canonical production environment because root-relative utility routes and response headers differ. Search Console ownership and sitemap processing remain external checks.
 
 ---
 
@@ -198,39 +183,39 @@ After pointing your domain:
 - Absolute canonical URLs per page
 - Open Graph + Twitter Card meta on all pages
 - `robots.txt` with sitemap reference
-- `sitemap.xml` with all 5 pages and priority weights
+- `sitemap.xml` with all 15 indexable canonical pages
 - No render-blocking scripts (`main.js` loads at end of body)
 
 ---
 
 ## Browser Support
 
-Tested and functional in:
-
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-- Mobile Chrome / Safari (iOS + Android)
-
-IE is not supported (and it's dead — so that's fine).
-
----
+The automated matrix tests Chromium, Firefox and WebKit at 320, 360, 390, 768, 844, 860, 861 and 1280 CSS pixel widths; landscape, touch, keyboard, reduced motion, text enlargement and no-JavaScript paths are included. WebKit automation is a Safari-engine check, not certification of physical Safari/iOS/Android devices. No minimum installed browser version or comprehensive accessibility conformance is claimed.
 
 ## Local Development
 
-No build step needed. Just open in browser:
+Use Node 22+ and Python 3. Serve the project root in one terminal:
 
 ```bash
-# Option 1 — Python (built-in)
-python -m http.server 8080
-
-# Option 2 — Node
-npx serve .
-
-# Option 3 — VS Code
-# Install "Live Server" extension, right-click index.html → Open with Live Server
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
+
+Open http://127.0.0.1:8080. In a second terminal:
+
+```bash
+npm --prefix tests test
+npm --prefix tests run check
+npm ci --prefix tests --ignore-scripts
+npx --prefix tests playwright install chromium firefox webkit
+TEST_BROWSER=chromium node tests/mobile-browser.cjs
+TEST_BROWSER=firefox node tests/mobile-browser.cjs
+TEST_BROWSER=webkit node tests/mobile-browser.cjs
+node tests/security-browser.cjs
+```
+
+On Windows PowerShell set `$env:TEST_BROWSER = 'firefox'` before running the browser script (and set it for each engine). Linux CI installs browser OS dependencies with `--with-deps`. The lockfile lives under `tests/` so the public static site has no production npm install or build requirement.
+
+Edit shared fragments in `scripts/partials/`, approved public data in `scripts/business.json`, and unique copy/layout in root HTML. Run `npm --prefix tests run sync` and review the diff before committing. The generator checks for missing or duplicate shared regions instead of silently changing unrelated markup.
 
 ---
 
