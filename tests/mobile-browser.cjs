@@ -419,6 +419,8 @@ const sizes = [
       assert.equal(await page.locator('.sample-disclosure').count(),2);
       for (const img of await page.locator('.sample-poster img').all()) {
         await img.scrollIntoViewIfNeeded();
+        // Firefox can reject decode() while the lazy request is still pending.
+        await page.waitForFunction(el=>el.complete && el.naturalWidth>0, await img.elementHandle());
         await img.evaluate(el=>el.decode());
         const data=await img.evaluate(el=>({w:el.naturalWidth,h:el.naturalHeight,ratio:el.width/el.height,loaded:el.complete,src:el.getAttribute('src'),current:el.currentSrc}));
         // naturalWidth/naturalHeight are density-corrected for width-descriptor srcsets.
@@ -683,9 +685,9 @@ const sizes = [
     await fallback.close();
     // 200% user text-size preference; this is not a physical-device pinch-zoom test.
     const zoom = await browser.newPage({ viewport:{width:320,height:700}, reducedMotion:'reduce' });
-    for (const name of pages) {
+    for (const name of ['404.html', ...pages]) {
       await zoom.goto(base+'/'+name);
-      await zoom.locator('.nav-ready').waitFor();
+      if (name !== '404.html') await zoom.locator('.nav-ready').waitFor();
       await zoom.evaluate(()=>document.documentElement.style.fontSize='200%');
       assert.ok(await zoom.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' at 200% root text size');
     }
