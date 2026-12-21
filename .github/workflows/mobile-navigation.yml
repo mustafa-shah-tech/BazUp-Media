@@ -7,8 +7,12 @@ permissions:
   contents: read
 jobs:
   responsive:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +20,10 @@ jobs:
           node-version: '22'
       - run: node --test tests/*.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Verify mobile and desktop viewports
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/bazup-server.log 2>&1 &
           node tests/mobile-browser.cjs
