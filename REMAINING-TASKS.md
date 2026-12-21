@@ -1,15 +1,17 @@
 # BazUp Media — Remaining roadmap checklist
 
-**Status as of 18 December 2026:** 28 of 44 original tasks fully verified (63.6%). 16 remain: Task 26 external verification and Tasks 30–44. Task 29 is the latest completed task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
+**Status as of 21 December 2026:** 29 of 44 original tasks fully verified (65.9%). 15 remain: Task 26 external verification, Task 30 approval and Tasks 32–44. Task 31 is the latest completed task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
 
 - [x] Tasks 01–25 — completed in the original roadmap.
 - [x] Tasks 27–29 — complete; [Task 27 PR #34](https://github.com/mustafa-shah-tech/BazUp-Media/pull/34), [Task 28 PR #35](https://github.com/mustafa-shah-tech/BazUp-Media/pull/35), [Task 29 PR #36](https://github.com/mustafa-shah-tech/BazUp-Media/pull/36).
 
-Latest verified implementation baseline: [Task 29 commit `86e7ab33e883e9c12a7168e4f20099c4c93329ef`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/86e7ab33e883e9c12a7168e4f20099c4c93329ef). Production CI [50262104834](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50262104834) passed; live sitemap and robots.txt returned HTTP 200 and matched the committed files exactly.
+- [x] Task 31 — complete; [PR #38](https://github.com/mustafa-shah-tech/BazUp-Media/pull/38) and [benchmark stabilization PR #39](https://github.com/mustafa-shah-tech/BazUp-Media/pull/39).
+
+Previous verified baseline: [Task 29 commit `86e7ab33e883e9c12a7168e4f20099c4c93329ef`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/86e7ab33e883e9c12a7168e4f20099c4c93329ef). Production CI [50262104834](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50262104834) passed; live sitemap and robots.txt returned HTTP 200 and matched the committed files exactly.
 
 ## How to use this checklist
 
-Process one numbered task at a time, starting with Task 31, while Tasks 26 and 30 remain explicitly blocked on external access or approval. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
+Process one numbered task at a time, starting with Task 32, while Tasks 26 and 30 remain explicitly blocked on external access or approval. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
 
 The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the applicable engineering reference. Preserve existing brand assets, current public pricing, approved founder profile, all 15 canonical public URLs, noindex utility pages, and the existing WhatsApp inquiry flow. Keep concept case studies explicitly labeled; testimonials stay hidden until genuine, approved customer feedback is available. Do not invent metrics, customer information, social proofs or services.
 
@@ -19,7 +21,7 @@ No paid service, new production database, tracking provider, security rule, thir
 
 - [ ] Task 26 — Google search visibility (partially verified)
 - [ ] Task 30 — Add website analytics
-- [ ] Task 31 — Optimize loading speed
+- [x] Task 31 — Optimize loading speed
 - [ ] Task 32 — Perform cross-browser and mobile testing
 - [ ] Task 33 — Consider migrating to Astro
 - [ ] Task 34 — Create reusable website components
@@ -61,10 +63,12 @@ No paid service, new production database, tracking provider, security rule, thir
 
 ### Task 31 — Optimize loading speed
 
-- [ ] Record a reproducible mobile/desktop performance baseline on representative production pages (including Core Web Vitals where real field data exists).
-- [ ] Audit remaining render-blocking requests, CSS/JS, caching, compression, resource priorities and unnecessary requests; preserve the verified responsive WebP and self-hosted fonts from Task 27.
-- [ ] Apply measured, justified improvements without removing accessibility or functionality.
-- [ ] Compare before/after results under equivalent conditions; record lab versus field evidence separately and confirm production performance and regression tests.
+- [x] Record a reproducible mobile/desktop performance baseline on representative production pages (including Core Web Vitals where real field data exists).
+- [x] Audit remaining render-blocking requests, CSS/JS, caching, compression, resource priorities and unnecessary requests; preserve the verified responsive WebP and self-hosted fonts from Task 27.
+- [x] Apply measured, justified improvements without removing accessibility or functionality.
+- [x] Compare before/after results under equivalent conditions; record lab versus field evidence separately and confirm production performance and regression tests.
+
+**Verified 21 December 2026:** [implementation commit `1bbb95e`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/1bbb95e2d6ede4d63b36d384a06ff772593e179a) and [benchmark fix `cf757ab`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/cf757ab0c2b10dd5fc939df66c6e2bbbdf2f8dbb). 87 source tests passed; corrected Chromium mobile (390px) and desktop (1280px) comparison: 17 → 6 scoped network requests, 11 → 0 revalidations, equal body bytes (243,177 mobile; 167,615 desktop) on the four-route repeat-navigation workload. The initial main run found a timing-dependent desktop comparison; the follow-up forces equal decoded image workloads in the test and preserves production lazy loading. Production HTTP 200 verified for all nine sampled URLs; fonts/images/web-brand max-age=3600, HTML/CSS/JS/robots/sitemap/social preview max-age=0. Fixed filenames may remain cached for one hour. PageSpeed API quota prevented Lighthouse/field metrics; no Core Web Vitals or actual load-time claim. Final production CI: [50713415933](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50713415933) passed.
 
 ### Task 32 — Perform cross-browser and mobile testing
 
@@ -170,4 +174,4 @@ Tasks 39–44 are not authorized to introduce a backend or collect client data u
 - [ ] Production regression, deployment, security/privacy, accessibility and performance evidence is recorded, with real metrics distinguished from lab/mock results.
 - [ ] Repository documentation, ownership/access, recovery/rollback and client handover are current.
 
-**Next implementation task:** Task 31 — Optimize loading speed. Task 30 remains pending; confirm provider, client authorization and measurement scope before activating tracking.
+**Next implementation task:** Task 32 — Perform cross-browser and mobile testing. Tasks 26 and 30 remain pending external access and approval.
