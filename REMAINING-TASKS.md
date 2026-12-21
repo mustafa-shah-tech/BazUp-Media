@@ -1,6 +1,6 @@
 # BazUp Media — Remaining roadmap checklist
 
-**Status as of 21 December 2026:** 30 of 44 original tasks fully verified (68.2%). 14 remain, including external Tasks 26 and 30, Tasks 33–38 (implementation/verification in progress), and approval-dependent Tasks 39–44. Task 32 is the latest verified task. Client updates C01–C07 were handled separately and do not change the original 44-task count.
+**Status as of 21 December 2026:** 36 of 44 original tasks fully verified (81.8%). Seven of the 15 tasks outstanding at the start of this work are verified; eight remain externally blocked: Tasks 26, 30 and 39–44. Client updates C01–C07 were handled separately and do not change the original 44-task count.
 
 - [x] Tasks 01–25 — completed in the original roadmap.
 - [x] Tasks 27–29 — complete; [Task 27 PR #34](https://github.com/mustafa-shah-tech/BazUp-Media/pull/34), [Task 28 PR #35](https://github.com/mustafa-shah-tech/BazUp-Media/pull/35), [Task 29 PR #36](https://github.com/mustafa-shah-tech/BazUp-Media/pull/36).
@@ -11,7 +11,7 @@ Previous verified baseline: [Task 29 commit `86e7ab33e883e9c12a7168e4f20099c4c93
 
 ## How to use this checklist
 
-Process one numbered task at a time, starting with Task 33, while Tasks 26 and 30 remain explicitly blocked on external access or approval. The owner directed continuation without routine confirmations; record external blockers and continue independently available work. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
+Process one numbered task at a time; Tasks 26, 30 and 39–44 remain explicitly blocked on external access or client decisions. The owner directed continuation without routine confirmations; record external blockers and continue independently available work. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and continue independent work. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
 
 The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the applicable engineering reference. Preserve existing brand assets, current public pricing, approved founder profile, all 15 canonical public URLs, noindex utility pages, and the existing WhatsApp inquiry flow. Keep concept case studies explicitly labeled; testimonials stay hidden until genuine, approved customer feedback is available. Do not invent metrics, customer information, social proofs or services.
 
@@ -23,12 +23,12 @@ No paid service, new production database, tracking provider, security rule, thir
 - [ ] Task 30 — Add website analytics
 - [x] Task 31 — Optimize loading speed
 - [x] Task 32 — Perform cross-browser and mobile testing
-- [ ] Task 33 — Consider migrating to Astro
-- [ ] Task 34 — Create reusable website components
-- [ ] Task 35 — Centralize business information and settings
-- [ ] Task 36 — Add security headers
-- [ ] Task 37 — Set up automated testing and GitHub Actions
-- [ ] Task 38 — Improve README and project documentation
+- [x] Task 33 — Consider migrating to Astro
+- [x] Task 34 — Create reusable website components
+- [x] Task 35 — Centralize business information and settings
+- [x] Task 36 — Add security headers
+- [x] Task 37 — Set up automated testing and GitHub Actions
+- [x] Task 38 — Improve README and project documentation
 - [ ] Task 39 — Secure admin portal
 - [ ] Task 40 — Customer inquiry management
 - [ ] Task 41 — Portfolio and content management
@@ -47,13 +47,13 @@ No paid service, new production database, tracking provider, security rule, thir
 - [ ] Inspect the homepage, Services page and representative service URLs; record indexing status, crawl permissions and Google-selected canonical where available.
 - [ ] Record actual indexing evidence or outstanding processing/exclusions; do not claim guaranteed rankings or indexing. Finish the task only when the agreed external checks are verified.
 
-**Blocker:** authorized Google Search Console access and real external evidence. Website-side completion: [PR #33](https://github.com/mustafa-shah-tech/BazUp-Media/pull/33).
+**Blocker:** authorized Google Search Console access and real external evidence. On 21 December, the available connector inventory did not include a Search Console property and direct access arrived at the sign-in page; no property or indexing status was claimed. Website-side completion: [PR #33](https://github.com/mustafa-shah-tech/BazUp-Media/pull/33).
 
 ## Phase: SEO, analytics and performance
 
 ### Task 30 — Add website analytics
 
-**Deferred:** client authorization, provider choice and measurement scope remain pending. No analytics tracking was activated. User directed proceeding to Task 31.
+**Deferred:** client authorization, provider choice and measurement scope remain pending. No analytics tracking was activated. User directed proceeding to Task 31. On 21 December the available connector inventory did not include GA4 access; the [feature-gates document](docs/FEATURE-GATES.md) records candidate providers, minimal events, ownership, privacy, cost and verification prerequisites.
 
 - [ ] Audit existing measurement and choose a client-approved provider with appropriate privacy controls, ownership, cost and data retention.
 - [ ] Agree measurement goals: traffic, page views, acquisition sources and relevant conversion events such as WhatsApp or inquiry CTA clicks.
@@ -83,49 +83,61 @@ No paid service, new production database, tracking provider, security rule, thir
 
 ### Task 33 — Consider migrating to Astro
 
-- [ ] Compare the current static stack against Astro using maintainability, build complexity, hosting compatibility, security, accessibility and SEO requirements.
-- [ ] Document a decision and measurable benefit; retain the existing stack if migration is not justified.
-- [ ] If approved, prototype on a separate branch, preserve all routes/canonicals and public content, pin dependency versions and maintain a rollback plan.
-- [ ] Verify equivalent builds, routing, performance, SEO and browser regressions before any migration; if declined, record the reviewed decision and evidence.
+- [x] Compare the current static stack against Astro using maintainability, build complexity, hosting compatibility, security, accessibility and SEO requirements.
+- [x] Document a decision and measurable benefit; retain the existing stack if migration is not justified.
+- Not applicable: no Astro prototype or migration was justified.
+- [x] Verify equivalent builds, routing, performance, SEO and browser regressions before any migration; if declined, record the reviewed decision and evidence.
+
+**Verified:** [architecture decision](docs/STACK-DECISION.md), reviewed baseline of 87 passing source tests, 15 canonical static pages and working static hosting. Retained vanilla HTML/CSS/JS because there was no demonstrated benefit to a framework migration; Astro prototype and migration are not applicable to the chosen decision. Reassess if approved future content scale warrants it. No hosting/runtime dependencies changed.
 
 ### Task 34 — Create reusable website components
 
-- [ ] Identify repeated navigation, footer, CTA, service cards, metadata and shared layout code.
-- [ ] Choose a maintainable reuse approach compatible with the approved Task 33 stack; avoid unnecessary client-side templating for crawlable pages.
-- [ ] Refactor incrementally, retaining accessibility, responsive behavior and page-specific content.
-- [ ] Verify rendered output, links, metadata, reusable behavior, tests and production deployment.
+- [x] Identify repeated navigation, footer, CTA, service cards, metadata and shared layout code.
+- [x] Choose a maintainable reuse approach compatible with the approved Task 33 stack; avoid unnecessary client-side templating for crawlable pages.
+- [x] Refactor incrementally, retaining accessibility, responsive behavior and page-specific content.
+- [x] Verify rendered output, links, metadata, reusable behavior, tests and production deployment.
+
+**Verified:** six reusable static fragments, deterministic component generator/check across 15 public pages, unchanged rendered content except non-visible comments/whitespace. No runtime templating. Final source and three-engine browser regression passed; all 15 canonical production HTML bodies matched the merged files by SHA-256.
 
 ### Task 35 — Centralize business information and settings
 
-- [ ] Inventory business name, tagline, approved founder profile, contact details, public prices, services, social links and public metadata.
-- [ ] Establish a single validated source for shared public business information and clearly separate private configuration/secrets.
-- [ ] Preserve approved values, concept labels and public pricing; eliminate inconsistent duplicates without inventing information.
-- [ ] Verify generated/rendered pages, JSON-LD, social metadata, contact destinations and tests against the source of truth.
+- [x] Inventory business name, tagline, approved founder profile, contact details, public prices, services, social links and public metadata.
+- [x] Establish a single validated source for shared public business information and clearly separate private configuration/secrets.
+- [x] Preserve approved values, concept labels and public pricing; eliminate inconsistent duplicates without inventing information.
+- [x] Verify generated/rendered pages, JSON-LD, social metadata, contact destinations and tests against the source of truth.
+
+**Verified:** [public business settings](scripts/business.json), generator and drift tests for nine services, three package prices, 11 standalone rates, approved contact/founder information, pricing/CTA consistency and metadata. Approved values and noindex utility pages preserved; page-specific content remains local. All 15 production canonical files matched the merged files.
 
 ### Task 36 — Add security headers
 
-- [ ] Audit actual HTTPS response headers on the canonical website and both supported hosting configurations.
-- [ ] Establish suitable CSP, MIME-sniffing, framing, referrer and permissions controls; evaluate HSTS only after domain/subdomain and HTTPS readiness is confirmed.
-- [ ] Deploy restrictive rules incrementally with staging and a rollback strategy; avoid unnecessary wildcard permissions.
-- [ ] Verify real production responses, negative security checks, allowed fonts/images/scripts and inquiry integrations; record remaining security limitations.
+- [x] Audit actual HTTPS response headers on the canonical website and both supported hosting configurations.
+- [x] Establish suitable CSP, MIME-sniffing, framing, referrer and permissions controls; evaluate HSTS only after domain/subdomain and HTTPS readiness is confirmed.
+- [x] Deploy restrictive rules incrementally with staging and a rollback strategy; avoid unnecessary wildcard permissions.
+- [x] Verify real production responses, negative security checks, allowed fonts/images/scripts and inquiry integrations; record remaining security limitations.
+
+**Verified:** equivalent Vercel and Netlify security configuration; five headers (CSP, MIME-sniffing, framing, referrer and permissions) present on all 22 canonical/asset/error probes including the expected HTTP 404. Netlify deployment preview checked independently. Existing provider HSTS remained unchanged (max-age=63072000 on canonical production); no preload/subdomain expansion. Loopback Chromium tests with the configured headers covered 11 routes, local assets, mobile menu, synthetic WhatsApp inquiry, stationery print and blocked inline script/framing. Inline styles remain permitted for existing print layouts; no analytics or external script permissions introduced. Vercel branch preview required sign-in, but canonical public deployment was verified. Not a full penetration test.
 
 ### Task 37 — Set up automated testing and GitHub Actions
 
-- [ ] Audit and preserve the existing working source-test and browser-regression workflow.
-- [ ] Add missing checks as justified: lint/syntax, build, link/metadata validation, accessibility, security and relevant integration or cross-browser coverage.
-- [ ] Configure reliable PR and main gates, reproducible dependencies, least-privilege workflow permissions and useful failure logs.
-- [ ] Verify a passing run, an intentional failing test on a safe branch, and restored success; document the exact commands and CI evidence.
+- [x] Audit and preserve the existing working source-test and browser-regression workflow.
+- [x] Add missing checks as justified: lint/syntax, build, link/metadata validation, accessibility, security and relevant integration or cross-browser coverage.
+- [x] Configure reliable PR and main gates, reproducible dependencies, least-privilege workflow permissions and useful failure logs.
+- [x] Verify a passing run, an intentional failing test on a safe branch, and restored success; document the exact commands and CI evidence.
+
+**Verified:** 102 source tests, 682 local link/asset/anchor references across 19 HTML files, JS syntax, shared fragment/data and sitemap drift checks; pinned dev-only Playwright 1.56.1, lockfile, least-privilege PR/main gates and reproducible install. npm audit found no known vulnerabilities at verification time. [Intentional draft failure 50791508569](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50791508569) failed exactly one deliberate test and skipped browser jobs; probe removed. [Restored PR CI 50791605774](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50791605774) passed Chromium, Firefox and WebKit. [Merged main CI 50792066996](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50792066996) passed all gates.
 
 ### Task 38 — Improve README and project documentation
 
-- [ ] Refresh architecture, project structure, setup, local development and hosting instructions to match the actual approved stack.
-- [ ] Document page routes, sitemap generation, brand assets, public business settings, analytics/privacy, contact workflow and any environment variables without exposing secrets.
-- [ ] Add testing, release, rollback, troubleshooting and client handover instructions. Link the master checklist and relevant playbook guidance.
-- [ ] Verify the documented commands on a clean checkout, review links and ensure the instructions accurately reflect production.
+- [x] Refresh architecture, project structure, setup, local development and hosting instructions to match the actual approved stack.
+- [x] Document page routes, sitemap generation, brand assets, public business settings, analytics/privacy, contact workflow and any environment variables without exposing secrets.
+- [x] Add testing, release, rollback, troubleshooting and client handover instructions. Link the master checklist and relevant playbook guidance.
+- [x] Verify the documented commands on a clean checkout, review links and ensure the instructions accurately reflect production.
+
+**Verified:** [README](README.md), [operations/handover](docs/HANDOVER.md), [stack decision](docs/STACK-DECISION.md), [external and advanced feature gates](docs/FEATURE-GATES.md). Verified documented install/check/security/source commands from a clean checkout; final CI and production HTTP evidence recorded. Handover covers ongoing maintenance, release/rollback, troubleshooting and limits. Client ownership/access and data policy for advanced features remain outstanding.
 
 ## Phase: advanced client features (approval and architecture dependent)
 
-Tasks 39–44 are not authorized to introduce a backend or collect client data until the business requirements, ownership, roles, storage/retention policy, cost, security design and deployment plan are approved. Preserve the current public site if these prerequisites are not met. Complete appropriate security, privacy and accessibility acceptance gates for each feature.
+The [feature-gates document](docs/FEATURE-GATES.md) now records proposed workflows, dependencies, data model and acceptance criteria for each task. Tasks 39–44 are not authorized to introduce a backend or collect client data until the business requirements, ownership, roles, storage/retention policy, cost, security design and deployment plan are approved. Preserve the current public site if these prerequisites are not met. Complete appropriate security, privacy and accessibility acceptance gates for each feature.
 
 ### Task 39 — Secure admin portal
 
@@ -176,4 +188,6 @@ Tasks 39–44 are not authorized to introduce a backend or collect client data u
 - [ ] Production regression, deployment, security/privacy, accessibility and performance evidence is recorded, with real metrics distinguished from lab/mock results.
 - [ ] Repository documentation, ownership/access, recovery/rollback and client handover are current.
 
-**Next verification:** Tasks 33–38 in the architecture/quality branch; complete checks and production validation before marking them verified. Tasks 26 and 30 remain pending external access and approval. See [advanced feature gates](docs/FEATURE-GATES.md) for the proposed Tasks 39–44 scope and required client decisions.
+**Quality release evidence:** [PR #42](https://github.com/mustafa-shah-tech/BazUp-Media/pull/42), [merged main commit `046b504`](https://github.com/mustafa-shah-tech/BazUp-Media/commit/046b504b69a4b9b25f10bfde0e39968ee7fcc9f2), [main CI 50792066996](https://github.com/mustafa-shah-tech/BazUp-Media/actions/runs/50792066996). All 21 expected HTTP 200 responses matched the corresponding merged files exactly by SHA-256, and an unknown URL returned HTTP 404. All 22 responses served the configured five security headers. Sampled font/image/brand asset rules retained their one-hour cache. No client message sent, no tracking activated and no private/customer data stored.
+
+**Remaining:** eight externally gated tasks. Task 26 needs client-authorized Search Console property access; Task 30 needs analytics scope, provider ownership, budget and privacy approval; Tasks 39–44 require approved admin/identity/storage architecture, roles, retention, content and booking policies (see [advanced feature gates](docs/FEATURE-GATES.md)). The public site remains functional and the roadmap must not be marked 44/44 until these gates are satisfied and verified.
