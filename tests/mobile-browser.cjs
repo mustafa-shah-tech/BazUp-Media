@@ -1,6 +1,9 @@
 // Optional hosted browser test: npm install --no-save --no-package-lock playwright@1.56.1
 // npx playwright install chromium; start a static server, then node tests/mobile-browser.cjs
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
+const engine = process.env.TEST_BROWSER || 'chromium';
+const browserType = {chromium, firefox, webkit}[engine];
+if (!browserType) throw new Error('Unsupported TEST_BROWSER: '+engine);
 const assert = require('node:assert/strict');
 const base = process.env.TEST_SITE || 'http://127.0.0.1:8080';
 const fs=require('node:fs');
@@ -14,9 +17,10 @@ const sizes = [
   { width: 861, height: 900 }, { width: 1280, height: 800 }
 ];
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await browserType.launch({ headless: true });
   try {
-    await require('./cache-browser.cjs').verifyCachePerformance(browser);
+    console.log('Browser engine: '+engine+' '+browser.version());
+    if(engine==='chromium') await require('./cache-browser.cjs').verifyCachePerformance(browser);
     // Task 27: validate the browser really loads local fonts and selects small WebP candidates.
     for (const [width, dpr, candidate] of [[390, 1, 'home-campaign-480.webp'], [390, 2, 'home-campaign-768.webp']]) {
       const assetPage = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: dpr });
@@ -30,7 +34,8 @@ const sizes = [
           loaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family),
           complete: document.querySelector('.home-image-frame img').naturalWidth > 0
         }));
-        assert.ok(assets.image.endsWith(candidate), assets.image);
+        if(engine==='chromium') assert.ok(assets.image.endsWith(candidate), assets.image);
+        else assert.match(assets.image,/home-campaign(?:-480|-768)?\.webp$/, 'valid responsive image candidate');
         assert.ok(assets.complete, 'hero image decoded');
         for (const family of ['Inter','Plus Jakarta Sans']) assert.ok(assets.loaded.some(f=>f.replace(/['"]/g,'')===family), family + ' font loaded');
         assert.ok(!requests.some(u => /fonts\.(googleapis|gstatic)\.com/.test(u)), 'no external font requests');
@@ -669,5 +674,24 @@ const sizes = [
     assert.ok(fallback.url().endsWith('#cafe-case-study'));
     assert.equal(await fallback.locator('#cafe-case-study .case-study-result').isVisible(),true);
     console.log('PASS keyboard, desktop resize and no-JavaScript navigation/form fallback');
+    // Cross-engine touch activation and enlarged default text (not hardware zoom).
+    const touch = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+    try {
+      await touch.goto(base+'/index.html');
+      await touch.locator('#nav-toggle-btn').tap();
+      assert.equal(await touch.locator('#nav-toggle-btn').getAttribute('aria-expanded'),'true');
+      await touch.locator('.mobile-menu').getByRole('link',{name:'Services',exact:true}).tap();
+      await touch.waitForURL(base+'/services.html');
+      assert.ok(await touch.locator('main h1').isVisible());
+      await touch.goto(base+'/404.html');
+      assert.ok(await touch.getByRole('heading',{name:'Page not found'}).isVisible());
+      await touch.getByRole('link',{name:'Back to home'}).tap();
+      await touch.waitForURL(base+'/');
+      await touch.evaluate(()=>document.documentElement.style.fontSize='200%');
+      await touch.evaluate(()=>document.fonts.ready);
+      assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'enlarged text must not cause horizontal document overflow');
+      console.log('PASS touch navigation, recovery page, enlarged default text');
+    } finally { await touch.close(); }
+
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
