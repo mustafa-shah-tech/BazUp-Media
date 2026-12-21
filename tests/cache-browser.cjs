@@ -41,11 +41,19 @@ async function benchmark(browser,viewport,deviceScaleFactor,optimized){
   try{
     for(const route of ['/','/services.html','/portfolio.html','/']){
       await page.goto(origin+route,{waitUntil:'load'});
-      await page.evaluate(()=>document.fonts.ready);
+      // Native lazy-loading timing varies across runners. Explicitly load and
+      // decode all page images in this test only, so both runs transfer the
+      // same asset set independently of scroll and scheduler timing.
+      await page.evaluate(async()=>{
+        const images=[...document.images];
+        for(const image of images) image.loading='eager';
+        await Promise.all(images.map(image=>image.decode()));
+        await document.fonts.ready;
+      });
       await page.locator('.nav-ready').waitFor();
     }
     const totals=[...hits.values()].reduce((acc,x)=>({requests:acc.requests+x.requests,bodyBytes:acc.bodyBytes+x.bodyBytes,revalidations:acc.revalidations+x.revalidations}),{requests:0,bodyBytes:0,revalidations:0});
-    return {totals,common:[...hits.entries()].filter(([p])=>p.includes('/fonts/')||p.includes('/brand-tile.svg')).map(([p,x])=>({path:p,...x}))};
+    return {totals,assetPaths:[...hits.keys()].sort(),common:[...hits.entries()].filter(([p])=>p.includes('/fonts/')||p.includes('/brand-tile.svg')).map(([p,x])=>({path:p,...x}))};
   }finally{
     await context.close();
     await new Promise(resolve=>server.close(resolve));
@@ -55,6 +63,8 @@ async function verifyCachePerformance(browser){
   for(const {viewport,deviceScaleFactor} of [{viewport:{width:390,height:844},deviceScaleFactor:2},{viewport:{width:1280,height:800},deviceScaleFactor:1}]){
     const before=await benchmark(browser,viewport,deviceScaleFactor,false);
     const after=await benchmark(browser,viewport,deviceScaleFactor,true);
+    console.log('Cache benchmark '+viewport.width+'px '+JSON.stringify({before,after}));
+    assert.deepEqual(after.assetPaths,before.assetPaths,'same asset workload in both runs');
     assert.ok(before.totals.requests>after.totals.requests,'repeat-navigation asset network requests must decrease');
     assert.ok(after.totals.bodyBytes<=before.totals.bodyBytes,'asset bytes must not increase');
     for(const asset of after.common)assert.equal(asset.requests,1,asset.path+' reused within cache window');
