@@ -16,6 +16,7 @@ const sizes = [
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    await require('./cache-browser.cjs').verifyCachePerformance(browser);
     // Task 27: validate the browser really loads local fonts and selects small WebP candidates.
     for (const [width, dpr, candidate] of [[390, 1, 'home-campaign-480.webp'], [390, 2, 'home-campaign-768.webp']]) {
       const assetPage = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: dpr });
