@@ -124,3 +124,10 @@
 .home-roadmap-grid h3 { font-size: clamp(1.15rem,2vw,1.5rem); margin-bottom: 12px; }
 .home-roadmap-grid p:not(.home-stage) { color: var(--home-muted); }
 @media (max-width: 740px) { .home-roadmap-grid { grid-template-columns: 1fr; } }
+
+/* Reflow remains readable when a user doubles the default text size. */
+@media (max-width: 600px) {
+  .home-platform-bar .hero-platforms { grid-template-columns: minmax(0, 1fr); }
+  .home-platform-bar .hero-platforms-icons { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  .home-platform-bar .platform-chip { min-width: 0; }
+}

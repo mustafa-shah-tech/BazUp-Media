@@ -1,6 +1,9 @@
 // Optional hosted browser test: npm install --no-save --no-package-lock playwright@1.56.1
 // npx playwright install chromium; start a static server, then node tests/mobile-browser.cjs
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+const engine = process.env.TEST_BROWSER || 'chromium';
+assertBrowser(engine);
+function assertBrowser(name) { if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error('Unsupported browser: '+name); }
 const assert = require('node:assert/strict');
 const base = process.env.TEST_SITE || 'http://127.0.0.1:8080';
 const fs=require('node:fs');
@@ -14,9 +17,11 @@ const sizes = [
   { width: 861, height: 900 }, { width: 1280, height: 800 }
 ];
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await playwright[engine].launch({ headless: true, ...(process.env.TEST_BROWSER_EXECUTABLE ? {executablePath:process.env.TEST_BROWSER_EXECUTABLE} : {}) });
+  console.log('Browser matrix: '+engine+' '+browser.version());
   try {
-    await require('./cache-browser.cjs').verifyCachePerformance(browser);
+    // Task 31's cache benchmark is deliberately Chromium-specific.
+    if (engine === 'chromium') await require('./cache-browser.cjs').verifyCachePerformance(browser);
     // Task 27: validate the browser really loads local fonts and selects small WebP candidates.
     for (const [width, dpr, candidate] of [[390, 1, 'home-campaign-480.webp'], [390, 2, 'home-campaign-768.webp']]) {
       const assetPage = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: dpr });
@@ -649,6 +654,13 @@ const sizes = [
     console.log('PASS required/optional validation, exclusive platforms, editable plain-text WhatsApp handoff (no message sent)');
     await page.close();
     const fallback = await browser.newPage({ viewport:{width:320,height:568}, javaScriptEnabled:false });
+    // Explicit 404 layout and navigation, including keyboard and no-JS.
+    await fallback.goto(base+'/404.html');
+    assert.ok(await fallback.getByRole('heading',{name:'Page not found'}).isVisible());
+    assert.equal(await fallback.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    await fallback.getByRole('link',{name:'Back to home'}).focus();
+    await fallback.keyboard.press('Enter');
+    await fallback.waitForURL(base+'/');
     await fallback.goto(base + '/index.html');
     assert.ok(await fallback.locator('.nav-links a').first().isVisible());
     assert.equal(await fallback.locator('.nav-toggle').isVisible(), false);
@@ -668,6 +680,23 @@ const sizes = [
     await fallback.locator('a.case-study-link[href="#cafe-case-study"]').click();
     assert.ok(fallback.url().endsWith('#cafe-case-study'));
     assert.equal(await fallback.locator('#cafe-case-study .case-study-result').isVisible(),true);
-    console.log('PASS keyboard, desktop resize and no-JavaScript navigation/form fallback');
+    await fallback.close();
+    // 200% user text-size preference; this is not a physical-device pinch-zoom test.
+    const zoom = await browser.newPage({ viewport:{width:320,height:700}, reducedMotion:'reduce' });
+    for (const name of pages) {
+      await zoom.goto(base+'/'+name);
+      await zoom.locator('.nav-ready').waitFor();
+      await zoom.evaluate(()=>document.documentElement.style.fontSize='200%');
+      assert.ok(await zoom.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' at 200% root text size');
+    }
+    await zoom.close();
+    const touch = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+    await touch.goto(base+'/index.html');
+    await touch.locator('.nav-toggle').tap();
+    await touch.locator('.mobile-menu.open').waitFor();
+    await touch.locator('.mobile-menu').getByRole('link',{name:'Services',exact:true}).tap();
+    await touch.waitForURL(base+'/services.html');
+    await touch.close();
+    console.log('PASS keyboard, desktop resize, 404, 200% text-size, touch and no-JavaScript navigation/form fallback');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
