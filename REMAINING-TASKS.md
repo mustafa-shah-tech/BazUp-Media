@@ -9,7 +9,7 @@ Latest verified implementation baseline: [Task 29 commit `86e7ab33e883e9c12a7168
 
 ## How to use this checklist
 
-Process one numbered task at a time, starting with Task 30, while Task 26 remains explicitly blocked on external access. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
+Process one numbered task at a time, starting with Task 31, while Tasks 26 and 30 remain explicitly blocked on external access or approval. Do not mark a task complete based on partial implementation, a mock, a deployment without verification, or an unsupported assumption. If the next task is blocked, record the missing approval/access and wait for direction. Update each task with exact commit, PR, tests, production status and remaining limitations before proceeding.
 
 The [Universal Development Playbook](https://github.com/mustafa-shah-tech/Universal-Development-Playbook) is the applicable engineering reference. Preserve existing brand assets, current public pricing, approved founder profile, all 15 canonical public URLs, noindex utility pages, and the existing WhatsApp inquiry flow. Keep concept case studies explicitly labeled; testimonials stay hidden until genuine, approved customer feedback is available. Do not invent metrics, customer information, social proofs or services.
 
@@ -50,6 +50,8 @@ No paid service, new production database, tracking provider, security rule, thir
 ## Phase: SEO, analytics and performance
 
 ### Task 30 — Add website analytics
+
+**Deferred:** client authorization, provider choice and measurement scope remain pending. No analytics tracking was activated. User directed proceeding to Task 31.
 
 - [ ] Audit existing measurement and choose a client-approved provider with appropriate privacy controls, ownership, cost and data retention.
 - [ ] Agree measurement goals: traffic, page views, acquisition sources and relevant conversion events such as WhatsApp or inquiry CTA clicks.
@@ -168,4 +170,4 @@ Tasks 39–44 are not authorized to introduce a backend or collect client data u
 - [ ] Production regression, deployment, security/privacy, accessibility and performance evidence is recorded, with real metrics distinguished from lab/mock results.
 - [ ] Repository documentation, ownership/access, recovery/rollback and client handover are current.
 
-**Next implementation task:** Task 30 — Add website analytics. Confirm provider, client authorization and measurement scope before activating tracking.
+**Next implementation task:** Task 31 — Optimize loading speed. Task 30 remains pending; confirm provider, client authorization and measurement scope before activating tracking.

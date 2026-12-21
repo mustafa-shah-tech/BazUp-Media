@@ -1,0 +1,8 @@
+/assets/fonts/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/images/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/brand/web/*
+  Cache-Control: public, max-age=3600, must-revalidate
